@@ -1,0 +1,7 @@
+# abiableskit.github.io
+
+My portfolio site: **https://abiableskit.github.io**
+
+A single hand-written HTML + CSS page (no framework, no build step) showcasing five projects across data analysis, BI, data engineering and web development. GitHub Pages serves it straight from the `main` branch.
+
+To edit: change `index.html` (text and links) or `styles.css` (look), then commit and push. The site updates within a minute.
