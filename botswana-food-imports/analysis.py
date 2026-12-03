@@ -6,7 +6,7 @@ Data: Statistics Botswana, "Botswana Food & Beverages Imports" reports, Table 3,
 Question: will a category's import value be higher h months from now than it is this month? (h = 1, and h = 3 because
 Statistics Botswana publishes about 2-3 months after the month ends, so only a 3-month view could be acted on.)
 
-Design, fixed before looking at test results:
+My design, which I fixed before looking at any test results:
   * Methods: two rules that need no training, logistic regression and random forest.
   * Selection period (target months March-August 2025): every method is scored; the best is chosen.
   * Test period (target months September 2025-August 2026, 12 months): scored once. Every prediction uses only data
@@ -34,8 +34,11 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 warnings.filterwarnings("ignore", category=UserWarning)
 HERE = Path(__file__).resolve().parent
+# I choose the method on the selection period and score it once on the test period. If I picked the best
+# model by looking at the test, the test score would be too optimistic.
 SELECTION = ("2025-03", "2025-08")
 TEST = ("2025-09", "2026-08")
+# 2,000 bootstrap rounds is enough for the 95% interval to be stable from run to run.
 N_BOOT = 2000
 
 CHAPTER_NAMES = {  # HS chapter names, shortened for charts
@@ -48,6 +51,7 @@ CHAPTER_NAMES = {  # HS chapter names, shortened for charts
 HEADLINE = {"month": "2026-08", "food_imports_m": 1190.1, "total_imports_m": 8214.5}  # August 2026 report, Table 1
 
 NUMERIC = ["log_level", "change_1m", "change_2m", "gap_to_3m_avg", "gap_to_12m_avg", "same_month_last_year", "month_sin", "month_cos"]
+# Two rules of thumb that need no training. A model is only worth using if it beats these.
 RULES = {
     "Rule: what fell recovers": "gap_to_3m_avg",
     "Rule: same as last year": "same_month_last_year",
@@ -62,11 +66,13 @@ def load_panel() -> pd.DataFrame:
 
 def build_rows(panel: pd.DataFrame, horizon: int) -> pd.DataFrame:
     """One row per category and month t: what was known at t, and whether the value at t + horizon is higher."""
+    # I work in logs so a change means a percentage: +P5m matters a lot for coffee and very little for cereals.
     logv = np.log(panel)
     months = list(panel.index)
     rows = []
     for ch in panel.columns:
         s = logv[ch]
+        # I start at month 12 because the 12-month average and 'same move last year' need a full year of history.
         for i in range(12, len(months) - horizon):
             # same_month_last_year: how the value moved over the same horizon one year earlier
             rows.append({
@@ -74,8 +80,10 @@ def build_rows(panel: pd.DataFrame, horizon: int) -> pd.DataFrame:
                 "log_level": s.iloc[i],
                 "change_1m": s.iloc[i] - s.iloc[i - 1], "change_2m": s.iloc[i] - s.iloc[i - 2],
                 "gap_to_3m_avg": s.iloc[i - 2:i + 1].mean() - s.iloc[i],
+                # Positive = the category is below its usual level. This turned out to be the strongest signal (found after the test).
                 "gap_to_12m_avg": s.iloc[i - 11:i + 1].mean() - s.iloc[i],
                 "same_month_last_year": s.iloc[i - 12 + horizon] - s.iloc[i - 12],
+                # Month as a point on a circle, so December and January sit next to each other.
                 "month_sin": np.sin(2 * np.pi * int(months[i][5:]) / 12),
                 "month_cos": np.cos(2 * np.pi * int(months[i][5:]) / 12),
                 "value": panel[ch].iloc[i], "future_value": panel[ch].iloc[i + horizon],
@@ -85,9 +93,14 @@ def build_rows(panel: pd.DataFrame, horizon: int) -> pd.DataFrame:
 
 
 def models() -> dict:
+    # Numbers are put on one scale and the category becomes yes/no columns, because models need numbers, not names.
     prep = ColumnTransformer([("num", StandardScaler(), NUMERIC), ("chapter", OneHotEncoder(handle_unknown="ignore"), ["chapter"])])
     return {
+        # C=0.5 keeps the weights modest, which suits a small dataset. class_weight='balanced' stops either model from
+        # just predicting whichever outcome is more common.
         "Logistic regression": Pipeline([("prep", prep), ("m", LogisticRegression(C=0.5, class_weight="balanced", max_iter=5000))]),
+        # 400 trees; every leaf must hold at least 5 rows so no tree memorises single months; random_state fixes the
+        # randomness so I get the same result every run.
         "Random forest": Pipeline([("prep", prep), ("m", RandomForestClassifier(
             n_estimators=400, min_samples_leaf=5, max_features="sqrt", class_weight="balanced", random_state=42))]),
     }
@@ -101,11 +114,13 @@ def walk_forward(rows: pd.DataFrame, start: str, end: str, horizon: int) -> pd.D
         if not (start <= target <= end):
             continue
         now = rows[rows.month == month]
+        # The key line against leakage: I only train on rows whose outcome was already known at this month.
         known = rows[rows.target_month <= month]  # outcomes already observed at time t
         preds = now[["month", "target_month", "chapter", "value", "future_value", "rises"]].copy()
         for name, col in RULES.items():
             preds[name] = now[col].to_numpy()
         for name, model in models().items():
+            # A fresh copy of the model, retrained from scratch every month (walk-forward).
             fit = clone(model).fit(known[["chapter", *NUMERIC]], known["rises"])
             preds[name] = fit.predict_proba(now[["chapter", *NUMERIC]])[:, 1]
         out.append(preds)
@@ -120,6 +135,8 @@ def auc_ci(p: pd.DataFrame, method: str, rng: np.random.Generator, other: str | 
     diff = roc_auc_score(p.rises, p[method]) - roc_auc_score(p.rises, p[other]) if other else None
     boots, dboots = [], []
     for _ in range(N_BOOT):
+        # I resample whole months, not single predictions: the 15 categories in one month share the same economy, so
+        # treating them as independent would make the interval look narrower than it really is.
         b = pd.concat([groups[m] for m in rng.choice(months, len(months))])
         if b.rises.nunique() < 2:
             continue
@@ -145,6 +162,7 @@ def evaluate(panel: pd.DataFrame, horizon: int, seed: int = 7) -> dict:
     sel = walk_forward(rows, *SELECTION, horizon)
     test = walk_forward(rows, *TEST, horizon)
     selection = {m: round(roc_auc_score(sel.rises, sel[m]), 3) for m in methods}
+    # The method is chosen here, from the selection period only. The test results below never change this choice.
     chosen = max(selection, key=selection.get)
     best_rule = max(RULES, key=lambda r: selection[r])
     results = {}
@@ -181,6 +199,7 @@ def main() -> None:
 
     predictions = {"1": by_month(one), "3": by_month(three)}
     # diagnostic found after the test by inspecting the model, reported as such: one feature on its own
+    # I report this as a lead, not a tested claim, because I only looked for it after seeing the test.
     signal = {}
     for h in (1, 3):
         rows = build_rows(panel, h)

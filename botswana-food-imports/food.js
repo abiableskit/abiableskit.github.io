@@ -1,4 +1,5 @@
-/* Botswana food imports page. Data: data.json, written by analysis.py (from data/ built by build_data.py),
+/* Botswana food imports page. I draw every chart myself as SVG instead of using a chart library, so the page
+   stays small and fast on phones and shows exactly what the Python produced. Data: data.json, written by analysis.py (from data/ built by build_data.py),
    and supply.json, written by build_supply.py. */
 (function () {
   "use strict";
@@ -16,6 +17,7 @@
   const signedNum = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)}`;
   const shortName = (m) => m.replace("Rule: ", "").replace(/^./, (c) => c.toUpperCase());
 
+  // Small helper I use everywhere: create an SVG element, set its attributes and add it to the page.
   function el(tag, attrs, parent, text) {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -25,6 +27,7 @@
   }
 
   /** Accessible single-choice button group (radio semantics, arrow keys move). */
+  // I built this so the toggle works with the keyboard and screen readers, not just a mouse.
   function segmented(container, options, initial, onChange) {
     let current = initial;
     const buttons = options.map((o) => {
@@ -205,6 +208,8 @@
     }
     segmented($("fm-horizon"), [{ value: "1", label: "Next month" }, { value: "3", label: "Three months ahead" }], "3", render);
     let timer;
+    // I only redraw when the layout actually switches between narrow and wide, and wait 150 ms so dragging the
+    // window doesn't redraw hundreds of times.
     window.addEventListener("resize", () => {
       clearTimeout(timer);
       timer = setTimeout(() => { if ((svg.parentElement.clientWidth < 520) !== compact) render(current); }, 150);
@@ -224,6 +229,7 @@
       const target = months[Math.min(+range.value, months.length - 1)], made = shift(target, -Number(h));
       $("fa-out").textContent = longLabel(target);
       const isRule = method.startsWith("Rule");
+      // Highest score first: that is how a buyer would use the list.
       const rows = data.predictions[h][target].map((d) => ({ ...d, score: d[method], flag: d.flags[method] === 1 }))
         .sort((a, b) => b.score - a.score);
       const lo = Math.min(...rows.map((d) => d.score)), hi = Math.max(...rows.map((d) => d.score));
@@ -328,6 +334,8 @@
     .then(cereals)
     .catch((e) => { console.error(e); $("sc-finding").textContent = "The cereal data could not be loaded. Run build_supply.py."; });
 
+  // The page never calculates results itself; it only shows what the tested Python wrote to data.json.
+  // If loading fails, I show a clear message instead of an empty chart.
   fetch("data.json")
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {

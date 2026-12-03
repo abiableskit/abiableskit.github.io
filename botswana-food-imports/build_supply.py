@@ -6,13 +6,13 @@ Sources
   * Imports: UN Comtrade, Botswana as reporter, imports from the world (data/comtrade/*.json, the saved answers to
     the public API queries in COMTRADE_QUERY, so the build runs offline and anyone can re-run the queries).
 
-Checks (the script stops if one fails):
+Checks I added (the script stops if one fails):
   * FAOSTAT is internally consistent: production = harvested area x yield (within 1%);
   * the four grains are part of, and not more than, Comtrade's total for HS chapter 10;
   * Comtrade agrees with Statistics Botswana: chapter 10 imports in pula (from data/monthly_imports_2023_2026.csv)
     divided by Comtrade's US dollars must give an exchange rate between 12 and 15 pula per dollar in 2023 and 2024.
 
-This is annual data, so it is described on its own and is not fed into the monthly prediction model: four yearly
+I kept this annual data separate on purpose: it is described on its own and is not fed into the monthly prediction model: four yearly
 values cannot be lined up with 44 monthly ones without inventing the months in between.
 
     python build_supply.py      # writes data/cereals_supply_2021_2024.csv and supply.json
@@ -33,6 +33,7 @@ COMTRADE_QUERY = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterC
 # FAOSTAT item -> Comtrade HS heading for the grain
 CROPS = {"Maize": ("Maize (corn)", "1005"), "Sorghum": ("Sorghum", "1007"), "Wheat": ("Wheat", "1001"), "Rice": ("Rice", "1006")}
 FLOURS = {"1101": "Wheat flour", "1102": "Other cereal flours", "1103": "Cereal groats and meal", "1104": "Worked grains"}
+# I keep FAOSTAT's flag on every value so official figures can be told apart from estimates.
 OFFICIAL = {"A"}  # FAOSTAT flag A = official figure
 
 
@@ -57,6 +58,7 @@ def build() -> tuple[pd.DataFrame, dict]:
     # check 1: production = area x yield (yield in kg/ha)
     wide = fao.pivot_table(index=["item", "year"], columns="element", values="value")
     grown = wide.dropna(subset=["Area harvested", "Yield"])
+    # If area x yield doesn't give the production figure, something is wrong with how I read the data.
     gap = (grown["Area harvested"] * grown["Yield"] / 1000 / grown["Production"] - 1).abs()
     assert gap.max() < 0.01, f"FAOSTAT production != area x yield for {gap.idxmax()} ({gap.max():.1%})"
 
@@ -68,6 +70,7 @@ def build() -> tuple[pd.DataFrame, dict]:
     # check 3: Comtrade agrees with Statistics Botswana (implied pula per dollar)
     sb = pd.read_csv(DATA / "monthly_imports_2023_2026.csv", dtype={"chapter": str})
     sb = sb[sb.chapter == "10"].assign(year=lambda d: d.month.str[:4].astype(int)).groupby("year").imports_million_pula.sum()
+    # Pula divided by dollars should give the real exchange rate (about 13.6) if both sources describe the same trade.
     implied = {y: round(sb[y] * 1e6 / ct.loc[(y, "10"), "usd"], 2) for y in (2023, 2024)}
     for y, rate in implied.items():
         assert 12 < rate < 15, f"{y}: Comtrade and Statistics Botswana disagree (implied {rate} pula per dollar)"
@@ -86,6 +89,7 @@ def build() -> tuple[pd.DataFrame, dict]:
                 "production_official": bool(p is not None and p["flag"] in OFFICIAL),
                 "import_tonnes": round(imp["tonnes"], 1), "import_usd": round(imp["usd"]),
                 "import_usd_per_tonne": round(imp["usd"] / imp["tonnes"], 2),
+                # Local share = what Botswana grew / (what it grew + what it imported). It ignores exports and stock changes.
                 "local_share_pct": None if produced is None else round(100 * produced / (produced + imp["tonnes"]), 1),
             })
     table = pd.DataFrame(rows)

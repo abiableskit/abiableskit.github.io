@@ -1,10 +1,12 @@
 """Build the monthly food-imports panel (January 2023 to August 2026) from Statistics Botswana's own reports.
 
+Statistics Botswana only publishes these numbers as PDFs, so I wrote this script to read them out.
+
 Each monthly "Botswana Food & Beverages Imports" report has a Table 3 with about 20-24 months of values by HS chapter.
 Three reports together cover January 2023 to August 2026; for every month the most recent report is used, because
 later reports carry revised figures. A fourth report (August 2024) is read only to measure revisions.
 
-Checks (the script stops if one fails):
+Checks I added (the script stops if one fails), so a parsing mistake can never reach the analysis:
   * every month's chapters add up to the published total (within P0.5m of rounding);
   * every month from January 2023 to August 2026 is present exactly once;
   * the months the original 20-month study used match this build exactly.
@@ -36,6 +38,7 @@ REPORTS = {  # vintage -> file name on statsbots.org.bw
 }
 USE = {"2024-12": ("2023-01", "2023-12"), "2025-12": ("2024-01", "2024-12"), "2026-08": ("2025-01", "2026-08")}
 MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+# The site refuses requests with no browser name, so I send a polite, honest one.
 UA = "Mozilla/5.0 (compatible; portfolio-data-build)"
 
 
@@ -45,6 +48,7 @@ def download(vintage: str) -> Path:
     if not path.exists():
         req = urllib.request.Request(BASE + REPORTS[vintage], headers={"User-Agent": UA})
         data = urllib.request.urlopen(req, timeout=120).read()
+        # Every PDF starts with %PDF. If the site sends an error page instead, I want to know now, not when parsing fails.
         if not data.startswith(b"%PDF"):
             raise RuntimeError(f"{vintage}: the download is not a PDF")
         path.write_bytes(data)
@@ -54,7 +58,9 @@ def download(vintage: str) -> Path:
 def parse_table3(path: Path) -> pd.DataFrame:
     """Rows of Table 3 as a month x chapter table (columns include 'Other' and 'Total')."""
     text = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(path).pages)
+    # I only need Table 3 (values by HS chapter), so I skip everything before it.
     body = text[text.index("Table 3"):]
+    # The header row tells me which chapters this report lists; it changes from year to year.
     header = re.search(r"Period\s*\\?\s*HS\s+([0-9 ]+Other\s+Total)", body)
     cols = [c.zfill(2) if c.isdigit() else c for c in header.group(1).split()]
     year, records = None, {}
@@ -62,11 +68,13 @@ def parse_table3(path: Path) -> pd.DataFrame:
         line = line.strip()
         if "Contribution" in line or "Annex" in line:
             break  # the share-of-total block and the annex follow the values
+        # A month row looks like 'Jan 2025 12.3 45.6 ...'; the year is only written on the first month of each year.
         m = re.match(r"^([A-Za-z]{3})[_ ]?(\d{4})?\s+(.*)$", line)
         if not m or m.group(1).lower() not in MONTHS:
             continue  # quarter and annual total rows
         year = int(m.group(2)) if m.group(2) else year
         values = [float(v.replace(",", "")) for v in re.findall(r"[\d,]+\.\d", m.group(3))]
+        # If a row has the wrong number of values, the PDF text was read wrongly. I stop rather than guess.
         if len(values) != len(cols):
             raise ValueError(f"{path.name}: {line[:40]}... has {len(values)} values for {len(cols)} columns")
         month = f"{year}-{MONTHS[m.group(1).lower()]:02d}"
@@ -83,10 +91,13 @@ def main() -> None:
         gap = (t.drop(columns="Total").sum(axis=1) - t["Total"]).abs()
         assert gap.max() <= 0.5, f"{v}: chapters do not add up to the total in {gap.idxmax()} (gap {gap.max():.1f})"
 
+    # Only the chapters listed in every report, so each category means the same thing in every month.
     common = sorted(set.intersection(*(set(tables[v].columns) for v in USE)) - {"Other", "Total"})
     parts = []
+    # For each month I use the newest report that covers it, because later reports carry corrected figures.
     for v, (start, end) in USE.items():
         t = tables[v].loc[start:end, common + ["Total"]].copy()
+        # 'Rest' is everything else, worked out from the published total so the categories still add up.
         t["Rest"] = (t["Total"] - t[common].sum(axis=1)).round(1)
         t["source_report"] = f"Food & Beverages Imports, {pd.Timestamp(v).strftime('%B %Y')}"
         parts.append(t)
@@ -105,6 +116,7 @@ def main() -> None:
     long.sort_values(["chapter", "month"]).to_csv(DATA_DIR / "monthly_imports_2023_2026.csv", index=False)
 
     # revisions: how much later reports changed figures already published
+    # I measure how much later reports changed earlier months, to show revisions are too small to matter.
     rows = []
     for a, b in [("2024-08", "2024-12"), ("2024-12", "2025-12"), ("2025-12", "2026-08")]:
         both = tables[a].index.intersection(tables[b].index)
