@@ -8,7 +8,7 @@
   <meta name="description" content="Data analyst portfolio: SQL and Python analysis, A/B testing, dashboards, data pipelines with dbt, and full-stack web apps.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="abiableskit · Data Analyst Portfolio">
-  <meta property="og:description" content="Five projects across data analysis, BI dashboards, data engineering and web development, each with code and results.">
+  <meta property="og:description" content="Data analytics and engineering for mining, fuel, logistics and finance, plus SQL, BI and web projects, each with code and results.">
   <meta property="og:url" content="https://abiableskit.github.io/">
   <meta property="og:image" content="https://abiableskit.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
+  <a class="skip" href="#industry">Skip to projects</a>
 
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top">abiableskit<span>.</span></a>
       <nav aria-label="Main">
+        <a href="#industry">Industry</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -43,27 +44,86 @@
         so the tools I make get used.
       </p>
       <div class="cta">
-        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn primary" href="#industry">See my work</a>
         <a class="btn" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub ↗</a>
         <!-- ✏️ Replace # with your LinkedIn profile URL -->
         <a class="btn" href="#contact">LinkedIn ↗</a>
       </div>
       <dl class="stats">
-        <div><dt>Projects shipped</dt><dd>5</dd></div>
-        <div><dt>Automated tests</dt><dd>100</dd></div>
-        <div><dt>Records analysed</dt><dd>98K+</dd></div>
-        <div><dt>Data-quality checks</dt><dd>22</dd></div>
+        <div><dt>Projects shipped</dt><dd>6</dd></div>
+        <div><dt>Automated tests</dt><dd>117</dd></div>
+        <div><dt>Industries covered</dt><dd>5</dd></div>
+        <div><dt>Data-quality checks</dt><dd>70</dd></div>
       </dl>
+    </section>
+
+    <!-- ============ Industry project ============ -->
+    <section id="industry" class="wrap section">
+      <h2 class="section-title"><span class="num">01</span> Industry project: mining, fuel, logistics &amp; finance</h2>
+
+      <article class="feature industry">
+        <div class="feature-text">
+          <p class="tag">Data engineering · Machine learning · BI · Featured</p>
+          <h3>Lesedi Copper: Operational Intelligence Platform</h3>
+          <p>
+            A data platform for a fictional copper mine near Ghanzi, Botswana. It combines five company systems
+            (fleet sensors, maintenance, the processing plant, diesel supply, haulage to Walvis Bay and the finance ERP)
+            in one tested warehouse, then answers each department's key questions.
+          </p>
+          <ul class="results">
+            <li><strong>73%</strong> of truck breakdowns predicted ≥2 days early by flagging 3 trucks a day (machine learning)</li>
+            <li><strong>48</strong> data tests, including cross-system reconciliations (finance vs fuel vs transport)</li>
+            <li><strong>6.7 days</strong> of diesel cover in a supply shock, traced to part-filled tankers</li>
+            <li><strong>9×</strong> more profit risk from the copper price than from diesel, using Monte Carlo and sensitivity analysis</li>
+          </ul>
+          <ul class="chips">
+            <li>Python</li><li>dbt</li><li>DuckDB</li><li>SQL</li><li>scikit-learn</li><li>statsmodels</li><li>Streamlit</li><li>GitHub Actions</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Explore the platform ↗</a>
+          </div>
+        </div>
+        <figure class="feature-media">
+          <img src="assets/lesedi-control_tower.png" width="1440" height="1000" alt="Control-tower dashboard showing copper produced, fleet availability, on-time shipments, EBITDA and C1 cash cost, with revenue and margin by month." loading="lazy">
+        </figure>
+      </article>
+
+      <div class="modules">
+        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/01_mining_operations.ipynb" target="_blank" rel="noopener">
+          <img src="assets/lesedi-mining_predictive_maintenance.png" alt="" loading="lazy">
+          <span class="tag">⛏️ Mining</span>
+          <strong>Production &amp; predictive maintenance</strong>
+          <span>Budget variance by volume, grade and recovery; a breakdown-prediction model tested on unseen months.</span>
+        </a>
+        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/02_fuel_and_energy.ipynb" target="_blank" rel="noopener">
+          <img src="assets/lesedi-fuel_days_of_cover.png" alt="" loading="lazy">
+          <span class="tag">⛽ Fuel &amp; energy</span>
+          <strong>Diesel supply risk</strong>
+          <span>Days of cover, supplier lead times, safety stock and reorder points, and a 30-day forecast.</span>
+        </a>
+        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/03_supply_chain_logistics.ipynb" target="_blank" rel="noopener">
+          <img src="assets/lesedi-logistics_scorecard.png" alt="" loading="lazy">
+          <span class="tag">🚛 Supply chain</span>
+          <strong>Trans-Kalahari logistics</strong>
+          <span>Transporter scorecard, border delays, regression of delay drivers, and a reallocation scenario.</span>
+        </a>
+        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/04_finance.ipynb" target="_blank" rel="noopener">
+          <img src="assets/lesedi-finance_unit_costs.png" alt="" loading="lazy">
+          <span class="tag">💰 Finance</span>
+          <strong>Unit costs, margins &amp; risk</strong>
+          <span>C1 cash cost per pound, EBITDA with royalties, tornado sensitivity and a Monte Carlo cash outlook.</span>
+        </a>
+      </div>
     </section>
 
     <!-- ============ Projects ============ -->
     <section id="projects" class="wrap section">
-      <h2 class="section-title"><span class="num">01</span> Projects</h2>
+      <h2 class="section-title"><span class="num">02</span> More projects</h2>
 
       <!-- Featured: analysis -->
       <article class="feature">
         <div class="feature-text">
-          <p class="tag">Data analysis · Featured</p>
+          <p class="tag">Data analysis</p>
           <h3>Customer &amp; Marketing Analysis</h3>
           <p>
             An online retailer's leadership asked four questions before planning next year. I answered them
@@ -192,11 +252,11 @@
 
     <!-- ============ Skills ============ -->
     <section id="skills" class="wrap section">
-      <h2 class="section-title"><span class="num">02</span> Skills</h2>
+      <h2 class="section-title"><span class="num">03</span> Skills</h2>
       <div class="skills">
         <div>
           <h3>Analysis</h3>
-          <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy</li><li>Statistics &amp; A/B testing</li><li>Cohort &amp; RFM analysis</li><li>Jupyter notebooks</li></ul>
+          <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy</li><li>Statistics &amp; A/B testing</li><li>Machine learning (scikit-learn)</li><li>Cohort &amp; RFM analysis</li><li>Jupyter notebooks</li></ul>
         </div>
         <div>
           <h3>Visualisation &amp; BI</h3>
@@ -204,7 +264,7 @@
         </div>
         <div>
           <h3>Data engineering</h3>
-          <ul><li>dbt &amp; dimensional modelling</li><li>DuckDB</li><li>ELT pipelines</li><li>Data-quality testing</li></ul>
+          <ul><li>dbt &amp; dimensional modelling</li><li>DuckDB</li><li>ELT pipelines</li><li>Data-quality testing</li><li>Pipeline orchestration</li></ul>
         </div>
         <div>
           <h3>Software</h3>
@@ -215,7 +275,7 @@
 
     <!-- ============ Contact ============ -->
     <section id="contact" class="wrap section contact">
-      <h2 class="section-title"><span class="num">03</span> Let's talk</h2>
+      <h2 class="section-title"><span class="num">04</span> Let's talk</h2>
       <p class="lead">I'm looking for data analyst roles in Botswana or remote. If you have a role, a question, or feedback on a project, I'd love to hear from you.</p>
       <div class="cta">
         <!-- ✏️ Replace with your LinkedIn URL -->
