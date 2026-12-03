@@ -29,6 +29,7 @@
       </a>
       <nav class="primary-nav" aria-label="Main">
         <a href="#industry">Featured project</a>
+        <a href="#demos">Try the analysis</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -49,6 +50,7 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#industry">View featured project</a>
+          <a class="btn btn-secondary" href="#demos">Try the analysis</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn profile</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub profile</a>
         </div>
@@ -140,8 +142,98 @@
       </div>
     </section>
 
+    <!-- ============ Interactive demos ============ -->
+    <section id="demos" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Try the analysis</p>
+          <h2>Three decisions you can test yourself</h2>
+          <p class="section-intro">Each demo runs on the projects' real outputs: the trained model's results, the association
+            rules from the warehouse and the A/B test sessions. Change the input and the numbers come from the data, not from an
+            illustration. The data itself is synthetic.</p>
+        </header>
+
+        <!-- 1. Predictive maintenance -->
+        <article class="demo" id="demo-maintenance" aria-labelledby="dm-title">
+          <div class="demo-text">
+            <p class="label">Lesedi Copper · Predictive maintenance</p>
+            <h3 id="dm-title">How many trucks should we inspect each day?</h3>
+            <p>The model ranks all 40 haul trucks by breakdown risk every morning. A planner can only inspect a few, so the real
+              question is the trade-off: more inspections catch more breakdowns, but more of the alerts turn out to be false.</p>
+            <div class="control">
+              <label for="dm-range">Trucks inspected per day: <output id="dm-out" for="dm-range">3</output></label>
+              <input type="range" id="dm-range" min="1" max="8" step="1" value="3">
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="dm-catch-n">Breakdowns caught 2+ days early</dt><dd id="dm-catch">–</dd></div>
+              <div><dt>Alerts that were real</dt><dd id="dm-precision">–</dd></div>
+              <div><dt>Caught by the simpler baseline model</dt><dd id="dm-base">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="dm-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="dm-chart" viewBox="0 0 560 330" role="img" aria-labelledby="dm-cap"></svg>
+            <figcaption id="dm-cap">Share of the 190 breakdowns in six months the model never saw that were flagged 2 to 7 days
+              ahead, by inspection budget. <span class="key"><i class="k-navy"></i>Gradient boosting</span>
+              <span class="key"><i class="k-grey"></i>Logistic regression baseline</span></figcaption>
+          </figure>
+        </article>
+
+        <!-- 2. Market basket -->
+        <article class="demo" id="demo-basket" aria-labelledby="db-title">
+          <div class="demo-text">
+            <p class="label">Lesedi Copper · Market basket analysis</p>
+            <h3 id="db-title">A mechanic starts a repair. What else will they need?</h3>
+            <p>Association rules from 719 breakdown repairs show which spare parts are used together. Strong rules become
+              pre-packed repair kits, so the job is not stopped waiting for stores.</p>
+            <div class="control">
+              <label for="db-select">First part used in the repair</label>
+              <select id="db-select"></select>
+            </div>
+            <p class="demo-finding" id="db-finding" aria-live="polite"></p>
+          </div>
+          <div class="demo-chart">
+            <table class="rules" aria-describedby="db-note">
+              <caption class="visually-hidden">Parts used in the same repair</caption>
+              <thead><tr><th scope="col">Also needed</th><th scope="col">How often <span class="th-sub">confidence</span></th><th scope="col" class="num">Lift</th><th scope="col" class="num">Lead time</th></tr></thead>
+              <tbody id="db-rows"></tbody>
+            </table>
+            <p class="chart-note" id="db-note"><strong>Kit</strong>: needed at least 60% of the time and at least twice as often as
+              in an average repair. <strong>Lift</strong>: how many times more likely than in an average repair.</p>
+          </div>
+        </article>
+
+        <!-- 3. A/B test -->
+        <article class="demo" id="demo-ab" aria-labelledby="da-title">
+          <div class="demo-text">
+            <p class="label">Customer analysis · A/B test</p>
+            <h3 id="da-title">When could we have trusted the result?</h3>
+            <p>An online store tested free shipping over $50 on 40,000 sessions over four weeks. Step through the test day by day
+              to see why stopping early is risky: the early estimate is far larger than the final one.</p>
+            <div class="control">
+              <label for="da-range">Results after day <output id="da-out" for="da-range">28</output> of 28</label>
+              <input type="range" id="da-range" min="1" max="28" step="1" value="28">
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="da-conv-n">Conversion with free shipping</dt><dd id="da-conv">–</dd></div>
+              <div><dt id="da-ci">Estimated lift (95% interval)</dt><dd id="da-lift">–</dd></div>
+              <div><dt>p-value</dt><dd id="da-p">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="da-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="da-chart" viewBox="0 0 560 330" role="img" aria-labelledby="da-cap"></svg>
+            <figcaption id="da-cap">Estimated lift in conversion with its 95% confidence interval, using every session up to each
+              day. Where the band crosses zero, the test cannot yet tell the difference from no effect.</figcaption>
+          </figure>
+        </article>
+
+        <noscript><p class="note">The interactive demos need JavaScript. The results are in the project notebooks linked below.</p></noscript>
+      </div>
+    </section>
+
     <!-- ============ Projects ============ -->
-    <section id="projects" class="section section-alt">
+    <section id="projects" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Selected work</p>
@@ -270,7 +362,7 @@
     </section>
 
     <!-- ============ Skills ============ -->
-    <section id="skills" class="section">
+    <section id="skills" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Expertise</p>
@@ -321,6 +413,7 @@
     </div>
   </footer>
 
+  <script src="demos.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

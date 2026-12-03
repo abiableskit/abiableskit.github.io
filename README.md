@@ -9,3 +9,8 @@ To edit: change `index.html` (text and links) or `styles.css` (look), then commi
 ## Updating the Taskflow live demo
 The demo at `/taskflow-kanban/` is a built copy of the [Taskflow](https://github.com/abiableskit/taskflow-kanban) app. After changing
 Taskflow, run `./update-taskflow-demo.sh` from this folder: it tests and builds the app, copies the build here, and publishes it.
+
+## Updating the interactive demos
+The "Try the analysis" section (`demos.js`) reads `assets/demo-data.json`, which holds real outputs from the Lesedi Copper
+model and warehouse and the customer-analysis A/B test. After those projects change, rebuild Lesedi
+(`python -m pipeline.run all`) and run `python tools/export_demo_data.py` from this folder, then commit the new JSON.
