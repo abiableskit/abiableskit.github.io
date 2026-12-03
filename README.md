@@ -18,4 +18,6 @@ model and warehouse and the customer-analysis A/B test. After those projects cha
 ## Botswana food imports page
 `/botswana-food-imports/` is built on Statistics Botswana's published reports. In that folder:
 `python build_data.py` downloads the reports, extracts Table 3 and checks it (writes `data/`);
-`python analysis.py` runs the walk-forward test and writes `data.json`, which the page reads; `pytest` runs the checks.
+`python analysis.py` runs the walk-forward test and writes `data.json`, which the page reads;
+`python build_supply.py` joins FAOSTAT cereal production with UN Comtrade import tonnes (2021–2024), checks Comtrade
+against Statistics Botswana and writes `supply.json`; `pytest` runs the checks.

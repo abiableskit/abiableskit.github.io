@@ -1,4 +1,5 @@
-/* Botswana food imports page. Data: data.json, written by analysis.py (from data/ built by build_data.py). */
+/* Botswana food imports page. Data: data.json, written by analysis.py (from data/ built by build_data.py),
+   and supply.json, written by build_supply.py. */
 (function () {
   "use strict";
 
@@ -239,6 +240,63 @@
     range.addEventListener("input", update);
   }
 
+  /* ---------- Context: cereals grown locally vs imported (annual, supply.json from build_supply.py) ---------- */
+  function cereals(sup) {
+    const W = 560, H = 330, M = { top: 28, right: 12, bottom: 40, left: 52 };
+    const PW = W - M.left - M.right, PH = H - M.top - M.bottom, svg = $("sc-chart");
+    const kt = (t) => t >= 100000 ? `${Math.round(t / 1000)}k` : t >= 10000 ? `${Math.round(t / 1000)}k` : t >= 1000 ? `${(t / 1000).toFixed(1)}k` : `${Math.round(t)}`;
+    const tonnes = (t) => `${Math.round(t / 1000).toLocaleString("en-GB")},000 t`;
+    const share = (r) => r.local_share_pct === null ? "None recorded" : `${r.local_share_pct.toFixed(r.local_share_pct < 10 ? 1 : 0)}%`;
+    const fx = sup.checks.implied_pula_per_usd;
+    $("sc-fx").textContent = `${Object.values(fx).map((v) => v.toFixed(1)).join(" and ")}`;
+
+    function draw(crop) {
+      const rows = sup.rows.filter((r) => r.crop === crop);
+      const byYear = Object.fromEntries(rows.map((r) => [r.year, r]));
+      const max = Math.max(...rows.map((r) => Math.max(r.import_tonnes, r.production_tonnes || 0))) * 1.1;
+      const y = (v) => M.top + PH - (PH * v) / max;
+      svg.replaceChildren();
+      const axis = el("g", { class: "axis" }, svg);
+      const step = max > 200000 ? 100000 : max > 80000 ? 25000 : 10000;
+      for (let v = 0; v <= max; v += step) {
+        el("line", { x1: M.left, x2: W - M.right, y1: y(v), y2: y(v), class: v === 0 ? "zero" : "grid" }, axis);
+        el("text", { x: M.left - 8, y: y(v) + 4, style: "text-anchor:end" }, axis, v === 0 ? "0" : kt(v));
+      }
+      const slot = PW / sup.years.length, bw = Math.min(46, slot * 0.32);
+      sup.years.forEach((yr, i) => {
+        const r = byYear[yr], cx = M.left + slot * (i + 0.5), g = el("g", {}, svg);
+        const bars = [
+          { v: r.production_tonnes, x: cx - bw - 2, cls: r.production_official ? "sc-prod" : "sc-prod sc-est" },
+          { v: r.import_tonnes, x: cx + 2, cls: "sc-imp" },
+        ];
+        bars.forEach((b) => {
+          if (b.v === null) {
+            el("text", { x: b.x + bw / 2, y: y(0) - 6, class: "bar-label sc-val" }, g, "none");
+            return;
+          }
+          el("rect", { x: b.x, y: y(b.v), width: bw, height: Math.max(1, y(0) - y(b.v)), class: b.cls }, g);
+          el("text", { x: b.x + bw / 2, y: y(b.v) - 6, class: "bar-label sc-val" }, g, kt(b.v));
+        });
+        el("text", { x: cx, y: H - M.bottom + 20, class: "tick" }, g, String(yr) + (r.production_official || r.production_tonnes === null ? "" : "*"));
+        const title = el("title", {}, g);
+        title.textContent = `${yr}: produced ${r.production_tonnes === null ? "no record" : tonnes(r.production_tonnes)} (${r.production_flag}), imported ${tonnes(r.import_tonnes)}`;
+      });
+
+      const first = byYear[2021], mid = byYear[2023], last = byYear[2024];
+      $("sc-first").textContent = share(first);
+      $("sc-last").textContent = share(mid);
+      $("sc-imp").textContent = tonnes(last.import_tonnes);
+      const finding = {
+        Maize: `On official figures, local farms grew ${share(first)} of the maize Botswana used in 2021 and ${share(mid)} in 2023. Imports rose to ${tonnes(last.import_tonnes)} in 2024; with the outside estimate of the 2024 harvest, the local share is about ${share(last)}.`,
+        Sorghum: `Botswana grew ${share(first)} of its sorghum in 2021 and ${share(mid)} in 2023. Imports then rose to ${tonnes(last.import_tonnes)} in 2024, more than the ${tonnes(last.production_tonnes)} outside estimate of the local harvest. Confirm with the official 2024 figure before relying on it.`,
+        Wheat: `Almost all wheat is imported: local farms supplied between ${Math.min(...rows.map((r) => r.local_share_pct)).toFixed(1)}% and ${Math.max(...rows.map((r) => r.local_share_pct)).toFixed(1)}% each year.`,
+        Rice: `FAOSTAT records no rice grown in Botswana, so all of it is imported: ${tonnes(first.import_tonnes)} in 2021, rising to ${tonnes(last.import_tonnes)} in 2024.`,
+      }[crop];
+      $("sc-finding").textContent = finding + " These figures show what happened, not why.";
+    }
+    segmented($("sc-crop"), sup.crops.map((c) => ({ value: c, label: c })), "Maize", draw);
+  }
+
   function headline(data) {
     const c = data.three_month.methods[data.three_month.chosen];
     $("kf-auc").textContent = c.auc.toFixed(2);
@@ -249,6 +307,11 @@
     $("sig-3").textContent = data.signal_12m_auc["3"].toFixed(2);
     $("sig-1").textContent = data.signal_12m_auc["1"].toFixed(2);
   }
+
+  fetch("supply.json")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(cereals)
+    .catch((e) => { console.error(e); $("sc-finding").textContent = "The cereal data could not be loaded. Run build_supply.py."; });
 
   fetch("data.json")
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })

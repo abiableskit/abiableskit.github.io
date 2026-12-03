@@ -29,6 +29,7 @@
       <nav class="primary-nav" aria-label="Page">
         <a href="#imports">Imports</a>
         <a href="#data">Data</a>
+        <a href="#cereals">Cereals</a>
         <a href="#model">Prediction</a>
         <a href="#months">Results</a>
         <a href="#recommendations">Advice</a>
@@ -134,8 +135,60 @@
       </div>
     </section>
 
+    <!-- ============ Cereals: production vs imports ============ -->
+    <section id="cereals" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Descriptive · Context</p>
+          <h2>Cereals: grown here or imported?</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="sc-title">
+          <div class="demo-text">
+            <h3 id="sc-title">Local harvest against imports</h3>
+            <p>Cereals are the largest import category. Adding FAOSTAT production and UN Comtrade import quantities shows how
+              much of each grain came from local farms, 2021 to 2024, in tonnes.</p>
+            <div class="control">
+              <span class="control-label" id="sc-label">Grain</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="sc-label" id="sc-crop"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Grown locally, 2021</dt><dd id="sc-first">–</dd></div>
+              <div><dt>Grown locally, 2023</dt><dd id="sc-last">–</dd></div>
+              <div><dt>Imported, 2024</dt><dd id="sc-imp">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="sc-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="sc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="sc-cap"></svg>
+            <figcaption id="sc-cap">Tonnes produced locally (dark) and imported (light) each year. Paler, outlined production bars
+              (years marked *) are not official figures. Local share = production ÷ (production + imports).</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs">
+          <div>
+            <h3>Sources</h3>
+            <ul><li>Production: FAOSTAT, with each value's quality flag kept</li><li>Imports: UN Comtrade, Botswana's imports from the world, with quantities</li><li>The exact Comtrade queries are saved with the code so anyone can re-run them</li></ul>
+          </div>
+          <div>
+            <h3>Checks</h3>
+            <ul><li>Comtrade agrees with Statistics Botswana: their cereal totals imply <span id="sc-fx">13.6</span> pula per dollar, the actual rate in 2023 and 2024</li><li>FAOSTAT production equals harvested area × yield</li><li>The four grains add up to less than all cereals</li></ul>
+          </div>
+          <div>
+            <h3>Read with care</h3>
+            <ul><li>2024 maize and sorghum harvests are round estimates from outside FAOSTAT, so the firm comparison is 2021–2023</li><li>The share ignores exports and changes in stocks</li><li>Imported flour and meal (<span id="sc-flour">about 5,000</span> tonnes a year) are left out; they are about 1% of cereal imports</li></ul>
+          </div>
+          <div>
+            <h3>What it does not show</h3>
+            <ul><li>Why local output fell: drought, prices and planting all play a part, and these data cannot separate them</li><li>Prices paid to local farmers: BAMB publishes no monthly series, so local and import prices are not compared</li><li>Annual data are not used in the monthly model: four yearly values cannot be matched to 44 months</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ Predictive ============ -->
-    <section id="model" class="section">
+    <section id="model" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Predictive · What will happen</p>
@@ -184,7 +237,7 @@
     </section>
 
     <!-- ============ Test months ============ -->
-    <section id="months" class="section section-alt">
+    <section id="months" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Test period · September 2025 to August 2026</p>
@@ -226,7 +279,7 @@
     </section>
 
     <!-- ============ Prescriptive ============ -->
-    <section id="recommendations" class="section">
+    <section id="recommendations" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Prescriptive · What to do</p>
