@@ -1,0 +1,10 @@
+# Only the built website is published. Source code, tests, data and tools stay private.
+*.py
+*.sh
+*.md
+LICENSE
+tools/
+**/data/
+**/pdf/
+**/__pycache__/
+**/.pytest_cache/

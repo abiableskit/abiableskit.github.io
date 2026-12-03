@@ -389,3 +389,5 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 @media (max-width: 640px) {
   .demo-chart svg .sc-val { font-size: 18px; }
 }
+
+.site-footer .rights { flex-basis: 100%; font-size: .85rem; opacity: .85; }
