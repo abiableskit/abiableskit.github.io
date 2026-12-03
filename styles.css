@@ -174,3 +174,5 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -.02em; }
 
 /* Stop anchor jumps short of the sticky nav so section labels stay visible */
 section[id] { scroll-margin-top: 72px; }
+
+.note { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
