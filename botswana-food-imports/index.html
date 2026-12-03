@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botswana Food Imports · Abia Bleskit</title>
+  <meta name="description" content="Analysis of Botswana's monthly food and beverage imports from Statistics Botswana data, with a walk-forward tested model of which import categories will rise next month.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botswana Food Imports: which categories will rise next month?">
+  <meta property="og:description" content="Real Statistics Botswana data, 17 import categories over 20 months, and an honest test of whether a model beats a rule of thumb.">
+  <meta property="og:url" content="https://abiableskit.github.io/botswana-food-imports/">
+  <meta property="og:image" content="https://abiableskit.github.io/assets/og.png">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#imports">Imports</a>
+        <a href="#model">Model</a>
+        <a href="#august">August test</a>
+        <a href="#recommendations">Recommendations</a>
+        <a href="../#projects">All projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Public data · Statistics Botswana · Machine learning</p>
+        <h1 class="h1-wide">Botswana food imports: which categories will rise next month?</h1>
+        <p class="lead">
+          Botswana imports much of its food, so importers, wholesalers and trade analysts need early warning of which categories
+          are about to rise. Using the official monthly figures for 17 food and beverage categories, I describe what the country
+          imports, then test whether recent history can predict next month's direction, and whether a model does better than a
+          simple rule of thumb.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#imports">Explore the data</a>
+          <a class="btn btn-secondary" href="analysis.py">Analysis code (Python)</a>
+          <a class="btn btn-secondary" href="data/monthly_imports_by_chapter.csv">Data (CSV)</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">August 2026 at a glance</h2>
+          <dl class="kf-grid">
+            <div><dd>P1.19bn</dd><dt>Food and beverage imports in the month</dt></div>
+            <div><dd>14.5%</dd><dt>Of all Botswana's imports</dt></div>
+            <div><dd>35%</dd><dt>From just two categories: cereals and beverages</dt></div>
+            <div><dd>20 × 17</dd><dt>Months × categories analysed (Jan 2025 to Aug 2026)</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Descriptive ============ -->
+    <section id="imports" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Descriptive · What happened</p>
+          <h2>What Botswana imports, month by month</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="fi-title">
+          <div class="demo-text">
+            <h3 id="fi-title">Pick a category</h3>
+            <p>Monthly import value in million pula. Categories are listed by their size in August 2026; click a bar or use the list.</p>
+            <div class="control">
+              <label for="fi-select">Import category</label>
+              <select id="fi-select"></select>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fi-latest-l">August 2026</dt><dd id="fi-latest">–</dd></div>
+              <div><dt>Versus August 2025</dt><dd id="fi-yoy">–</dd></div>
+              <div><dt>Share of food imports</dt><dd id="fi-share">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fi-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fi-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fi-cap"></svg>
+            <figcaption id="fi-cap">Monthly imports for the selected category, January 2025 to August 2026, P million. The dashed
+              line is the category's 20-month average.</figcaption>
+          </figure>
+        </article>
+
+        <h3 class="subhead">August 2026 by category</h3>
+        <div class="rank" id="fi-rank" role="list"></div>
+        <p class="chart-note">Source: Statistics Botswana, <em>Botswana Food &amp; Beverage Imports, August 2026</em>, Table 3.
+          The 17 categories sum to P1,190.1 million, matching the published total.</p>
+      </div>
+    </section>
+
+    <!-- ============ Predictive ============ -->
+    <section id="model" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Predictive · What will happen</p>
+          <h2>Can recent history predict next month's direction?</h2>
+        </header>
+
+        <div class="two-col">
+          <div class="prose">
+            <p><strong>The question.</strong> For each category, will next month's imports be higher than this month's? A yes/no
+              answer is more useful for early warning than an exact figure, and more realistic with only 20 months of data.</p>
+            <p><strong>The inputs.</strong> This month's value, the two months before, the latest change, the 3-month average, the
+              time of year and the category itself: 289 category-months in total, 47% of them followed by a rise.</p>
+            <p><strong>The test.</strong> Walk-forward validation: train on everything before a month, predict that month, and
+              repeat for March to July 2026. August 2026 was kept back as a final test. Every model is compared with a rule of thumb
+              that needs no training: <em>a category that is below its 3-month average tends to bounce back.</em></p>
+          </div>
+          <div>
+            <table class="rules results">
+              <caption class="visually-hidden">Model comparison</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col" class="num">ROC AUC<span class="th-sub">mean, 5 months</span></th><th scope="col" class="num">Spread<span class="th-sub">std. dev.</span></th><th scope="col" class="num">August<span class="th-sub">AUC</span></th></tr></thead>
+              <tbody id="fm-rows"></tbody>
+            </table>
+            <svg id="fm-folds" class="folds" viewBox="0 0 560 172" role="img" aria-labelledby="fm-cap"></svg>
+            <p class="chart-note" id="fm-cap">ROC AUC for each validation month. 0.5 is a coin toss; 1.0 is perfect ranking.</p>
+          </div>
+        </div>
+
+        <p class="demo-finding finding-wide"><strong>Finding:</strong> logistic regression ranked rising categories best on average
+          (AUC 0.74), but only a little better than the rule of thumb (0.69), and its score swung from 0.94 in one month to 0.60
+          in another. Random forest was the least stable (0.19 to 0.94). With 20 months of data, the honest conclusion is that
+          recent history gives a useful <em>signal</em>, not a reliable forecast.</p>
+      </div>
+    </section>
+
+    <!-- ============ Holdout ============ -->
+    <section id="august" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Final test · August 2026</p>
+          <h2>How each method did on a month it never saw</h2>
+        </header>
+        <article class="demo" aria-labelledby="fa-title">
+          <div class="demo-text">
+            <h3 id="fa-title">Which categories were flagged to rise?</h3>
+            <p>Each method gives every category a score using July's data. Categories above the threshold are flagged to rise in
+              August; the table shows what actually happened.</p>
+            <div class="control">
+              <span class="control-label" id="fa-label">Method</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fa-label" id="fa-methods"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Rises correctly flagged</dt><dd id="fa-recall">–</dd></div>
+              <div><dt>Flags that were right</dt><dd id="fa-precision">–</dd></div>
+              <div><dt>Categories called correctly</dt><dd id="fa-accuracy">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fa-finding" aria-live="polite"></p>
+          </div>
+          <div class="demo-chart">
+            <table class="rules holdout">
+              <caption class="visually-hidden">August 2026 predictions by category</caption>
+              <thead><tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+              <tbody id="fa-rows"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Prescriptive ============ -->
+    <section id="recommendations" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Prescriptive · What to do</p>
+          <h2>Recommendations and limits</h2>
+        </header>
+        <div class="skills recs">
+          <div>
+            <h3>Use it as a screen</h3>
+            <ul><li>Rank categories each month and review the top few by hand</li><li>Weight reviews by value: cereals and beverages are 35% of the bill</li><li>Never use the scores alone for orders or policy</li></ul>
+          </div>
+          <div>
+            <h3>Choose by the cost of errors</h3>
+            <ul><li>Missing a rise is costly (stock-outs): logistic regression caught 7 of 9</li><li>False alarms are costly (wasted reviews): random forest was right 5 of 6 times it flagged</li></ul>
+          </div>
+          <div>
+            <h3>Get better data</h3>
+            <ul><li>More months, to train and test on full seasons</li><li>Quantities and unit prices, to separate price from volume</li><li>Exchange rates and South African food prices as inputs</li></ul>
+          </div>
+          <div>
+            <h3>Know the limits</h3>
+            <ul><li>Values only: a rise may be price, volume or the pula</li><li>Scores rank categories; they are not probabilities</li><li>The publication labels chapter 04 inconsistently; I used chapter codes</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">About this project</p>
+          <h2>Real data, honest results</h2>
+          <p>Unlike my simulated projects, this one uses the official figures as published. The code reproduces every number on
+            this page from the CSV: <code>python analysis.py</code>.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="../#projects">See all projects</a>
+          <a class="btn btn-outline-light" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
+      <p>Data: Statistics Botswana, Botswana Food &amp; Beverage Imports, August 2026 · <a href="../">Portfolio</a></p>
+    </div>
+  </footer>
+  <script src="food.js" defer></script>
+</body>
+</html>

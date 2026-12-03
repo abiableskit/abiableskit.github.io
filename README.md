@@ -2,7 +2,7 @@
 
 My portfolio site: **https://abiableskit.github.io**
 
-A single hand-written HTML + CSS page (no framework, no build step) showcasing five projects across data analysis, BI, data engineering and web development. GitHub Pages serves it straight from the `main` branch.
+Hand-written HTML, CSS and a little JavaScript (no framework, no build step) showcasing seven projects across data analysis, machine learning, BI, data engineering and web development. GitHub Pages serves it straight from the `main` branch.
 
 To edit: change `index.html` (text and links) or `styles.css` (look), then commit and push. The site updates within a minute.
 
@@ -14,3 +14,8 @@ Taskflow, run `./update-taskflow-demo.sh` from this folder: it tests and builds 
 The "Try the analysis" section (`demos.js`) reads `assets/demo-data.json`, which holds real outputs from the Lesedi Copper
 model and warehouse and the customer-analysis A/B test. After those projects change, rebuild Lesedi
 (`python -m pipeline.run all`) and run `python tools/export_demo_data.py` from this folder, then commit the new JSON.
+
+## Botswana food imports page
+`/botswana-food-imports/` is a project page built on Statistics Botswana's published figures
+(`botswana-food-imports/data/`). `python botswana-food-imports/analysis.py` re-runs the models and rewrites `data.json`,
+which the page reads.
