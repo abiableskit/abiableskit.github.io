@@ -148,10 +148,16 @@
 
   /* ---------- Predictive: method comparison ---------- */
   function comparison(data) {
-    const svg = $("fm-ci"), W = 560, L = 190, R = 20, row = 40, top = 22;
-    const x = (a) => L + (W - L - R) * Math.max(0, Math.min(1, a));
+    const svg = $("fm-ci");
+    let current = "3", compact = null;
 
     function render(h) {
+      current = h;
+      // Narrow screens: labels go on their own line above each interval and the drawing is narrower, so text stays readable.
+      compact = svg.parentElement.clientWidth < 520;
+      const W = compact ? 340 : 560, L = compact ? 12 : 190, R = compact ? 14 : 20, row = compact ? 50 : 40, top = compact ? 22 : 22;
+      const lift = compact ? 14 : 0;  // space for the label line
+      const x = (a) => L + (W - L - R) * Math.max(0, Math.min(1, a));
       const res = h === "3" ? data.three_month : data.one_month, names = Object.keys(res.methods);
       const body = $("fm-rows");
       body.replaceChildren();
@@ -165,14 +171,18 @@
       });
 
       svg.replaceChildren();
+      const H = top + row * names.length + 14;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.classList.toggle("compact", compact);
       [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
         el("line", { x1: x(t), x2: x(t), y1: top - 10, y2: top + row * names.length - 14, class: t === 0.5 ? "zero" : "grid" }, svg);
-        el("text", { x: x(t), y: top + row * names.length + 2, class: "tick" }, svg, t.toFixed(2));
+        el("text", { x: x(t), y: top + row * names.length + 2, class: "tick" }, svg, compact && (t === 0.25 || t === 0.75) ? "" : t.toFixed(compact ? 1 : 2));
       });
       el("text", { x: x(0.5) + 6, y: top - 2, class: "coin" }, svg, "coin toss");
       names.forEach((name, j) => {
-        const yy = top + 12 + row * j, r = res.methods[name], chosen = name === res.chosen;
-        el("text", { x: L - 12, y: yy + 4, "text-anchor": "end", class: "row-label" + (chosen ? " chosen" : "") }, svg, shortName(name));
+        const yy = top + 12 + lift + row * j - (compact ? 4 : 0), r = res.methods[name], chosen = name === res.chosen;
+        if (compact) el("text", { x: L, y: yy - 12, class: "row-label" + (chosen ? " chosen" : "") }, svg, shortName(name) + `  ${r.auc.toFixed(2)}`);
+        else el("text", { x: L - 12, y: yy + 4, "text-anchor": "end", class: "row-label" + (chosen ? " chosen" : "") }, svg, shortName(name));
         el("line", { x1: x(r.low), x2: x(r.high), y1: yy, y2: yy, class: "range" + (chosen ? " chosen" : "") }, svg);
         const c = el("circle", { cx: x(r.auc), cy: yy, r: 6, class: chosen ? "ci-dot chosen" : "ci-dot" }, svg);
         el("title", {}, c, `${shortName(name)}: ${r.auc.toFixed(3)} (${r.low.toFixed(2)} to ${r.high.toFixed(2)})`);
@@ -194,6 +204,11 @@
       $("fm-finding").textContent = text;
     }
     segmented($("fm-horizon"), [{ value: "1", label: "Next month" }, { value: "3", label: "Three months ahead" }], "3", render);
+    let timer;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if ((svg.parentElement.clientWidth < 520) !== compact) render(current); }, 150);
+    });
   }
 
   /* ---------- Test months explorer ---------- */
