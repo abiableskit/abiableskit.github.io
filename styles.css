@@ -157,7 +157,7 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -.02em; }
 /* Industry project */
 .feature.industry { border-color: color-mix(in srgb, #b87333 45%, var(--border)); }
 .feature.industry .tag { color: #b87333; }
-.modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.modules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 20px; }
 .module {
   display: flex; flex-direction: column; gap: 6px; padding: 14px; color: var(--text);
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
@@ -168,5 +168,6 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -.02em; }
 .module .tag { color: #b87333; margin: 0; }
 .module strong { font-size: 1rem; letter-spacing: -.01em; }
 .module span:last-child { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+@media (max-width: 1100px) { .modules { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .modules { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .modules { grid-template-columns: 1fr; } }

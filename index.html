@@ -51,9 +51,9 @@
       </div>
       <dl class="stats">
         <div><dt>Projects shipped</dt><dd>6</dd></div>
-        <div><dt>Automated tests</dt><dd>117</dd></div>
+        <div><dt>Automated tests</dt><dd>123</dd></div>
         <div><dt>Industries covered</dt><dd>5</dd></div>
-        <div><dt>Data-quality checks</dt><dd>70</dd></div>
+        <div><dt>Data-quality checks</dt><dd>79</dd></div>
       </dl>
     </section>
 
@@ -71,13 +71,14 @@
             in one tested warehouse, then answers each department's key questions.
           </p>
           <ul class="results">
-            <li><strong>73%</strong> of truck breakdowns predicted ≥2 days early by flagging 3 trucks a day (machine learning)</li>
-            <li><strong>48</strong> data tests, including cross-system reconciliations (finance vs fuel vs transport)</li>
+            <li><strong>74%</strong> of truck breakdowns predicted ≥2 days early: logistic regression vs gradient boosting vs a neural network, chosen by cross-validation</li>
+            <li><strong>57</strong> data tests, including cross-system reconciliations (finance vs fuel vs transport)</li>
+            <li><strong>35%</strong> first-time-complete repairs (from 1%) with spare-part kits built by market basket analysis</li>
             <li><strong>6.7 days</strong> of diesel cover in a supply shock, traced to part-filled tankers</li>
             <li><strong>9×</strong> more profit risk from the copper price than from diesel, using Monte Carlo and sensitivity analysis</li>
           </ul>
           <ul class="chips">
-            <li>Python</li><li>dbt</li><li>DuckDB</li><li>SQL</li><li>scikit-learn</li><li>statsmodels</li><li>Streamlit</li><li>GitHub Actions</li>
+            <li>Python</li><li>dbt</li><li>DuckDB</li><li>SQL</li><li>scikit-learn</li><li>Neural networks</li><li>Cross-validation</li><li>Market basket analysis</li><li>statsmodels</li><li>Streamlit</li>
           </ul>
           <div class="links">
             <a class="btn primary" href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Explore the platform ↗</a>
@@ -93,7 +94,7 @@
           <img src="assets/lesedi-mining_predictive_maintenance.png" alt="" loading="lazy">
           <span class="tag">⛏️ Mining</span>
           <strong>Production &amp; predictive maintenance</strong>
-          <span>Budget variance by volume, grade and recovery; a breakdown-prediction model tested on unseen months.</span>
+          <span>Budget variance by volume, grade and recovery; three breakdown models (incl. a neural network) compared by cross-validation and ROC AUC.</span>
         </a>
         <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/02_fuel_and_energy.ipynb" target="_blank" rel="noopener">
           <img src="assets/lesedi-fuel_days_of_cover.png" alt="" loading="lazy">
@@ -112,6 +113,12 @@
           <span class="tag">💰 Finance</span>
           <strong>Unit costs, margins &amp; risk</strong>
           <span>C1 cash cost per pound, EBITDA with royalties, tornado sensitivity and a Monte Carlo cash outlook.</span>
+        </a>
+        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/05_spare_parts_basket_analysis.ipynb" target="_blank" rel="noopener">
+          <img src="assets/lesedi-parts_market_basket.png" alt="" loading="lazy">
+          <span class="tag">🔧 Spare parts</span>
+          <strong>Market basket analysis</strong>
+          <span>Apriori association rules (support, confidence, lift) turned into repair kits and stock rules for slow parts.</span>
         </a>
       </div>
     </section>
@@ -256,7 +263,7 @@
       <div class="skills">
         <div>
           <h3>Analysis</h3>
-          <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy</li><li>Statistics &amp; A/B testing</li><li>Machine learning (scikit-learn)</li><li>Cohort &amp; RFM analysis</li><li>Jupyter notebooks</li></ul>
+          <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy</li><li>Statistics &amp; A/B testing</li><li>Machine learning &amp; neural networks</li><li>Cross-validation, ROC AUC</li><li>Market basket analysis</li><li>Cohort &amp; RFM analysis</li><li>Jupyter notebooks</li></ul>
         </div>
         <div>
           <h3>Visualisation &amp; BI</h3>
