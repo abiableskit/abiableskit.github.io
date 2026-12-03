@@ -185,6 +185,9 @@
       maintenance(data.maintenance);
       basket(data.basket);
       abTest(data.ab_test);
+      // the demos grow the page after load: re-apply a #link so the browser lands on the right section
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
     })
     .catch(() => {
       document.querySelectorAll(".demo-finding").forEach((p) => {

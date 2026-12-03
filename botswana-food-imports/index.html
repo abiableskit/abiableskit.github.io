@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Botswana Food Imports · Abia Bleskit</title>
-  <meta name="description" content="Analysis of Botswana's monthly food and beverage imports from Statistics Botswana data, with a walk-forward tested model of which import categories will rise next month.">
+  <meta name="description" content="Botswana's monthly food and beverage imports, January 2023 to August 2026, from Statistics Botswana reports, with a pre-registered, walk-forward test of which import categories will rise.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Botswana Food Imports: which categories will rise next month?">
-  <meta property="og:description" content="Real Statistics Botswana data, 17 import categories over 20 months, and an honest test of whether a model beats a rule of thumb.">
+  <meta property="og:title" content="Botswana Food Imports: which categories will rise?">
+  <meta property="og:description" content="44 months of official Statistics Botswana data, checked against the published totals, and an honest test of whether a model beats simple rules.">
   <meta property="og:url" content="https://abiableskit.github.io/botswana-food-imports/">
   <meta property="og:image" content="https://abiableskit.github.io/assets/og.png">
   <meta name="theme-color" content="#0b2341">
@@ -28,10 +28,11 @@
       </a>
       <nav class="primary-nav" aria-label="Page">
         <a href="#imports">Imports</a>
-        <a href="#model">Model</a>
-        <a href="#august">August test</a>
-        <a href="#recommendations">Recommendations</a>
-        <a href="../#projects">All projects</a>
+        <a href="#data">Data</a>
+        <a href="#model">Prediction</a>
+        <a href="#months">Results</a>
+        <a href="#recommendations">Advice</a>
+        <a href="../#projects">Portfolio</a>
       </nav>
     </div>
   </header>
@@ -40,27 +41,27 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <p class="overline">Public data · Statistics Botswana · Machine learning</p>
-        <h1 class="h1-wide">Botswana food imports: which categories will rise next month?</h1>
+        <h1 class="h1-wide">Botswana food imports: which categories will rise?</h1>
         <p class="lead">
-          Botswana imports much of its food, so importers, wholesalers and trade analysts need early warning of which categories
-          are about to rise. Using the official monthly figures for 17 food and beverage categories, I describe what the country
-          imports, then test whether recent history can predict next month's direction, and whether a model does better than a
-          simple rule of thumb.
+          Botswana imports much of its food, so importers, wholesalers and trade analysts want early warning of which categories
+          are about to rise. I combined three official Statistics Botswana reports into 44 months of import values for 15 food
+          categories, checked them against the published totals, and tested whether recent history predicts the direction,
+          and whether a model does better than simple rules of thumb.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#imports">Explore the data</a>
-          <a class="btn btn-secondary" href="analysis.py">Analysis code (Python)</a>
-          <a class="btn btn-secondary" href="data/monthly_imports_by_chapter.csv">Data (CSV)</a>
+          <a class="btn btn-secondary" href="analysis.py">Analysis code</a>
+          <a class="btn btn-secondary" href="data/monthly_imports_2023_2026.csv">Data (CSV)</a>
         </div>
       </div>
       <div class="key-figures">
         <div class="wrap">
-          <h2 class="kf-title">August 2026 at a glance</h2>
+          <h2 class="kf-title">At a glance</h2>
           <dl class="kf-grid">
-            <div><dd>P1.19bn</dd><dt>Food and beverage imports in the month</dt></div>
-            <div><dd>14.5%</dd><dt>Of all Botswana's imports</dt></div>
-            <div><dd>35%</dd><dt>From just two categories: cereals and beverages</dt></div>
-            <div><dd>20 × 17</dd><dt>Months × categories analysed (Jan 2025 to Aug 2026)</dt></div>
+            <div><dd>P1.19bn</dd><dt>Food and beverage imports in August 2026, 14.5% of all imports</dt></div>
+            <div><dd>44</dd><dt>Months of official data, January 2023 to August 2026</dt></div>
+            <div><dd id="kf-auc">0.84</dd><dt>ROC AUC, three months ahead, on 12 months the model never saw</dt></div>
+            <div><dd id="kf-diff">+0.20</dd><dt id="kf-diff-l">Better than the best rule of thumb (95% interval +0.11 to +0.30)</dt></div>
           </dl>
         </div>
       </div>
@@ -77,13 +78,13 @@
         <article class="demo" aria-labelledby="fi-title">
           <div class="demo-text">
             <h3 id="fi-title">Pick a category</h3>
-            <p>Monthly import value in million pula. Categories are listed by their size in August 2026; click a bar or use the list.</p>
+            <p>Monthly import value in million pula. Categories are listed by their size in August 2026; click a bar below or use the list.</p>
             <div class="control">
               <label for="fi-select">Import category</label>
               <select id="fi-select"></select>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt id="fi-latest-l">August 2026</dt><dd id="fi-latest">–</dd></div>
+              <div><dt>August 2026</dt><dd id="fi-latest">–</dd></div>
               <div><dt>Versus August 2025</dt><dd id="fi-yoy">–</dd></div>
               <div><dt>Share of food imports</dt><dd id="fi-share">–</dd></div>
             </dl>
@@ -91,66 +92,117 @@
           </div>
           <figure class="demo-chart">
             <svg id="fi-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fi-cap"></svg>
-            <figcaption id="fi-cap">Monthly imports for the selected category, January 2025 to August 2026, P million. The dashed
-              line is the category's 20-month average.</figcaption>
+            <figcaption id="fi-cap">Monthly imports for the selected category, January 2023 to August 2026, P million. The dashed
+              line is the 12-month average, the signal the prediction section relies on.</figcaption>
           </figure>
         </article>
 
         <h3 class="subhead">August 2026 by category</h3>
         <div class="rank" id="fi-rank" role="list"></div>
-        <p class="chart-note">Source: Statistics Botswana, <em>Botswana Food &amp; Beverage Imports, August 2026</em>, Table 3.
-          The 17 categories sum to P1,190.1 million, matching the published total.</p>
+        <p class="chart-note">The 14 categories every report lists separately, plus all other food and beverages. Together they
+          equal the published total of P1,190.1 million.</p>
+      </div>
+    </section>
+
+    <!-- ============ Data ============ -->
+    <section id="data" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Data · Can the numbers be trusted?</p>
+          <h2>How the dataset was built and checked</h2>
+        </header>
+        <div class="skills recs">
+          <div>
+            <h3>Source</h3>
+            <ul><li>Statistics Botswana, <em>Botswana Food &amp; Beverages Imports</em>, Table 3</li><li>Reports for December 2024, December 2025 and August 2026</li><li>The latest report is used for each month, because later reports carry revised figures</li></ul>
+          </div>
+          <div>
+            <h3>Checks</h3>
+            <ul><li>Every month's categories add up to the published total (within P0.3m rounding)</li><li>All 44 months present, none twice</li><li>Matches the original 20-month study exactly</li></ul>
+          </div>
+          <div>
+            <h3>Revisions</h3>
+            <ul id="rev-list"><li>Later reports changed earlier totals by 0.15% on average</li></ul>
+          </div>
+          <div>
+            <h3>Consistent categories</h3>
+            <ul><li>Reports list different small chapters each year</li><li>I keep the 14 listed in every report</li><li>"All other" = published total minus those 14, so it means the same thing every month</li></ul>
+          </div>
+        </div>
+        <p class="chart-note"><code>build_data.py</code> downloads the reports, reads Table 3 and stops if any check fails. Reports
+          before 2023 use a different layout and were not used.</p>
       </div>
     </section>
 
     <!-- ============ Predictive ============ -->
-    <section id="model" class="section section-alt">
+    <section id="model" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Predictive · What will happen</p>
-          <h2>Can recent history predict next month's direction?</h2>
+          <h2>Can recent history predict which categories will rise?</h2>
         </header>
 
         <div class="two-col">
           <div class="prose">
-            <p><strong>The question.</strong> For each category, will next month's imports be higher than this month's? A yes/no
-              answer is more useful for early warning than an exact figure, and more realistic with only 20 months of data.</p>
-            <p><strong>The inputs.</strong> This month's value, the two months before, the latest change, the 3-month average, the
-              time of year and the category itself: 289 category-months in total, 47% of them followed by a rise.</p>
-            <p><strong>The test.</strong> Walk-forward validation: train on everything before a month, predict that month, and
-              repeat for March to July 2026. August 2026 was kept back as a final test. Every model is compared with a rule of thumb
-              that needs no training: <em>a category that is below its 3-month average tends to bounce back.</em></p>
+            <p><strong>The question.</strong> Will a category's imports be higher in the future than this month? Statistics
+              Botswana publishes about two to three months after a month ends, so a one-month-ahead answer arrives too late to act
+              on. I test both one month and <strong>three months ahead</strong>, the horizon a buyer could actually use.</p>
+            <p><strong>The methods.</strong> Two rules that need no training (<em>what fell recovers</em>: below its 3-month
+              average; <em>same as last year</em>: the move over the same months a year earlier), logistic regression and random
+              forest. Inputs: recent changes, distance from the 3- and 12-month averages, last year's move, time of year and category.</p>
+            <p><strong>The test, fixed in advance.</strong> All four were compared on March to August 2025 and the best was chosen.
+              Then every method was scored once on September 2025 to August 2026: 180 predictions, each made with a model retrained
+              only on data available at the time. The intervals resample whole months.</p>
           </div>
           <div>
+            <div class="control">
+              <span class="control-label" id="fm-label">Horizon</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fm-label" id="fm-horizon"></div>
+            </div>
             <table class="rules results">
-              <caption class="visually-hidden">Model comparison</caption>
-              <thead><tr><th scope="col">Method</th><th scope="col" class="num">ROC AUC<span class="th-sub">mean, 5 months</span></th><th scope="col" class="num">Spread<span class="th-sub">std. dev.</span></th><th scope="col" class="num">August<span class="th-sub">AUC</span></th></tr></thead>
+              <caption class="visually-hidden">Method comparison on the 12 test months</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col" class="num">Selection<span class="th-sub">Mar–Aug 2025</span></th><th scope="col" class="num">Test AUC<span class="th-sub">Sep 2025–Aug 2026</span></th><th scope="col" class="num">Rises caught</th></tr></thead>
               <tbody id="fm-rows"></tbody>
             </table>
-            <svg id="fm-folds" class="folds" viewBox="0 0 560 172" role="img" aria-labelledby="fm-cap"></svg>
-            <p class="chart-note" id="fm-cap">ROC AUC for each validation month. 0.5 is a coin toss; 1.0 is perfect ranking.</p>
+            <svg id="fm-ci" class="folds" viewBox="0 0 560 196" role="img" aria-labelledby="fm-cap"></svg>
+            <p class="chart-note" id="fm-cap">Test ROC AUC with 95% interval. 0.5 is a coin toss; 1.0 ranks every rise above every fall.</p>
           </div>
         </div>
 
-        <p class="demo-finding finding-wide"><strong>Finding:</strong> logistic regression ranked rising categories best on average
-          (AUC 0.74), but only a little better than the rule of thumb (0.69), and its score swung from 0.94 in one month to 0.60
-          in another. Random forest was the least stable (0.19 to 0.94). With 20 months of data, the honest conclusion is that
-          recent history gives a useful <em>signal</em>, not a reliable forecast.</p>
+        <p class="demo-finding finding-wide" id="fm-finding" aria-live="polite"></p>
+
+        <article class="insight">
+          <p class="label">What the model learned</p>
+          <h3>Categories drift back to their 12-month average</h3>
+          <p>The model's strongest input by far is how far a category sits below its own 12-month average. On its own, that single
+            measure ranks the test months at an AUC of <strong id="sig-3">0.88</strong> three months ahead
+            (<span id="sig-1">0.78</span> one month ahead). It is a pattern the original 20-month study could not see: it needs more
+            than a year of history. I found it by inspecting the model after the test, so it is an explanation, not a pre-registered
+            method.</p>
+        </article>
       </div>
     </section>
 
-    <!-- ============ Holdout ============ -->
-    <section id="august" class="section">
+    <!-- ============ Test months ============ -->
+    <section id="months" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Final test · August 2026</p>
-          <h2>How each method did on a month it never saw</h2>
+          <p class="kicker">Test period · September 2025 to August 2026</p>
+          <h2>Every prediction, month by month</h2>
         </header>
         <article class="demo" aria-labelledby="fa-title">
           <div class="demo-text">
             <h3 id="fa-title">Which categories were flagged to rise?</h3>
-            <p>Each method gives every category a score using July's data. Categories above the threshold are flagged to rise in
-              August; the table shows what actually happened.</p>
+            <p>Pick a month and a method. Each category is ranked by the method's score, using only data available at the time; the
+              last column shows what actually happened.</p>
+            <div class="control">
+              <label for="fa-range">Outcome month: <output id="fa-out" for="fa-range">–</output></label>
+              <input type="range" id="fa-range" min="0" max="11" step="1" value="11">
+            </div>
+            <div class="control">
+              <span class="control-label" id="fa-h-label">Horizon</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fa-h-label" id="fa-horizon"></div>
+            </div>
             <div class="control">
               <span class="control-label" id="fa-label">Method</span>
               <div class="segmented" role="radiogroup" aria-labelledby="fa-label" id="fa-methods"></div>
@@ -164,7 +216,7 @@
           </div>
           <div class="demo-chart">
             <table class="rules holdout">
-              <caption class="visually-hidden">August 2026 predictions by category</caption>
+              <caption class="visually-hidden">Predictions by category for the selected month</caption>
               <thead><tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
               <tbody id="fa-rows"></tbody>
             </table>
@@ -174,7 +226,7 @@
     </section>
 
     <!-- ============ Prescriptive ============ -->
-    <section id="recommendations" class="section section-alt">
+    <section id="recommendations" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Prescriptive · What to do</p>
@@ -182,20 +234,20 @@
         </header>
         <div class="skills recs">
           <div>
-            <h3>Use it as a screen</h3>
-            <ul><li>Rank categories each month and review the top few by hand</li><li>Weight reviews by value: cereals and beverages are 35% of the bill</li><li>Never use the scores alone for orders or policy</li></ul>
+            <h3>Use it as a quarterly screen</h3>
+            <ul><li>Each month, rank categories by their chance of rising over the next three months</li><li>Review the top few by hand, starting with the largest: cereals and beverages are 35% of the bill</li><li>Use it to time supplier talks and stock reviews, not to set order quantities</li></ul>
           </div>
           <div>
-            <h3>Choose by the cost of errors</h3>
-            <ul><li>Missing a rise is costly (stock-outs): logistic regression caught 7 of 9</li><li>False alarms are costly (wasted reviews): random forest was right 5 of 6 times it flagged</li></ul>
+            <h3>Start simple</h3>
+            <ul><li>"Below its 12-month average" captures most of the signal and anyone can check it</li><li>Add the model where its extra accuracy is worth the upkeep</li><li>One month ahead, the method chosen in advance was the simple recovery rule; the models only did better in hindsight</li></ul>
           </div>
           <div>
             <h3>Get better data</h3>
-            <ul><li>More months, to train and test on full seasons</li><li>Quantities and unit prices, to separate price from volume</li><li>Exchange rates and South African food prices as inputs</li></ul>
+            <ul><li>Quantities and unit prices, to separate price from volume</li><li>Exchange rates and South African food prices as inputs</li><li>Faster customs data, to remove the 2–3 month delay</li></ul>
           </div>
           <div>
             <h3>Know the limits</h3>
-            <ul><li>Values only: a rise may be price, volume or the pula</li><li>Scores rank categories; they are not probabilities</li><li>The publication labels chapter 04 inconsistently; I used chapter codes</li></ul>
+            <ul><li>Values, not volumes: a rise can be price, volume or the pula</li><li>One test year; a shock like 2023's beverage surge can break the pattern</li><li>Scores rank categories; they are not calibrated probabilities</li><li>Direction only, not the size of the change</li></ul>
           </div>
         </div>
       </div>
@@ -205,9 +257,9 @@
       <div class="wrap contact-inner">
         <div>
           <p class="kicker">About this project</p>
-          <h2>Real data, honest results</h2>
-          <p>Unlike my simulated projects, this one uses the official figures as published. The code reproduces every number on
-            this page from the CSV: <code>python analysis.py</code>.</p>
+          <h2>Real data, tested honestly</h2>
+          <p>Unlike my simulated projects, this one uses official figures as published. <code>build_data.py</code> rebuilds and checks
+            the dataset from the reports and <code>analysis.py</code> reproduces every result on this page.</p>
         </div>
         <div class="actions">
           <a class="btn btn-light" href="../#projects">See all projects</a>
@@ -220,7 +272,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
-      <p>Data: Statistics Botswana, Botswana Food &amp; Beverage Imports, August 2026 · <a href="../">Portfolio</a></p>
+      <p>Data: Statistics Botswana, Botswana Food &amp; Beverages Imports reports · <a href="../">Portfolio</a></p>
     </div>
   </footer>
   <script src="food.js" defer></script>

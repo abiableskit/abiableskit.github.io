@@ -16,6 +16,6 @@ model and warehouse and the customer-analysis A/B test. After those projects cha
 (`python -m pipeline.run all`) and run `python tools/export_demo_data.py` from this folder, then commit the new JSON.
 
 ## Botswana food imports page
-`/botswana-food-imports/` is a project page built on Statistics Botswana's published figures
-(`botswana-food-imports/data/`). `python botswana-food-imports/analysis.py` re-runs the models and rewrites `data.json`,
-which the page reads.
+`/botswana-food-imports/` is built on Statistics Botswana's published reports. In that folder:
+`python build_data.py` downloads the reports, extracts Table 3 and checks it (writes `data/`);
+`python analysis.py` runs the walk-forward test and writes `data.json`, which the page reads; `pytest` runs the checks.

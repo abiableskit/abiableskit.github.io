@@ -1,14 +1,19 @@
-/* Botswana food imports page. Data: data.json, written by analysis.py from the Statistics Botswana table. */
+/* Botswana food imports page. Data: data.json, written by analysis.py (from data/ built by build_data.py). */
 (function () {
   "use strict";
 
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const label = (ym) => `${MONTHS[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+  const longLabel = (ym) => `${FULL[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+  const shift = (ym, k) => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1 + k, 1)); return d.toISOString().slice(0, 7); };
   const pula = (v) => `P${v.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}m`;
   const pct = (x) => `${(x * 100).toFixed(0)}%`;
   const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
+  const signedNum = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)}`;
+  const shortName = (m) => m.replace("Rule: ", "").replace(/^./, (c) => c.toUpperCase());
 
   function el(tag, attrs, parent, text) {
     const n = document.createElementNS(NS, tag);
@@ -18,22 +23,45 @@
     return n;
   }
 
+  /** Accessible single-choice button group (radio semantics, arrow keys move). */
+  function segmented(container, options, initial, onChange) {
+    let current = initial;
+    const buttons = options.map((o) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "radio"); b.textContent = o.label;
+      b.addEventListener("click", () => set(o.value));
+      b.addEventListener("keydown", (e) => {
+        if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+        e.preventDefault();
+        const i = options.findIndex((x) => x.value === current), step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+        const next = options[(i + step + options.length) % options.length].value;
+        set(next); buttons[options.findIndex((x) => x.value === next)].focus();
+      });
+      container.appendChild(b);
+      return b;
+    });
+    function set(v) {
+      current = v;
+      buttons.forEach((b, i) => { const on = options[i].value === v; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+      onChange(v);
+    }
+    set(initial);
+  }
+
   /* ---------- Descriptive: one category over time ---------- */
   function imports(data) {
     const W = 560, H = 330, M = { top: 18, right: 16, bottom: 44, left: 52 };
     const PW = W - M.left - M.right, PH = H - M.top - M.bottom;
     const months = data.months, n = months.length, svg = $("fi-chart"), select = $("fi-select");
-    const total = data.chapters.reduce((s, c) => s + c.values[n - 1], 0);
-    const series = [{ code: "ALL", name: "All food and beverages", values: months.map((_, i) => data.chapters.reduce((s, c) => s + c.values[i], 0)) },
-      ...data.chapters];
+    const total = data.total[n - 1];
+    const series = [{ code: "ALL", name: "All food and beverages", values: data.total }, ...data.chapters];
 
     series.forEach((c) => {
       const o = document.createElement("option");
-      o.value = c.code; o.textContent = c.code === "ALL" ? c.name : `${c.name} (HS ${c.code})`;
+      o.value = c.code; o.textContent = c.code === "ALL" || c.code === "Rest" ? c.name : `${c.name} (HS ${c.code})`;
       select.appendChild(o);
     });
 
-    // ranked bars for August
     const rank = $("fi-rank"), max = data.chapters[0].values[n - 1];
     const bars = data.chapters.map((c) => {
       const b = document.createElement("button");
@@ -45,18 +73,21 @@
     });
 
     const x = (i) => M.left + (PW * i) / (n - 1);
+    [0, 6, 12, 18, 24, 30, 36, n - 1].forEach((i, k) => el("text", {
+      x: x(i), y: H - M.bottom + 18, class: k % 2 ? "tick tick-minor" : "tick", ...(i === n - 1 ? { style: "text-anchor:end" } : {}),
+    }, svg, label(months[i]).replace(" 20", " ’")));
     const grid = el("g", { class: "axis" }, svg);
-    [0, 4, 8, 12, 16, 19].forEach((i) => el("text", { x: x(i), y: H - M.bottom + 18, class: i === 16 ? "tick tick-minor" : "tick", ...(i === n - 1 ? { style: "text-anchor:end" } : {}) }, svg, label(months[i]).replace(" 20", " ’")));
-    const avgLine = el("line", { class: "avg-line" }, svg);
     const area = el("path", { class: "series-area" }, svg);
+    const avg = el("path", { class: "avg-line" }, svg);
     const line = el("path", { class: "series-line" }, svg);
     const dots = el("g", {}, svg);
     const peak = el("text", { class: "end-label", "text-anchor": "middle" }, svg);
 
-    function niceStep(v) {  // a round tick step giving about 4 gridlines
+    function niceStep(v) {  // a round tick step giving about 5 gridlines
       const raw = v / 5, mag = Math.pow(10, Math.floor(Math.log10(raw)));
       return [1, 2, 2.5, 5, 10].map((m) => m * mag).find((st) => st >= raw);
     }
+    const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
 
     function update() {
       const s = series.find((c) => c.code === select.value), v = s.values;
@@ -69,15 +100,14 @@
         el("text", { x: M.left - 8, y: y(t) + 4, "text-anchor": "end" }, grid, t >= 1000 ? `${+(t / 1000).toFixed(2)}bn` : `${+t.toFixed(1)}`);
       }
       const pts = v.map((val, i) => [x(i), y(val)]);
-      const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
-      line.setAttribute("d", d);
-      area.setAttribute("d", `${d}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`);
-      const mean = v.reduce((a, b) => a + b, 0) / n;
-      avgLine.setAttribute("x1", M.left); avgLine.setAttribute("x2", W - M.right);
-      avgLine.setAttribute("y1", y(mean)); avgLine.setAttribute("y2", y(mean));
+      line.setAttribute("d", path(pts));
+      area.setAttribute("d", `${path(pts)}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`);
+      // trailing 12-month average from the 12th month on: what the model compares each month against
+      const roll = v.map((_, i) => (i < 11 ? null : v.slice(i - 11, i + 1).reduce((a, b) => a + b, 0) / 12));
+      avg.setAttribute("d", path(roll.map((r, i) => (r === null ? null : [x(i), y(r)])).filter(Boolean)));
       dots.replaceChildren();
       pts.forEach((p, i) => {
-        const c = el("circle", { cx: p[0], cy: p[1], r: i === n - 1 ? 5 : 3, class: i === n - 1 ? "dot-last" : "dot" }, dots);
+        const c = el("circle", { cx: p[0], cy: p[1], r: i === n - 1 ? 5 : 2.5, class: i === n - 1 ? "dot-last" : "dot" }, dots);
         el("title", {}, c, `${label(months[i])}: ${pula(v[i])}`);
       });
       const iMax = v.indexOf(Math.max(...v));
@@ -85,17 +115,18 @@
       peak.setAttribute("y", y(v[iMax]) - 10);
       peak.textContent = `Peak ${pula(v[iMax])}`;
 
-      const last = v[n - 1], yoy = last / v[n - 13] - 1, mom = last / v[n - 2] - 1;
+      const last = v[n - 1];
       $("fi-latest").textContent = pula(last);
-      $("fi-yoy").textContent = signed(yoy);
-      $("fi-share").textContent = s.code === "ALL" ? "100%" : pct(last / total);
+      $("fi-yoy").textContent = signed(last / v[n - 13] - 1);
+      $("fi-share").textContent = pct(last / total);
       bars.forEach(([code, b]) => b.classList.toggle("active", code === s.code));
 
-      const iMin = v.indexOf(Math.min(...v));
-      const swing = (Math.max(...v) - Math.min(...v)) / mean;
-      let text = `${s.name} averaged ${pula(mean)} a month. The highest month was ${label(months[iMax])} (${pula(v[iMax])}) and the lowest ` +
-        `${label(months[iMin])} (${pula(v[iMin])}). August was ${signed(mom)} on July.`;
-      if (swing > 1.2) text += " Monthly values swing widely relative to the average, which makes next-month direction hard to call.";
+      const yearAvg = (yr) => { const idx = months.map((m, i) => (m.startsWith(yr) ? i : -1)).filter((i) => i >= 0); return idx.reduce((a, i) => a + v[i], 0) / idx.length; };
+      const a23 = yearAvg("2023"), a25 = yearAvg("2025"), vs12 = last / roll[n - 1] - 1;
+      let text = `${s.name} averaged ${pula(a23)} a month in 2023 and ${pula(a25)} in 2025 (${signed(a25 / a23 - 1)}). ` +
+        `The highest month was ${label(months[iMax])} at ${pula(v[iMax])}. August 2026 was ${signed(vs12)} against its 12-month average`;
+      text += vs12 < -0.05 ? "; in the test period, gaps like this more often closed than widened."
+        : vs12 > 0.05 ? "; in the test period, gaps like this more often closed than widened." : ".";
       $("fi-finding").textContent = text;
     }
     select.addEventListener("change", update);
@@ -103,97 +134,131 @@
     update();
   }
 
-  /* ---------- Predictive: model comparison ---------- */
-  function models(results) {
-    const names = Object.keys(results).filter((k) => typeof results[k] === "object" && !Array.isArray(results[k]));
-    const best = names.reduce((a, b) => (results[b].cv_auc > results[a].cv_auc ? b : a));
-    const body = $("fm-rows");
-    names.forEach((name) => {
-      const r = results[name], tr = document.createElement("tr");
-      tr.innerHTML = `<th scope="row">${name}${name === best ? ' <span class="tag">Best</span>' : ""}</th>` +
-        `<td class="num">${r.cv_auc.toFixed(2)}</td><td class="num">±${r.cv_auc_sd.toFixed(2)}</td><td class="num">${r.holdout_auc.toFixed(2)}</td>`;
-      body.appendChild(tr);
-    });
-
-    // fold dots: one row per method, x = AUC
-    const svg = $("fm-folds"), W = 560, L = 170, R = 20, row = 46, top = 24;
-    const x = (a) => L + (W - L - R) * a;
-    [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
-      el("line", { x1: x(t), x2: x(t), y1: top - 12, y2: top + row * names.length - 18, class: t === 0.5 ? "zero" : "grid" }, svg);
-      el("text", { x: x(t), y: top + row * names.length, class: "tick" }, svg, t.toFixed(2));
-    });
-    el("text", { x: x(0.5) + 6, y: top - 2, class: "coin" }, svg, "coin toss");
-    names.forEach((name, j) => {
-      const yy = top + 12 + row * j, r = results[name];
-      el("text", { x: L - 12, y: yy + 4, "text-anchor": "end", class: "row-label" }, svg, name.replace(" (no model)", ""));
-      el("line", { x1: x(Math.min(...r.fold_auc)), x2: x(Math.max(...r.fold_auc)), y1: yy, y2: yy, class: "range" }, svg);
-      r.fold_auc.forEach((a, i) => {
-        const c = el("circle", { cx: x(a), cy: yy, r: 5, class: "fold-dot" }, svg);
-        el("title", {}, c, `${label(results.cv_months[i])}: ${a.toFixed(2)}`);
-      });
-      el("line", { x1: x(r.cv_auc), x2: x(r.cv_auc), y1: yy - 11, y2: yy + 11, class: "mean-tick" }, svg);
+  /* ---------- Data checks: revisions ---------- */
+  function revisions(data) {
+    const list = $("rev-list");
+    list.replaceChildren();
+    data.revisions.forEach((r) => {
+      const li = document.createElement("li");
+      li.textContent = `${label(r.later_report)} report vs ${label(r.earlier_report)}: totals revised ${r.mean_abs_revision_pct.toFixed(2)}% on average (max ${r.max_abs_revision_pct.toFixed(1)}%)`;
+      list.appendChild(li);
     });
   }
 
-  /* ---------- Holdout: August predictions ---------- */
-  function holdout(data) {
-    const results = data.results, names = Object.keys(results).filter((k) => typeof results[k] === "object" && !Array.isArray(results[k]));
-    const chapterName = Object.fromEntries(data.chapters.map((c) => [c.code, c.name]));
-    const group = $("fa-methods");
-    let current = "Logistic regression";
+  /* ---------- Predictive: method comparison ---------- */
+  function comparison(data) {
+    const svg = $("fm-ci"), W = 560, L = 190, R = 20, row = 40, top = 22;
+    const x = (a) => L + (W - L - R) * Math.max(0, Math.min(1, a));
 
-    const buttons = names.map((name) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "radio"); b.textContent = name.replace(" (no model)", "");
-      b.addEventListener("click", () => { current = name; update(); });
-      b.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const i = (names.indexOf(current) + (e.key === "ArrowRight" ? 1 : names.length - 1)) % names.length;
-        current = names[i]; update(); buttons[i].focus();
+    function render(h) {
+      const res = h === "3" ? data.three_month : data.one_month, names = Object.keys(res.methods);
+      const body = $("fm-rows");
+      body.replaceChildren();
+      names.forEach((name) => {
+        const r = res.methods[name], tr = document.createElement("tr");
+        tr.innerHTML = `<th scope="row">${shortName(name)}${name === res.chosen ? ' <span class="tag">Chosen in advance</span>' : ""}</th>` +
+          `<td class="num">${r.selection_auc.toFixed(2)}</td>` +
+          `<td class="num"><strong>${r.auc.toFixed(2)}</strong><span class="ci">${r.low.toFixed(2)}–${r.high.toFixed(2)}</span></td>` +
+          `<td class="num">${r.tp} of ${r.tp + r.fn}</td>`;
+        body.appendChild(tr);
       });
-      group.appendChild(b);
-      return b;
-    });
+
+      svg.replaceChildren();
+      [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
+        el("line", { x1: x(t), x2: x(t), y1: top - 10, y2: top + row * names.length - 14, class: t === 0.5 ? "zero" : "grid" }, svg);
+        el("text", { x: x(t), y: top + row * names.length + 2, class: "tick" }, svg, t.toFixed(2));
+      });
+      el("text", { x: x(0.5) + 6, y: top - 2, class: "coin" }, svg, "coin toss");
+      names.forEach((name, j) => {
+        const yy = top + 12 + row * j, r = res.methods[name], chosen = name === res.chosen;
+        el("text", { x: L - 12, y: yy + 4, "text-anchor": "end", class: "row-label" + (chosen ? " chosen" : "") }, svg, shortName(name));
+        el("line", { x1: x(r.low), x2: x(r.high), y1: yy, y2: yy, class: "range" + (chosen ? " chosen" : "") }, svg);
+        const c = el("circle", { cx: x(r.auc), cy: yy, r: 6, class: chosen ? "ci-dot chosen" : "ci-dot" }, svg);
+        el("title", {}, c, `${shortName(name)}: ${r.auc.toFixed(3)} (${r.low.toFixed(2)} to ${r.high.toFixed(2)})`);
+      });
+
+      const c = res.methods[res.chosen], ahead = h === "3" ? "Three months" : "One month";
+      let text = `${ahead} ahead, ${shortName(res.chosen).toLowerCase()} was chosen on the selection months ` +
+        `and scored ${c.auc.toFixed(2)} on the 12 test months (95% interval ${c.low.toFixed(2)} to ${c.high.toFixed(2)}), ` +
+        `catching ${c.tp} of ${c.tp + c.fn} rises.`;
+      if (c.diff !== undefined) {
+        text += ` It beat the best rule by ${signedNum(c.diff)} (interval ${signedNum(c.diff_low)} to ${signedNum(c.diff_high)})` +
+          (c.diff_low > 0 ? ": a real improvement, not luck." : ", which is within the range of chance.");
+      }
+      const best = names.reduce((a, b) => (res.methods[b].auc > res.methods[a].auc ? b : a));
+      if (best !== res.chosen) {
+        text += ` ${shortName(best)} scored higher on the test (${res.methods[best].auc.toFixed(2)}), but picking it now would be ` +
+          "hindsight, so the result reported is the method chosen in advance.";
+      }
+      $("fm-finding").textContent = text;
+    }
+    segmented($("fm-horizon"), [{ value: "1", label: "Next month" }, { value: "3", label: "Three months ahead" }], "3", render);
+  }
+
+  /* ---------- Test months explorer ---------- */
+  function explorer(data) {
+    const names = Object.keys(data.one_month.methods);
+    const chapterName = Object.fromEntries(data.chapters.map((c) => [c.code, c.name]));
+    const range = $("fa-range");
+    let h = "3", method = data.three_month.chosen;
 
     function update() {
-      const r = results[current], isRule = current.startsWith("Rule");
-      buttons.forEach((b, i) => {
-        const on = names[i] === current;
-        b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1;
-      });
-      const rows = r.holdout.slice().sort((a, b) => b.score - a.score);
+      const res = h === "3" ? data.three_month : data.one_month, months = res.test_months;
+      range.max = months.length - 1;
+      const target = months[Math.min(+range.value, months.length - 1)], made = shift(target, -Number(h));
+      $("fa-out").textContent = longLabel(target);
+      const isRule = method.startsWith("Rule");
+      const rows = data.predictions[h][target].map((d) => ({ ...d, score: d[method], flag: d.flags[method] === 1 }))
+        .sort((a, b) => b.score - a.score);
       const lo = Math.min(...rows.map((d) => d.score)), hi = Math.max(...rows.map((d) => d.score));
       const body = $("fa-rows");
       body.replaceChildren();
+      let tp = 0, fp = 0, fn = 0, tn = 0;
       rows.forEach((d) => {
-        const res = d.predicted && d.actual ? ["Rise caught", "ok"] : d.predicted ? ["False alarm", "bad"]
-          : d.actual ? ["Rise missed", "bad"] : ["Correctly quiet", "ok"];
+        const r = d.flag && d.rises ? ["Rise caught", "ok"] : d.flag ? ["False alarm", "bad"] : d.rises ? ["Rise missed", "bad"] : ["Correctly quiet", "ok"];
+        if (d.flag && d.rises) tp++; else if (d.flag) fp++; else if (d.rises) fn++; else tn++;
         const w = hi > lo ? (d.score - lo) / (hi - lo) : 0.5;
         const tr = document.createElement("tr");
-        tr.innerHTML = `<th scope="row">${chapterName[d.chapter]}</th>` +
-          `<td><span class="meter${d.predicted ? " flagged" : ""}"><span style="width:${(8 + w * 92).toFixed(0)}%"></span></span>` +
-          `<span class="meter-val">${isRule ? `${pct(Math.abs(d.score))} ${d.score >= 0 ? "below" : "above"} avg` : d.score.toFixed(2)}</span></td>` +
-          `<td><span class="result ${res[1]}">${res[0]}</span></td>`;
+        tr.innerHTML = `<th scope="row">${chapterName[d.chapter]}<span class="row-sub">${pula(d.value)} → ${pula(d.future_value)}</span></th>` +
+          `<td><span class="meter${d.flag ? " flagged" : ""}"><span style="width:${(8 + w * 92).toFixed(0)}%"></span></span>` +
+          `<span class="meter-val">${isRule ? signed(d.score) : d.score.toFixed(2)}</span></td>` +
+          `<td><span class="result ${r[1]}">${r[0]}</span></td>`;
         body.appendChild(tr);
       });
-      const [[tn, fp], [fn, tp]] = r.confusion;
       $("fa-recall").textContent = `${tp} of ${tp + fn}`;
       $("fa-precision").textContent = `${tp} of ${tp + fp}`;
-      $("fa-accuracy").textContent = `${tp + tn} of ${tp + tn + fp + fn}`;
-      const how = isRule ? "Flags categories that ended July below their 3-month average (score: how far below)."
-        : "Flags categories with a score of 0.50 or more.";
-      $("fa-finding").textContent = `${how} It caught ${tp} of the ${tp + fn} categories that rose, with ${fp} false alarm${fp === 1 ? "" : "s"}.` +
-        (current === "Logistic regression" ? " Best at not missing rises, at the cost of more false alarms." : "") +
-        (current === "Random forest" ? " Fewest false alarms, but it missed more rises." : "") +
-        (isRule ? " A free benchmark: any model has to beat this to be worth running." : "");
+      $("fa-accuracy").textContent = `${tp + tn} of ${rows.length}`;
+      const how = isRule ? (method.includes("recovers") ? "flags categories below their 3-month average"
+        : "flags categories that rose over the same months last year") : "flags categories with a score of 0.50 or more";
+      $("fa-finding").textContent = `Predicted with data up to ${longLabel(made)}: will ${longLabel(target)} be higher than ` +
+        `${longLabel(made)}? ${shortName(method)} ${how}. Under each category: ${label(made)} → ${label(target)}.`;
     }
-    update();
+
+    segmented($("fa-horizon"), [{ value: "1", label: "Next month" }, { value: "3", label: "Three months ahead" }], h, (v) => { h = v; update(); });
+    segmented($("fa-methods"), names.map((m) => ({ value: m, label: shortName(m) })), method, (v) => { method = v; update(); });
+    range.addEventListener("input", update);
+  }
+
+  function headline(data) {
+    const c = data.three_month.methods[data.three_month.chosen];
+    $("kf-auc").textContent = c.auc.toFixed(2);
+    if (c.diff !== undefined) {
+      $("kf-diff").textContent = signedNum(c.diff);
+      $("kf-diff-l").textContent = `Better than the best rule of thumb (95% interval ${signedNum(c.diff_low)} to ${signedNum(c.diff_high)})`;
+    }
+    $("sig-3").textContent = data.signal_12m_auc["3"].toFixed(2);
+    $("sig-1").textContent = data.signal_12m_auc["1"].toFixed(2);
   }
 
   fetch("data.json")
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((data) => { imports(data); models(data.results); holdout(data); })
-    .catch(() => {
+    .then((data) => {
+      headline(data); imports(data); revisions(data); comparison(data); explorer(data);
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    })
+    .catch((e) => {
+      console.error(e);
       document.querySelectorAll(".demo-finding").forEach((p) => { p.textContent = "The data could not be loaded. Run analysis.py to see the results."; });
     });
 })();

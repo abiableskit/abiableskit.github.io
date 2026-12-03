@@ -32,6 +32,7 @@
         <a href="#demos">Try the analysis</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -51,6 +52,7 @@
         <div class="actions">
           <a class="btn btn-primary" href="#industry">View featured project</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
+          <a class="btn btn-secondary" href="assets/Abia_Bleskit_CV_Data_Analyst.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn profile</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub profile</a>
         </div>
@@ -248,12 +250,12 @@
             <div class="card-body">
               <p class="label">Machine learning · Real public data</p>
               <h3>Botswana Food Imports</h3>
-              <p>Statistics Botswana's monthly figures for 17 food and beverage categories, and a walk-forward test of whether recent history predicts which ones will rise next month.</p>
+              <p>44 months of official Statistics Botswana figures for 15 food categories, rebuilt from three reports and checked against the published totals, then a pre-registered test of which categories will rise.</p>
               <ul class="facts">
-                <li><strong>P1.19bn</strong> of food imports in August 2026; cereals and beverages are 35%</li>
-                <li><strong>0.74</strong> ROC AUC for logistic regression, only just ahead of a rule of thumb (0.69)</li>
+                <li><strong>0.84</strong> ROC AUC three months ahead, on a year the model never saw</li>
+                <li><strong>+0.20</strong> over the best rule of thumb (95% interval +0.11 to +0.30)</li>
               </ul>
-              <p class="tools"><span>Tools</span> Python · pandas · scikit-learn · walk-forward validation</p>
+              <p class="tools"><span>Tools</span> Python · pandas · scikit-learn · PDF data extraction · bootstrap</p>
               <div class="links">
                 <a href="botswana-food-imports/">Explore the analysis</a>
                 <a href="botswana-food-imports/analysis.py">Code</a>
@@ -403,6 +405,46 @@
           <div>
             <h3>BI and software</h3>
             <ul><li>Power BI, Tableau, Streamlit</li><li>Dashboard and KPI design</li><li>React and TypeScript</li><li>FastAPI, Docker</li><li>Git and GitHub Actions</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CV ============ -->
+    <section id="cv" class="section">
+      <div class="wrap">
+        <header class="section-head cv-head">
+          <div>
+            <p class="kicker">Curriculum vitae</p>
+            <h2>Education and experience</h2>
+          </div>
+          <a class="btn btn-primary" href="assets/Abia_Bleskit_CV_Data_Analyst.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        </header>
+        <div class="cv-grid">
+          <div class="cv-item">
+            <h3>Education</h3>
+            <p class="cv-title">BSc Business Intelligence and Data Analytics</p>
+            <p class="cv-meta">Botswana Accountancy College, Gaborone · Expected August 2028</p>
+            <p>Relevant courses: Databases and SQL Programming, Data Warehousing, Business Intelligence, Statistics, Python,
+              Big Data Analytics, Advanced Data Analytics, Systems Development, Web Development.</p>
+          </div>
+          <div class="cv-item">
+            <h3>Experience</h3>
+            <p class="cv-title">Freelance Web Developer</p>
+            <p class="cv-meta">Self-employed, Gaborone</p>
+            <p>Designed and built responsive websites using HTML, CSS and JavaScript, focusing on usability and a consistent
+              look across devices.</p>
+            <p class="cv-title">Portfolio projects</p>
+            <p>Seven projects with code, tests and results, described in <a href="#projects">Projects</a> above.</p>
+          </div>
+          <div class="cv-item">
+            <h3>Certifications</h3>
+            <ul>
+              <li><strong>Data Analyst</strong><span>IBM</span></li>
+              <li><strong>Mastering Cloud: Security, Optimization and Migration on AWS</strong><span>Edureka</span></li>
+              <li><strong>Financial Markets</strong><span>Yale University</span></li>
+              <li><strong>Oil and Gas Industry Operations and Markets</strong><span>Duke University</span></li>
+            </ul>
           </div>
         </div>
       </div>

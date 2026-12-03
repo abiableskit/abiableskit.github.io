@@ -52,7 +52,7 @@ section[id] { scroll-margin-top: 76px; }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1.5px solid rgba(255, 255, 255, .7);
   font: 700 15px/1 var(--serif); letter-spacing: .04em; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font: 700 1.05rem/1.2 var(--serif); letter-spacing: .01em; }
+.brand-text strong { font: 700 1.05rem/1.2 var(--serif); letter-spacing: .01em; white-space: nowrap; }
 .brand-text span { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
 .primary-nav { display: flex; gap: 4px; }
 .primary-nav a { color: rgba(255, 255, 255, .88); font-size: .95rem; font-weight: 600; padding: 8px 12px;
@@ -235,7 +235,7 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .rank-val { text-align: right; font-variant-numeric: tabular-nums; }
 .series-line { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; }
 .series-area { fill: rgba(11, 35, 65, .06); }
-.avg-line { stroke: var(--blue); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.avg-line { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .dot { fill: var(--navy); }
 .dot-last { fill: var(--blue); stroke: var(--white); stroke-width: 2; }
 .results { margin-bottom: 18px; }
@@ -261,6 +261,17 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .result.bad { color: #8a2a12; background: #fbe9e3; }
 .holdout .meter { width: 70px; }
 .recs ul li { font-size: .95rem; }
+.results .ci { display: block; font-size: .78rem; color: var(--muted); }
+.results .tag { white-space: nowrap; }
+.row-sub { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.folds .ci-dot { fill: var(--white); stroke: var(--blue); stroke-width: 2.5; }
+.folds .ci-dot.chosen { fill: var(--navy); stroke: var(--navy); }
+.folds .range.chosen { stroke: var(--navy); stroke-width: 3; }
+.folds .row-label.chosen { fill: var(--navy); font-weight: 700; }
+.insight { margin-top: 32px; padding: 24px 28px; background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--navy); }
+.section-alt .insight, .section:not(.section-alt) .insight { background: var(--panel); }
+.insight h3 { margin: 6px 0 10px; font: 700 1.3rem/1.3 var(--serif); }
+.insight p:last-child { margin: 0; max-width: 80ch; }
 .contact code { padding: 1px 6px; color: var(--white); background: rgba(255, 255, 255, .14); }
 
 /* ---------- Skills ---------- */
@@ -280,6 +291,18 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .footer-inner p { margin: 0; }
 .footer-inner strong { color: var(--white); }
 .site-footer a { color: #9cc7ec; }
+
+/* CV */
+.cv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cv-item h3 { padding-top: 14px; margin-bottom: 12px; border-top: 3px solid var(--navy); font: 700 1.15rem/1.3 var(--serif); }
+.cv-item p { margin: 0 0 12px; font-size: .97rem; }
+.cv-item .cv-title { margin-bottom: 2px; font-weight: 700; color: var(--navy); }
+.cv-item .cv-meta { color: var(--muted, #5a6472); font-size: .9rem; }
+.cv-item ul { margin: 0; padding: 0; list-style: none; }
+.cv-item li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .97rem; }
+.cv-item li span { display: block; color: var(--muted, #5a6472); font-size: .88rem; }
+@media (max-width: 900px) { .cv-grid { grid-template-columns: 1fr; gap: 24px; } }
 
 /* =====================================================================
    Responsive: large tablet / small laptop

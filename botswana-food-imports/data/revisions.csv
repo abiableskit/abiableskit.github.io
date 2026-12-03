@@ -1,0 +1,4 @@
+earlier_report,later_report,months_compared,mean_abs_revision_pct,max_abs_revision_pct
+2024-08,2024-12,20,0.15,2.53
+2024-12,2025-12,12,0.03,0.23
+2025-12,2026-08,12,0.16,1.78
