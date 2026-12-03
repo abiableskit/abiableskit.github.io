@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- ✏️ To personalise: search this file for "abiableskit" and "Data Analyst" and replace them. -->
-  <title>abiableskit · Data Analyst Portfolio</title>
-  <meta name="description" content="Data analyst portfolio: SQL and Python analysis, A/B testing, dashboards, data pipelines with dbt, and full-stack web apps.">
+  <title>Abia Bleskit · Data Analyst</title>
+  <meta name="description" content="Abia Bleskit, data analyst in Gaborone, Botswana. Data platforms, machine learning and business analysis for mining, fuel, logistics and finance.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="abiableskit · Data Analyst Portfolio">
-  <meta property="og:description" content="Data analytics and engineering for mining, fuel, logistics and finance, plus SQL, BI and web projects, each with code and results.">
+  <meta property="og:title" content="Abia Bleskit · Data Analyst">
+  <meta property="og:description" content="Data analytics and engineering for mining, fuel, logistics and finance, with live dashboards, code and results.">
   <meta property="og:url" content="https://abiableskit.github.io/">
   <meta property="og:image" content="https://abiableskit.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#industry">Skip to projects</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">abiableskit<span>.</span></a>
-      <nav aria-label="Main">
-        <a href="#industry">Industry</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="#industry">Featured project</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -33,273 +36,287 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- ============ Hero ============ -->
-    <section class="hero wrap">
-      <p class="eyebrow">Data Analyst · Botswana · Open to work</p>
-      <h1>I turn messy data into <span class="hl">clear decisions</span>.</h1>
-      <p class="lead">
-        I build the whole data journey: pipelines that clean and model raw data, SQL and Python analysis
-        that finds what matters, and dashboards and recommendations people can act on. I also build web apps,
-        so the tools I make get used.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#industry">See my work</a>
-        <a class="btn" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub ↗</a>
-        <!-- ✏️ Replace # with your LinkedIn profile URL -->
-        <a class="btn" href="#contact">LinkedIn ↗</a>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="overline">Data Analyst · Gaborone, Botswana</p>
+        <h1>Turning messy data into clear decisions</h1>
+        <p class="lead">
+          I build the whole data journey: pipelines that clean and model raw data, analysis in SQL and Python that finds
+          what matters, and dashboards and recommendations that people can act on. My recent work focuses on mining, fuel,
+          logistics and finance.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#industry">View featured project</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
       </div>
-      <dl class="stats">
-        <div><dt>Projects shipped</dt><dd>6</dd></div>
-        <div><dt>Automated tests</dt><dd>123</dd></div>
-        <div><dt>Industries covered</dt><dd>5</dd></div>
-        <div><dt>Data-quality checks</dt><dd>79</dd></div>
-      </dl>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">Key figures</h2>
+          <dl class="kf-grid">
+            <div><dd>6</dd><dt>Projects with code and results</dt></div>
+            <div><dd>3</dd><dt>Live applications</dt></div>
+            <div><dd>123</dd><dt>Automated tests</dt></div>
+            <div><dd>79</dd><dt>Data-quality checks</dt></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
-    <!-- ============ Industry project ============ -->
-    <section id="industry" class="wrap section">
-      <p class="kicker">Industry project</p>
-      <h2 class="section-title">Mining, fuel, logistics &amp; finance</h2>
+    <!-- ============ Featured project ============ -->
+    <section id="industry" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Featured project</p>
+          <h2>Mining, fuel, logistics and finance</h2>
+        </header>
 
-      <article class="feature industry">
-        <div class="feature-text">
-          <p class="tag">Data engineering · Machine learning · BI · Featured</p>
-          <h3>Lesedi Copper: Operational Intelligence Platform</h3>
-          <p>
-            A data platform for a fictional copper mine near Ghanzi, Botswana. It combines five company systems
-            (fleet sensors, maintenance, the processing plant, diesel supply, haulage to Walvis Bay and the finance ERP)
-            in one tested warehouse, then answers each department's key questions.
-          </p>
-          <ul class="results">
-            <li><strong>74%</strong> of truck breakdowns predicted ≥2 days early: logistic regression vs gradient boosting vs a neural network, chosen by cross-validation</li>
-            <li><strong>57</strong> data tests, including cross-system reconciliations (finance vs fuel vs transport)</li>
-            <li><strong>35%</strong> first-time-complete repairs (from 1%) with spare-part kits built by market basket analysis</li>
-            <li><strong>6.7 days</strong> of diesel cover in a supply shock, traced to part-filled tankers</li>
-            <li><strong>9×</strong> more profit risk from the copper price than from diesel, using Monte Carlo and sensitivity analysis</li>
-          </ul>
-          <ul class="chips">
-            <li>Python</li><li>dbt</li><li>DuckDB</li><li>SQL</li><li>scikit-learn</li><li>Neural networks</li><li>Cross-validation</li><li>Market basket analysis</li><li>statsmodels</li><li>Streamlit</li>
-          </ul>
-          <div class="links">
-            <a class="btn primary" href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener">Open the live dashboard ↗</a>
-            <a class="btn" href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Code &amp; notebooks ↗</a>
+        <article class="feature">
+          <div class="feature-text">
+            <p class="label">Data engineering · Machine learning · Business intelligence</p>
+            <h3>Lesedi Copper: Operational Intelligence Platform</h3>
+            <p>
+              A data platform for a fictional copper mine near Ghanzi, Botswana. It combines the mine's separate systems
+              (fleet sensors, maintenance, the processing plant, diesel supply, haulage to Walvis Bay and the finance ERP)
+              in one tested warehouse, then answers each department's key questions.
+            </p>
+            <ul class="figures">
+              <li><strong>74%</strong><span>of truck breakdowns predicted at least 2 days early; three models, including a neural network, compared by cross-validation</span></li>
+              <li><strong>35%</strong><span>of repairs complete first time (from 1%) with spare-part kits designed by market basket analysis</span></li>
+              <li><strong>57</strong><span>data tests, including reconciliations between finance, fuel and transport systems</span></li>
+              <li><strong>9×</strong><span>more profit risk from the copper price than from diesel (Monte Carlo and sensitivity analysis)</span></li>
+            </ul>
+            <p class="tools"><span>Tools</span> Python · SQL · dbt · DuckDB · scikit-learn · statsmodels · Streamlit</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener">Open the live dashboard</a>
+              <a class="btn btn-secondary" href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Code and notebooks</a>
+            </div>
+            <p class="note">Free hosting: if the dashboard has been idle, it takes about 30 seconds to wake up.</p>
           </div>
-          <p class="note">Hosted on Streamlit's free tier: if the dashboard has been idle, it takes about 30 seconds to wake up.</p>
-        </div>
-        <figure class="feature-media">
-          <a href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener" aria-label="Open the live dashboard"><img src="assets/lesedi-control_tower.png" width="1440" height="1000" alt="Control-tower dashboard showing copper produced, fleet availability, on-time shipments, EBITDA and C1 cash cost, with revenue and margin by month." loading="lazy"></a>
-        </figure>
-      </article>
+          <figure class="feature-media">
+            <a href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener" aria-label="Open the live dashboard">
+              <img src="assets/lesedi-control_tower.png" width="1440" height="1000" alt="Control-tower dashboard showing copper produced, fleet availability, on-time shipments, EBITDA and C1 cash cost, with revenue and margin by month.">
+            </a>
+            <figcaption>The control tower: every department's figures in one place, with automatic alerts.</figcaption>
+          </figure>
+        </article>
 
-      <div class="modules">
-        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/01_mining_operations.ipynb" target="_blank" rel="noopener">
-          <img src="assets/lesedi-mining_predictive_maintenance.png" alt="" loading="lazy">
-          <span class="tag">⛏️ Mining</span>
-          <strong>Production &amp; predictive maintenance</strong>
-          <span>Budget variance by volume, grade and recovery; three breakdown models (incl. a neural network) compared by cross-validation and ROC AUC.</span>
-        </a>
-        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/02_fuel_and_energy.ipynb" target="_blank" rel="noopener">
-          <img src="assets/lesedi-fuel_days_of_cover.png" alt="" loading="lazy">
-          <span class="tag">⛽ Fuel &amp; energy</span>
-          <strong>Diesel supply risk</strong>
-          <span>Days of cover, supplier lead times, safety stock and reorder points, and a 30-day forecast.</span>
-        </a>
-        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/03_supply_chain_logistics.ipynb" target="_blank" rel="noopener">
-          <img src="assets/lesedi-logistics_scorecard.png" alt="" loading="lazy">
-          <span class="tag">🚛 Supply chain</span>
-          <strong>Trans-Kalahari logistics</strong>
-          <span>Transporter scorecard, border delays, regression of delay drivers, and a reallocation scenario.</span>
-        </a>
-        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/04_finance.ipynb" target="_blank" rel="noopener">
-          <img src="assets/lesedi-finance_unit_costs.png" alt="" loading="lazy">
-          <span class="tag">💰 Finance</span>
-          <strong>Unit costs, margins &amp; risk</strong>
-          <span>C1 cash cost per pound, EBITDA with royalties, tornado sensitivity and a Monte Carlo cash outlook.</span>
-        </a>
-        <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/05_spare_parts_basket_analysis.ipynb" target="_blank" rel="noopener">
-          <img src="assets/lesedi-parts_market_basket.png" alt="" loading="lazy">
-          <span class="tag">🔧 Spare parts</span>
-          <strong>Market basket analysis</strong>
-          <span>Apriori association rules (support, confidence, lift) turned into repair kits and stock rules for slow parts.</span>
-        </a>
+        <h3 class="subhead">Five analyses on one platform</h3>
+        <div class="modules">
+          <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/01_mining_operations.ipynb" target="_blank" rel="noopener">
+            <img src="assets/lesedi-mining_predictive_maintenance.png" alt="" loading="lazy">
+            <span class="label">Mining</span>
+            <strong>Production and predictive maintenance</strong>
+            <span class="desc">Budget variance by volume, grade and recovery; breakdown models compared by cross-validation and ROC AUC.</span>
+          </a>
+          <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/02_fuel_and_energy.ipynb" target="_blank" rel="noopener">
+            <img src="assets/lesedi-fuel_days_of_cover.png" alt="" loading="lazy">
+            <span class="label">Fuel and energy</span>
+            <strong>Diesel supply risk</strong>
+            <span class="desc">Days of cover, supplier lead times, safety stock and reorder points, and a 30-day forecast.</span>
+          </a>
+          <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/03_supply_chain_logistics.ipynb" target="_blank" rel="noopener">
+            <img src="assets/lesedi-logistics_scorecard.png" alt="" loading="lazy">
+            <span class="label">Supply chain</span>
+            <strong>Trans-Kalahari logistics</strong>
+            <span class="desc">Transporter scorecard, border delays, regression of delay drivers and a reallocation scenario.</span>
+          </a>
+          <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/04_finance.ipynb" target="_blank" rel="noopener">
+            <img src="assets/lesedi-finance_unit_costs.png" alt="" loading="lazy">
+            <span class="label">Finance</span>
+            <strong>Unit costs, margins and risk</strong>
+            <span class="desc">C1 cash cost per pound, EBITDA with royalties, sensitivity analysis and a Monte Carlo cash outlook.</span>
+          </a>
+          <a class="module" href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/05_spare_parts_basket_analysis.ipynb" target="_blank" rel="noopener">
+            <img src="assets/lesedi-parts_market_basket.png" alt="" loading="lazy">
+            <span class="label">Spare parts</span>
+            <strong>Market basket analysis</strong>
+            <span class="desc">Association rules (support, confidence, lift) turned into repair kits and stock rules for slow parts.</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- ============ Projects ============ -->
-    <section id="projects" class="wrap section">
-      <p class="kicker">Selected work</p>
-      <h2 class="section-title">More projects</h2>
+    <section id="projects" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Selected work</p>
+          <h2>More projects</h2>
+        </header>
 
-      <!-- Featured: analysis -->
-      <article class="feature">
-        <div class="feature-text">
-          <p class="tag">Data analysis</p>
-          <h3>Customer &amp; Marketing Analysis</h3>
-          <p>
-            An online retailer's leadership asked four questions before planning next year. I answered them
-            from 17,000 orders and a 40,000-session A/B test, using SQL for the analysis and Python for the statistics,
-            and ended each answer with a recommendation.
-          </p>
-          <ul class="results">
-            <li><strong>3.6×</strong> more revenue per customer from referrals than from paid social</li>
-            <li><strong>59%</strong> of revenue comes from the top 20% of customers</li>
-            <li><strong>+23%</strong> conversion from free shipping in an A/B test (p &lt; 0.001)</li>
-            <li><strong>1,052</strong> at-risk customers identified for a win-back campaign</li>
-          </ul>
-          <ul class="chips">
-            <li>SQL</li><li>Window functions</li><li>Cohort analysis</li><li>RFM segmentation</li><li>A/B testing</li><li>Python</li><li>SciPy</li>
-          </ul>
-          <div class="links">
-            <a class="btn primary" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Read the analysis ↗</a>
-            <a class="btn" href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Code ↗</a>
-          </div>
+        <div class="cards">
+          <article class="card">
+            <a class="card-media" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/analysis-channels.png" alt="" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="label">Data analysis</p>
+              <h3>Customer and Marketing Analysis</h3>
+              <p>Four leadership questions for an online retailer, answered from 17,000 orders and a 40,000-session A/B test, each ending in a recommendation.</p>
+              <ul class="facts">
+                <li><strong>3.6×</strong> more revenue per customer from referrals than from paid social</li>
+                <li><strong>+23%</strong> conversion from free shipping in an A/B test (p &lt; 0.001)</li>
+              </ul>
+              <p class="tools"><span>Tools</span> SQL · Python · SciPy · cohort and RFM analysis</p>
+              <div class="links">
+                <a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Read the analysis</a>
+                <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/dashboard.png" alt="" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="label">Business intelligence</p>
+              <h3>Sales Analytics Dashboard</h3>
+              <p>An interactive dashboard with KPIs compared against the previous period, filters, trend and seasonality charts, and insights written in plain English.</p>
+              <ul class="facts">
+                <li><strong>5</strong> KPIs with period-over-period change</li>
+                <li><strong>3</strong> data sources: warehouse, demo data or CSV upload</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · Streamlit · pandas · Plotly · DuckDB</p>
+              <div class="links">
+                <a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media diagram" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+                <g class="d-box"><rect x="20" y="30" width="110" height="54" rx="3"/><text x="75" y="54">Daily files</text><text x="75" y="71" class="d-sub">messy JSON</text></g>
+                <g class="d-box"><rect x="155" y="30" width="110" height="54" rx="3"/><text x="210" y="54">Ingest</text><text x="210" y="71" class="d-sub">validate · load</text></g>
+                <g class="d-box warn"><rect x="155" y="118" width="110" height="46" rx="3"/><text x="210" y="139">Quarantine</text><text x="210" y="155" class="d-sub">374 bad rows</text></g>
+                <g class="d-box"><rect x="290" y="30" width="110" height="54" rx="3"/><text x="345" y="54">dbt staging</text><text x="345" y="71" class="d-sub">clean · type</text></g>
+                <g class="d-box accent"><rect x="290" y="118" width="110" height="54" rx="3"/><text x="345" y="142">Star schema</text><text x="345" y="159" class="d-sub">22 tests</text></g>
+                <g class="d-box"><rect x="290" y="208" width="110" height="54" rx="3"/><text x="345" y="232">Dashboard</text><text x="345" y="249" class="d-sub">serving layer</text></g>
+                <g class="d-line">
+                  <path d="M130 57 H151" marker-end="url(#arrow)"/>
+                  <path d="M265 57 H286" marker-end="url(#arrow)"/>
+                  <path d="M210 84 V114" marker-end="url(#arrow)"/>
+                  <path d="M345 84 V114" marker-end="url(#arrow)"/>
+                  <path d="M345 172 V204" marker-end="url(#arrow)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="label">Data engineering</p>
+              <h3>Retail Data Pipeline</h3>
+              <p>An ELT pipeline that turns messy daily order exports into a tested star schema. Bad records are quarantined, never silently dropped, and re-runs never duplicate data.</p>
+              <ul class="facts">
+                <li><strong>41K</strong> records loaded; <strong>374</strong> bad ones caught</li>
+                <li><strong>30×</strong> faster ingestion (75 s to 2.4 s)</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · dbt · DuckDB · SQL · Docker · GitHub Actions</p>
+              <div class="links">
+                <a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/expense.png" alt="" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="label">Full stack</p>
+              <h3>Expense Tracker</h3>
+              <p>A personal finance app in pula: a React and TypeScript interface on a FastAPI backend, with charts, validation on both sides and exact decimal money handling.</p>
+              <ul class="facts">
+                <li><strong>32</strong> automated tests across frontend and backend</li>
+                <li><strong>1</strong> command to run it all with Docker</li>
+              </ul>
+              <p class="tools"><span>Tools</span> React · TypeScript · FastAPI · SQLModel · Docker</p>
+              <div class="links">
+                <a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/taskflow.png" alt="" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="label">Frontend</p>
+              <h3>Taskflow</h3>
+              <p>A Kanban board built without UI libraries, with drag and drop, search, undo and import/export, usable entirely by keyboard and screen reader.</p>
+              <ul class="facts">
+                <li><strong>29</strong> tests; every change is tested and deployed automatically</li>
+                <li><strong>100%</strong> keyboard accessible</li>
+              </ul>
+              <p class="tools"><span>Tools</span> React · TypeScript · Vitest</p>
+              <div class="links">
+                <a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <figure class="feature-media">
-          <img src="assets/analysis-channels.png" width="1500" height="570" alt="Bar charts: referral customers bring in $270 each and 58% buy again, against $74 and 21% for paid social." loading="lazy">
-          <img src="assets/analysis-abtest.png" width="1500" height="510" alt="A/B test results: conversion rose from 3.07% to 3.78% and revenue per session from $2.07 to $2.72." loading="lazy">
-        </figure>
-      </article>
-
-      <div class="grid">
-        <article class="card">
-          <a class="shot" href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/dashboard.png" width="1400" height="1000" alt="" loading="lazy">
-          </a>
-          <div class="card-body">
-            <p class="tag">Business intelligence</p>
-            <h3>Sales Analytics Dashboard</h3>
-            <p>An interactive dashboard on top of my data warehouse, with KPIs compared against the previous period, filters, trend and seasonality charts, and insights written automatically in plain English.</p>
-            <ul class="results">
-              <li><strong>5</strong> KPIs with period-over-period change</li>
-              <li><strong>3</strong> data sources: warehouse, demo data or CSV upload</li>
-            </ul>
-            <ul class="chips"><li>Python</li><li>Streamlit</li><li>pandas</li><li>Plotly</li><li>DuckDB</li></ul>
-            <div class="links">
-              <a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Live demo ↗</a>
-              <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot diagram" aria-hidden="true">
-            <svg viewBox="0 0 420 300" role="img">
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box"><rect x="20" y="30" width="110" height="54" rx="10"/><text x="75" y="54">Daily files</text><text x="75" y="71" class="d-sub">messy JSON</text></g>
-              <g class="d-box"><rect x="155" y="30" width="110" height="54" rx="10"/><text x="210" y="54">Ingest</text><text x="210" y="71" class="d-sub">validate · load</text></g>
-              <g class="d-box warn"><rect x="155" y="118" width="110" height="46" rx="10"/><text x="210" y="139">Quarantine</text><text x="210" y="155" class="d-sub">374 bad rows</text></g>
-              <g class="d-box"><rect x="290" y="30" width="110" height="54" rx="10"/><text x="345" y="54">dbt staging</text><text x="345" y="71" class="d-sub">clean · type</text></g>
-              <g class="d-box accent"><rect x="290" y="118" width="110" height="54" rx="10"/><text x="345" y="142">Star schema</text><text x="345" y="159" class="d-sub">22 tests</text></g>
-              <g class="d-box"><rect x="290" y="208" width="110" height="54" rx="10"/><text x="345" y="232">Dashboard</text><text x="345" y="249" class="d-sub">📊 serving</text></g>
-              <g class="d-line">
-                <path d="M130 57 H151" marker-end="url(#arrow)"/>
-                <path d="M265 57 H286" marker-end="url(#arrow)"/>
-                <path d="M210 84 V114" marker-end="url(#arrow)"/>
-                <path d="M345 84 V114" marker-end="url(#arrow)"/>
-                <path d="M345 172 V204" marker-end="url(#arrow)"/>
-              </g>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="tag">Data engineering</p>
-            <h3>Retail Data Pipeline</h3>
-            <p>An ELT pipeline that turns messy daily order exports into a tested star schema. Bad records are quarantined, never silently dropped, and rerunning a load never duplicates data.</p>
-            <ul class="results">
-              <li><strong>41K</strong> records loaded; <strong>374</strong> bad ones caught</li>
-              <li><strong>30×</strong> faster ingestion (75s → 2.4s)</li>
-            </ul>
-            <ul class="chips"><li>Python</li><li>dbt</li><li>DuckDB</li><li>SQL</li><li>Docker</li><li>GitHub Actions</li></ul>
-            <div class="links">
-              <a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/expense.png" width="1400" height="900" alt="" loading="lazy">
-          </a>
-          <div class="card-body">
-            <p class="tag">Full stack</p>
-            <h3>Expense Tracker</h3>
-            <p>A personal finance app in pula, with a React + TypeScript interface on a FastAPI backend. It has charts, filters, validation on both sides and exact decimal money handling, and starts with one Docker command.</p>
-            <ul class="results">
-              <li><strong>32</strong> automated tests across frontend and backend</li>
-              <li><strong>1</strong> command to run it all: <code>docker compose up</code></li>
-            </ul>
-            <ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>SQLModel</li><li>Docker</li></ul>
-            <div class="links">
-              <a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/taskflow.png" width="1400" height="560" alt="" loading="lazy">
-          </a>
-          <div class="card-body">
-            <p class="tag">Frontend</p>
-            <h3>Taskflow</h3>
-            <p>A Kanban board built without UI libraries. It has drag and drop, search, undo and import/export, and works fully by keyboard and screen reader.</p>
-            <ul class="results">
-              <li><strong>29</strong> tests; every push is tested and deployed automatically</li>
-              <li><strong>100%</strong> keyboard accessible, with screen-reader announcements</li>
-            </ul>
-            <ul class="chips"><li>React</li><li>TypeScript</li><li>Accessibility</li><li>Vitest</li></ul>
-            <div class="links">
-              <a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Live demo ↗</a>
-              <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
     <!-- ============ Skills ============ -->
-    <section id="skills" class="wrap section">
-      <p class="kicker">Toolkit</p>
-      <h2 class="section-title">Skills</h2>
-      <div class="skills">
-        <div>
-          <h3>Analysis</h3>
-          <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy</li><li>Statistics &amp; A/B testing</li><li>Machine learning &amp; neural networks</li><li>Cross-validation, ROC AUC</li><li>Market basket analysis</li><li>Cohort &amp; RFM analysis</li><li>Jupyter notebooks</li></ul>
-        </div>
-        <div>
-          <h3>Visualisation &amp; BI</h3>
-          <ul><li>Dashboard &amp; KPI design</li><li>Streamlit</li><li>Plotly &amp; matplotlib</li><li>Data storytelling</li></ul>
-        </div>
-        <div>
-          <h3>Data engineering</h3>
-          <ul><li>dbt &amp; dimensional modelling</li><li>DuckDB</li><li>ELT pipelines</li><li>Data-quality testing</li><li>Pipeline orchestration</li></ul>
-        </div>
-        <div>
-          <h3>Software</h3>
-          <ul><li>React &amp; TypeScript</li><li>FastAPI</li><li>Docker</li><li>Git &amp; GitHub Actions</li></ul>
+    <section id="skills" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Expertise</p>
+          <h2>Skills</h2>
+        </header>
+        <div class="skills">
+          <div>
+            <h3>Analysis</h3>
+            <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy, SciPy</li><li>Statistics and A/B testing</li><li>Cohort and RFM analysis</li><li>Market basket analysis</li></ul>
+          </div>
+          <div>
+            <h3>Machine learning</h3>
+            <ul><li>Classification models</li><li>Neural networks</li><li>Cross-validation, ROC AUC</li><li>Forecasting</li><li>Monte Carlo simulation</li></ul>
+          </div>
+          <div>
+            <h3>Data engineering</h3>
+            <ul><li>dbt and dimensional modelling</li><li>ELT pipelines</li><li>Data-quality testing</li><li>DuckDB, PostgreSQL, SQL Server</li><li>Pipeline orchestration</li></ul>
+          </div>
+          <div>
+            <h3>BI and software</h3>
+            <ul><li>Power BI, Tableau, Streamlit</li><li>Dashboard and KPI design</li><li>React and TypeScript</li><li>FastAPI, Docker</li><li>Git and GitHub Actions</li></ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Contact ============ -->
-    <section id="contact" class="wrap section contact">
-      <p class="kicker">Contact</p>
-      <h2 class="section-title">Let's talk</h2>
-      <p class="lead">I'm looking for data analyst roles in Botswana or remote. If you have a role, a question, or feedback on a project, I'd love to hear from you.</p>
-      <div class="cta">
-        <!-- ✏️ Replace with your LinkedIn URL -->
-        <a class="btn primary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub ↗</a>
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let's talk</h2>
+          <p>I'm looking for data analyst and business intelligence roles in Botswana or remote. If you have a role, a question,
+            or feedback on a project, I'd be glad to hear from you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <p>© <span id="year">2026</span> abiableskit · Built by hand with HTML &amp; CSS · <a href="https://github.com/abiableskit/abiableskit.github.io" target="_blank" rel="noopener">Source</a></p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
+      <p>© <span id="year">2026</span> · Projects use synthetic data where stated · <a href="https://github.com/abiableskit/abiableskit.github.io" target="_blank" rel="noopener">Site source</a></p>
+    </div>
   </footer>
 
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
