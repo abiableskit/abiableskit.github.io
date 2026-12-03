@@ -1,4 +1,4 @@
-# Only the built website is published. Source code, tests, data and tools stay private.
+# Only the website is published on Vercel. Source code, tests and data are public on GitHub, linked from the pages.
 *.py
 *.sh
 *.md
@@ -8,3 +8,6 @@ tools/
 **/pdf/
 **/__pycache__/
 **/.pytest_cache/
+.env*
+.DS_Store
+.gitignore

@@ -21,3 +21,13 @@ model and warehouse and the customer-analysis A/B test. After those projects cha
 `python analysis.py` runs the walk-forward test and writes `data.json`, which the page reads;
 `python build_supply.py` joins FAOSTAT cereal production with UN Comtrade import tonnes (2021–2024), checks Comtrade
 against Statistics Botswana and writes `supply.json`; `pytest` runs the checks.
+
+## Hosting
+
+The main address is https://abia-bleskit.vercel.app (deploy with `npx vercel deploy --prod` from this folder;
+`.vercelignore` keeps source files off the website, where they are linked on GitHub instead). Pushing to `main` also
+updates https://abiableskit.github.io, which stays live so older links keep working.
+
+## Copyright
+
+© Abia Bleskit. All rights reserved; see `LICENSE`. The code is public so it can be read and checked, not reused.
