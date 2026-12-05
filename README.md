@@ -2,7 +2,7 @@
 
 My portfolio site: **https://abiableskit.github.io**
 
-Hand-written HTML, CSS and a little JavaScript (no framework, no build step) showcasing seven projects across data analysis, machine learning, BI, data engineering and web development. GitHub Pages serves it straight from the `main` branch.
+Hand-written HTML, CSS and a little JavaScript (no framework, no build step) showcasing eight projects across data analysis, machine learning, BI, data engineering and web development. GitHub Pages serves it straight from the `main` branch.
 
 To edit: change `index.html` (text and links) or `styles.css` (look), then commit and push. The site updates within a minute.
 
