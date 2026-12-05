@@ -228,9 +228,109 @@
       else if (sure) text += `It beat "no change" by ${r.gain_vs_no_change.toFixed(2)} points on average, and the 95% interval stays above zero, so the gain is unlikely to be luck.`;
       else if (worse) text += `It did worse than "no change" on the test years. The ranges on the forecast above reflect that.`;
       else text += `It did ${r.gain_vs_no_change >= 0 ? "better" : "worse"} than "no change" on average, but the 95% interval includes zero, so the test can't separate them.`;
+      const rt = r.realtime;
+      if (rt) {
+        $("rt-l").textContent = `Longer test, ${label(rt.from)} on (${rt.n} months)`;
+        $("rt-mae").textContent = `${rt.mae.toFixed(2)} pts`;
+        $("rt-naive").textContent = `${rt.mae_no_change.toFixed(2)} pts`;
+        $("rt-gain").textContent = `${signedPts(rt.gain)} (${signedPts(rt.gain_ci[0])} to ${signedPts(rt.gain_ci[1])})`;
+        text += rt.gain_ci[0] > 0 ? ` The longer test, with the method picked each month from its recent record, confirms the gain.`
+          : ` In the longer test, where the method is picked each month from its recent record, the gain is ${rt.gain >= 0 ? "smaller" : "negative"} and within the noise: an honest edge over "no change" at this horizon isn't proven.`;
+      }
       $("bt-finding").textContent = text;
     }
     segmented($("bt-h"), hs.map((h) => ({ value: h, label: `${h}` })), hs.includes("6") ? "6" : hs[0], update);
+  }
+
+  /* ---------- What drove it: contributions by spending group ---------- */
+  const BANDS = [["transport", "Transport"], ["food_drink", "Food and drink"], ["housing", "Housing"], ["other", "Other"]];
+
+  function drivers(data) {
+    const g = data.groups, W = 560, H = 330, M = { top: 18, right: 16, bottom: 52, left: 40 };
+    const PW = W - M.left - M.right, PH = H - M.top - M.bottom, svg = $("dr-chart"), n = g.months.length;
+    const pos = g.months.map((_, i) => BANDS.reduce((s, [b]) => s + Math.max(0, g.bands[b][i]), 0));
+    const neg = g.months.map((_, i) => BANDS.reduce((s, [b]) => s + Math.min(0, g.bands[b][i]), 0));
+    const [lo, hi] = axisRange(pos.concat(neg), 5);
+    const bw = PW / n, x = (i) => M.left + bw * i, y = (v) => M.top + PH * (1 - (v - lo) / (hi - lo));
+    const grid = el("g", { class: "axis" }, svg);
+    for (let t = lo; t <= hi; t += 5) {
+      el("line", { x1: M.left, x2: W - M.right, y1: y(t), y2: y(t), class: t === 0 ? "zero" : "grid" }, grid);
+      el("text", { x: M.left - 8, y: y(t) + 4, "text-anchor": "end" }, grid, `${t}`);
+    }
+    g.months.forEach((m, i) => { if (m.endsWith("-01")) el("text", { x: x(i) + bw / 2, y: H - M.bottom + 26, class: "tick" }, svg, m.slice(0, 4)); });
+    g.months.forEach((_, i) => {
+      let up = 0, down = 0;
+      BANDS.forEach(([b]) => {
+        const v = g.bands[b][i];
+        const from = v >= 0 ? up : down, to = from + v;
+        if (v >= 0) up = to; else down = to;
+        el("rect", { x: x(i) + 0.4, width: Math.max(bw - 0.8, 0.5), y: y(Math.max(from, to)), height: Math.abs(y(from) - y(to)), class: `bar-${b}` }, svg);
+      });
+    });
+    const hover = el("line", { y1: M.top, y2: H - M.bottom, class: "hover-line", style: "display:none" }, svg);
+    function show(i) {
+      const m = g.months[i], tot = BANDS.reduce((s, [b]) => s + g.bands[b][i], 0);
+      $("dr-month").textContent = `Annual inflation, ${label(m)}`;
+      $("dr-total").textContent = pct(tot);
+      $("dr-transport").textContent = `${g.bands.transport[i].toFixed(1)} pts`;
+      $("dr-food").textContent = `${g.bands.food_drink[i].toFixed(1)} pts`;
+    }
+    svg.addEventListener("pointermove", (e) => {
+      const r = svg.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(n - 1, Math.floor((px - M.left) / bw)));
+      hover.style.display = ""; hover.setAttribute("x1", x(i) + bw / 2); hover.setAttribute("x2", x(i) + bw / 2);
+      show(i);
+    });
+    svg.addEventListener("pointerleave", () => { hover.style.display = "none"; show(n - 1); });
+    show(n - 1);
+  }
+
+  /* ---------- What if: annual inflation under the reader's assumptions ---------- */
+  function whatIf(data) {
+    const s = data.scenario, W = 560, H = 330, M = { top: 18, right: 16, bottom: 52, left: 40 };
+    const PW = W - M.left - M.right, PH = H - M.top - M.bottom, svg = $("wi-chart");
+    const hist = data.series.all_items.inflation.slice(-24), hm = data.months.slice(-24);
+    const fut = Array.from({ length: 12 }, (_, k) => shiftYm(hm[hm.length - 1], k + 1));
+    const months = hm.concat(fut), n = months.length, h0 = hist.length - 1;
+    // Index path: the last published level, rising by r a month, with a one-off transport jump next month
+    // (transport's share of the basket at current prices). Annual rate = level / level 12 months earlier.
+    const path = (r, shock) => {
+      const last = s.index[s.index.length - 1];
+      return fut.map((_, k) => {
+        const lvl = last * Math.pow(1 + r / 100, k + 1) * (1 + (shock / 100) * s.transport_share);
+        return 100 * (lvl / s.index[k] - 1);
+      });
+    };
+    const rise = $("wi-rise"), shock = $("wi-shock");
+    rise.value = s.typical_monthly_rise.toFixed(2);
+    const base = path(s.typical_monthly_rise, 0);
+    const extremes = hist.concat(path(-0.2, -20), path(1.2, 30));
+    const [lo, hi] = axisRange(extremes, 5);
+    const x = (i) => M.left + (PW * i) / (n - 1), y = (v) => M.top + PH * (1 - (v - lo) / (hi - lo));
+    const grid = el("g", { class: "axis" }, svg);
+    for (let t = lo; t <= hi; t += 5) {
+      el("line", { x1: M.left, x2: W - M.right, y1: y(t), y2: y(t), class: t === 0 ? "zero" : "grid" }, grid);
+      el("text", { x: M.left - 8, y: y(t) + 4, "text-anchor": "end" }, grid, `${t}%`);
+    }
+    months.forEach((m, i) => { if (m.endsWith("-01")) el("text", { x: x(i), y: H - M.bottom + 26, class: "tick" }, svg, m.slice(0, 4)); });
+    const line = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+    el("path", { class: "series-line", d: line(hist.map((v, i) => [i, v])) }, svg);
+    el("path", { class: "base-line", d: line([[h0, hist[h0]], ...base.map((v, k) => [h0 + 1 + k, v])]) }, svg);
+    el("line", { x1: x(h0), x2: x(h0), y1: M.top, y2: H - M.bottom, class: "hover-line" }, svg);
+    const scen = el("path", { class: "fc-line" }, svg);
+    function update() {
+      const r = +rise.value, sh = +shock.value, p = path(r, sh);
+      $("wi-rise-o").textContent = `${r.toFixed(2)}%`;
+      $("wi-shock-o").textContent = `${sh > 0 ? "+" : ""}${sh}%`;
+      scen.setAttribute("d", line([[h0, hist[h0]], ...p.map((v, k) => [h0 + 1 + k, v])]));
+      [[3, "wi-3"], [6, "wi-6"], [12, "wi-12"]].forEach(([h, id]) => { $(id).textContent = pct(p[h - 1]); $(`${id}-l`).textContent = label(fut[h - 1]); });
+      const add = (sh / 100) * s.transport_share * 100;
+      $("wi-finding").textContent = sh
+        ? `A ${Math.abs(sh)}% ${sh > 0 ? "rise" : "fall"} in transport prices moves the all-items index by about ${Math.abs(add).toFixed(1)}%, and annual inflation stays ${sh > 0 ? "higher" : "lower"} by roughly that much for a year, until the change drops out of the comparison.`
+        : `With prices rising ${r.toFixed(2)}% a month, annual inflation is ${pct(p[11])} by ${longLabel(fut[11])}. The fall in ${longLabel(shiftYm(data.figures.jump_month, 12))} is the ${longLabel(data.figures.jump_month)} jump dropping out of the comparison, whatever you choose.`;
+    }
+    rise.addEventListener("input", update); shock.addEventListener("input", update);
+    update();
   }
 
   /* ---------- Figures quoted in the text, filled from data.json so they can't drift ---------- */
@@ -249,11 +349,12 @@
       const k = n.dataset.fig, v = k.split(".").reduce((o, key) => (o == null ? o : o[key]), { f, p, c, fc });
       if (v == null) return;
       n.textContent = n.dataset.fmt === "pct" ? pct(v) : n.dataset.fmt === "month" ? longLabel(v)
+        : n.dataset.fmt === "tiny" ? (v < 0.001 ? "under 0.001" : v.toFixed(3))
         : typeof v === "number" ? num(v) : v;
     });
   }
 
   Promise.all([fetch("data.json").then((r) => r.json()), fetch("forecast.json").then((r) => r.json())])
-    .then(([data, fc]) => { fill(data, fc); inflation(data); nextYear(data, fc); backtest(fc); })
+    .then(([data, fc]) => { fill(data, fc); inflation(data); drivers(data); nextYear(data, fc); backtest(fc); whatIf(data); })
     .catch(() => { const f = $("cpi-finding"); if (f) f.textContent = "The chart data could not be loaded."; });
 })();

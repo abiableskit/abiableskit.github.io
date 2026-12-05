@@ -11,3 +11,4 @@ tools/
 .env*
 .DS_Store
 .gitignore
+**/external/

@@ -111,3 +111,26 @@ def test_backtest_output_keeps_no_change_when_it_is_chosen(tmp_path, monkeypatch
     assert r["chosen"] == "No change"
     assert set(r["test"]) == {"target", "actual", "No change", "chosen"}
     assert len({len(v) for v in r["test"].values()}) == 1
+
+
+def test_real_time_choice_only_uses_published_outcomes():
+    """A method that is perfect only in the future must not be picked before its record exists."""
+    months = pd.period_range("2015-01", periods=60, freq="M")
+    actual = np.zeros(60)
+    good_late = np.where(np.arange(60) >= 40, 0.0, 5.0)   # right only from row 40 on
+    f = pd.DataFrame({"origin": (months - 1).strftime("%Y-%m"), "target": months.strftime("%Y-%m"), "actual": actual,
+                      "No change": np.full(60, 1.0), "Late": good_late})
+    pick = forecast.realtime_choice(f, ["No change", "Late"], window=12)
+    assert (pick.iloc[6:41].dropna() == 1.0).all()      # "Late" has no good record yet
+    assert (pick.iloc[55:] == 0.0).all()                 # once its record is published, it's chosen
+
+
+def test_fuel_method_ignores_oil_prices_after_the_origin(tmp_path):
+    write_series(tmp_path / "s.csv", n=150)
+    df = forecast.load(tmp_path / "s.csv")
+    df["oil_zar"] = np.log(np.linspace(500, 900, len(df))) + 0.05 * np.sin(np.arange(len(df)))
+    t, h = 120, 6
+    before = forecast.base_effect_forecast(df, t, h, forecast.fuel_m(df, t, h))
+    df.loc[df.index[t + 1:], "oil_zar"] += 1.0      # change every oil price after the origin
+    after = forecast.base_effect_forecast(df, t, h, forecast.fuel_m(df, t, h))
+    assert before == pytest.approx(after)

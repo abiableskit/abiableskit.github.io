@@ -28,6 +28,18 @@
     .fc-line { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 6 4; }
     .fc-band { fill: rgba(0, 99, 166, .12); }
     .naive-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .bar-transport { fill: var(--blue); } .bar-food_drink { fill: #c47f17; } .bar-housing { fill: #2f7d4a; } .bar-other { fill: #b7c0cc; }
+    .swatch { display: inline-block; width: 11px; height: 11px; margin: 0 5px -1px 0; }
+    .swatch.bar-transport { background: var(--blue); } .swatch.bar-food_drink { background: #c47f17; }
+    .swatch.bar-housing { background: #2f7d4a; } .swatch.bar-other { background: #b7c0cc; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 6px; }
+    .slider { display: grid; gap: 4px; margin: 0 0 14px; }
+    .slider label { font-weight: 600; color: var(--navy); font-size: .95rem; }
+    .slider output { font-weight: 700; color: var(--blue); }
+    .slider input[type=range] { width: 100%; accent-color: var(--blue); }
+    .slider small { color: var(--muted); font-size: .85rem; }
+    .scen-line { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+    .base-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
     .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: step; }
     .flow li { position: relative; padding: 14px 16px 14px 0; border-top: 3px solid var(--navy); counter-increment: step; }
     .flow li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
@@ -56,6 +68,7 @@
       </a>
       <nav class="primary-nav" aria-label="Page">
         <a href="#inflation">Inflation</a>
+        <a href="#drivers">Why</a>
         <a href="#forecast">Forecast</a>
         <a href="#checks">Checks</a>
         <a href="#pipeline">Pipeline</a>
@@ -73,8 +86,9 @@
         <p class="lead">
           Statistics Botswana publishes its figures mainly as PDF reports. I built a pipeline that collects every release,
           keeps every revision, and turns the tables into open data. The first series it finishes end to end is the Consumer
-          Price Index: every monthly release since 2012, parsed into one series, checked three independent ways
-          (including against the agency's own spreadsheets), and used to forecast inflation six months ahead.
+          Price Index: every monthly release since 2012, parsed into one series, checked five independent ways
+          (including against the agency's own spreadsheets), broken down by what drove it, and tested as a forecast
+          against a simple baseline.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#inflation">See the series</a>
@@ -153,7 +167,7 @@
           <div>
             <h3>Read with care</h3>
             <ul>
-              <li>This shows what happened, not why: the causes are in the agency's commentary, not these tables</li>
+              <li>The next section shows which spending groups drove inflation; the policy decisions behind them (such as a fuel price change) are in the agency's and the regulator's announcements</li>
               <li>Index levels before 2016 use the old base (September 2006 = 100); inflation rates are comparable throughout</li>
             </ul>
           </div>
@@ -162,20 +176,62 @@
     </section>
 
 
+    <!-- ============ Drivers ============ -->
+    <section id="drivers" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Diagnostic · Why it moved</p>
+          <h2>What drove inflation, group by group</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="dr-title">
+          <div class="demo-text">
+            <h3 id="dr-title">Points of inflation from each spending group</h3>
+            <p>Each group's contribution is its weight in the basket times how much its prices moved over the year. The
+              contributions add up exactly to the headline rate, so the bars show where inflation came from.</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="dr-month">Latest</dt><dd id="dr-total">–</dd></div>
+              <div><dt>From transport</dt><dd id="dr-transport">–</dd></div>
+              <div><dt>From food and drink</dt><dd id="dr-food">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="dr-finding">In <span data-fig="f.jump_month" data-fmt="month">–</span> transport prices
+              rose <strong><span data-fig="f.jump_transport_pct">–</span>%</strong> in one month. Transport is
+              <span data-fig="f.transport_weight">–</span>% of the basket, so that alone added
+              <strong><span data-fig="f.jump_transport_points">–</span> of the <span data-fig="f.jump_total_points">–</span>
+              points</strong> the all-items index rose that month. In <span data-fig="f.latest_month" data-fmt="month">–</span>
+              transport still accounts for <span data-fig="f.latest_transport_points">–</span> of the
+              <span data-fig="f.latest_inflation" data-fmt="pct">–</span> annual rate.</p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true">
+              <span><span class="swatch bar-transport"></span>Transport</span>
+              <span><span class="swatch bar-food_drink"></span>Food, drink and tobacco</span>
+              <span><span class="swatch bar-housing"></span>Housing and utilities</span>
+              <span><span class="swatch bar-other"></span>Everything else</span>
+            </div>
+            <svg id="dr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="dr-cap"></svg>
+            <figcaption id="dr-cap">Contribution to annual inflation, in percentage points, every month from
+              <span data-fig="f.contrib_from" data-fmt="month">–</span>. Recomputed from the agency's group indices and weights.
+              Hover or tap a month.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ Forecast ============ -->
-    <section id="forecast" class="section section-alt">
+    <section id="forecast" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Predictive · What happens next</p>
-          <h2>Can the CPI alone forecast inflation?</h2>
+          <h2>How far ahead can inflation be forecast?</h2>
         </header>
 
         <article class="demo" aria-labelledby="fc-title">
           <div class="demo-text">
-            <h3 id="fc-title">The next six months</h3>
+            <h3 id="fc-title">The next months, if prices follow their usual pattern</h3>
             <p>Annual inflation compares this month's prices with the same month a year earlier. Looking a few months
               ahead, most of the months in that comparison are already published, so much of the forecast is arithmetic.
-              Only the months still to come need a guess.</p>
+              Only the months still to come need a guess; here they follow each month's usual seasonal change.</p>
             <dl class="readout" aria-live="polite">
               <div><dt id="fc-n1-l">Next month</dt><dd id="fc-n1">–</dd></div>
               <div><dt id="fc-n3-l">In 3 months</dt><dd id="fc-n3">–</dd></div>
@@ -187,7 +243,7 @@
             <svg id="fc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fc-cap"></svg>
             <figcaption id="fc-cap">Published annual inflation for the last three years (solid) and the forecast (dashed). The
               shaded band is where 80% of the method's errors fell in the test period: a likely range, not a guarantee. The
-              forecast stops at six months: a year ahead, nothing beat assuming inflation stays where it is.</figcaption>
+              forecast stops where the tests stop supporting it.</figcaption>
           </figure>
         </article>
 
@@ -207,6 +263,11 @@
               <div><dt>Average error, "no change"</dt><dd id="bt-naive">–</dd></div>
               <div><dt>Gain (95% interval)</dt><dd id="bt-gain">–</dd></div>
             </dl>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="rt-l">Longer test, from 2015</dt><dd id="rt-mae">–</dd></div>
+              <div><dt>"No change", same months</dt><dd id="rt-naive">–</dd></div>
+              <div><dt>Gain (95% interval)</dt><dd id="rt-gain">–</dd></div>
+            </dl>
             <p class="demo-finding" id="bt-finding" aria-live="polite"></p>
           </div>
           <figure class="demo-chart">
@@ -221,7 +282,7 @@
         <div class="skills recs" id="fc-methods">
           <div>
             <h3>Methods compared</h3>
-            <ul><li>"No change": inflation stays where it is</li><li>Base effects + recent momentum</li><li>Base effects + usual seasonal pattern</li><li>Ridge regression and gradient boosting</li></ul>
+            <ul><li>"No change": inflation stays where it is</li><li>Base effects + recent momentum</li><li>Base effects + usual seasonal pattern</li><li>Base effects + oil priced in rand (FRED data; added after the first test, and labelled so)</li><li>Ridge regression and gradient boosting</li></ul>
           </div>
           <div>
             <h3>Chosen per horizon</h3>
@@ -229,22 +290,54 @@
           </div>
           <div>
             <h3>What it can't do</h3>
-            <ul><li>Foresee shocks: a fuel price or tax change shows up only after it happens</li><li>Beat "no change" a year ahead</li><li>It uses CPI data only: no exchange rates, oil prices or policy decisions</li></ul>
+            <ul><li>Foresee administered price changes such as a fuel price decision: use the what-if tool below instead</li><li>Prove a lasting edge: in the longer test from 2015 the gain over "no change" is within the noise at every horizon</li><li>Oil in rand didn't help: Botswana's pump prices are regulated and change in steps, not with the market each month</li></ul>
           </div>
           <div>
             <h3>Read with care</h3>
-            <ul><li>The ranges come from one test period with two big shocks</li><li>Forecasts use final figures; the checks found releases almost never revise past months, so this matters little</li></ul>
+            <ul><li>The longer test picks a method each month from its last three years' record, so no choice is made with hindsight</li><li>Forecasts use final figures; the checks found releases almost never revise past months, so this matters little</li></ul>
           </div>
         </div>
+
+        <h3 class="subhead">What if? Set the assumptions yourself</h3>
+        <article class="demo" aria-labelledby="wi-title">
+          <div class="demo-text">
+            <h3 id="wi-title">Annual inflation under your assumptions</h3>
+            <p>No model can foresee a fuel price decision, but the arithmetic of what it would do is exact. Choose how fast
+              prices rise each month and whether transport prices jump next month; the line shows the annual rate that follows.</p>
+            <div class="slider">
+              <label for="wi-rise">Prices rise each month by <output id="wi-rise-o" for="wi-rise">–</output></label>
+              <input type="range" id="wi-rise" min="-0.2" max="1.2" step="0.01">
+              <small>Average over the last five years: <span data-fig="f.typical_monthly_rise">–</span>% a month</small>
+            </div>
+            <div class="slider">
+              <label for="wi-shock">Transport prices change next month by <output id="wi-shock-o" for="wi-shock">–</output></label>
+              <input type="range" id="wi-shock" min="-20" max="30" step="1" value="0">
+              <small>April 2026 was +<span data-fig="f.jump_transport_pct">–</span>%</small>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="wi-3-l">In 3 months</dt><dd id="wi-3">–</dd></div>
+              <div><dt id="wi-6-l">In 6 months</dt><dd id="wi-6">–</dd></div>
+              <div><dt id="wi-12-l">In 12 months</dt><dd id="wi-12">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="wi-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="wi-chart" viewBox="0 0 560 330" role="img" aria-labelledby="wi-cap"></svg>
+            <figcaption id="wi-cap"><span class="legend-key" aria-hidden="true"></span>Published
+              <span class="legend-key fc" aria-hidden="true" style="margin-left:14px"></span>Your assumptions
+              <span class="legend-key ref" aria-hidden="true" style="margin-left:14px"></span>Five-year average, no jump.
+              Uses the published index for the last 12 months and transport's current share of the basket.</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
     <!-- ============ Checks ============ -->
-    <section id="checks" class="section">
+    <section id="checks" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Evidence · Can the numbers be trusted?</p>
-          <h2>Three checks that don't rely on trusting the parser</h2>
+          <h2>Five checks that don't rely on trusting the parser</h2>
         </header>
         <p class="section-intro">Each CPI release restates about three years of months, so the same number is printed many times
           by the agency itself. That makes it possible to test the extraction against the publisher instead of against my own
@@ -272,6 +365,20 @@
               <li><strong><span data-fig="c.excel_series.compared">–</span></strong> values in the final series checked against the newest workbook; <span data-fig="c.excel_series.mismatches">–</span> mismatches</li>
             </ul>
           </div>
+          <div>
+            <h3>4. Groups add up to the headline</h3>
+            <ul>
+              <li>The all-items index must be the weighted average of the twelve group indices</li>
+              <li><strong><span data-fig="c.groups.compared">–</span></strong> months recomputed since 2019; <span data-fig="c.groups.mismatches">–</span> mismatches (largest gap <span data-fig="c.groups.max_difference" data-fmt="tiny">–</span> index points)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>5. Contributions add up to inflation</h3>
+            <ul>
+              <li>Each group's contribution, recomputed, must sum to the inflation rate in the PDF</li>
+              <li><strong><span data-fig="c.contributions.months">–</span></strong> months; <span data-fig="c.contributions.recomputed_mismatches">–</span> mismatches. The agency's own contribution table is off in <span data-fig="c.contributions.agency_table_months_off">–</span> months</li>
+            </ul>
+          </div>
           <div id="caught">
             <h3>What the checks caught</h3>
             <ul id="caught-list">
@@ -283,7 +390,7 @@
     </section>
 
     <!-- ============ Pipeline ============ -->
-    <section id="pipeline" class="section section-alt">
+    <section id="pipeline" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Engineering · How it works</p>
@@ -293,8 +400,8 @@
           <li><strong>Find</strong><span>Polite crawler: obeys robots.txt, waits between requests, retries when the site drops connections</span></li>
           <li><strong>Keep every version</strong><span>Each file is stored under its SHA-256 hash, so a quietly revised release becomes a new version, never an overwrite</span></li>
           <li><strong>Only fetch what changed</strong><span>Later runs ask the server "modified since?" and skip unchanged files</span></li>
-          <li><strong>Parse the series</strong><span>A CPI-specific parser reads the tradeability table in every layout used since 2012, across a change of index base</span></li>
-          <li><strong>Check and publish</strong><span>Three checks, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
+          <li><strong>Parse the series</strong><span>A CPI-specific parser reads the tradeability table in every layout used since 2012, across three index bases; the group tables come from the agency's workbooks</span></li>
+          <li><strong>Check and publish</strong><span>Five checks, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
         </ol>
         <p class="chart-note">Python, pdfplumber, DuckDB, Parquet, GitHub Actions. Tests run against a fake copy of the site, so they need no
           internet. Code: <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>.</p>
@@ -302,7 +409,7 @@
     </section>
 
     <!-- ============ Next ============ -->
-    <section id="next" class="section">
+    <section id="next" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Roadmap · Built on the same data layer</p>
@@ -311,7 +418,7 @@
         <div class="skills recs">
           <div>
             <h3>Pipeline, CPI and forecast <span class="status done">Done</span></h3>
-            <ul><li>Every CPI release since 2012, checked and published</li><li>Inflation forecast, back-tested on unseen years</li><li>Weekly refresh on GitHub Actions</li></ul>
+            <ul><li>Every CPI release since 2012, checked and published</li><li>What drove inflation, by spending group</li><li>Forecast back-tested two ways, plus a what-if tool</li><li>Weekly refresh on GitHub Actions</li></ul>
           </div>
           <div>
             <h3>Trade and GDP parsers <span class="status next">Next</span></h3>
@@ -335,7 +442,8 @@
           <p class="kicker">About this project</p>
           <h2>Real data, checked against its publisher</h2>
           <p>Every figure on this page is computed from the published series by <code>build_data.py</code>; none is typed in.
-            Source: Statistics Botswana, Consumer Price Index releases. Credit them when you use the data.</p>
+            Sources: Statistics Botswana, Consumer Price Index releases and tables; oil price and rand exchange rate from FRED,
+            Federal Reserve Bank of St. Louis. Credit them when you use the data.</p>
         </div>
         <div class="actions">
           <a class="btn btn-light" href="../#projects">See all projects</a>
@@ -348,7 +456,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
-      <p>Data: Statistics Botswana · <a href="../">Portfolio</a></p>
+      <p>Data: Statistics Botswana; FRED · <a href="../">Portfolio</a></p>
       <p class="rights">© Abia Bleskit. All rights reserved. The text, code, analysis and designs on this site may not be copied or reused without written permission. Code is shared so it can be read and checked.</p>
     </div>
   </footer>

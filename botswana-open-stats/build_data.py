@@ -56,11 +56,62 @@ def caught(checks: dict) -> list[str]:
     for m in c["pdf_vs_same_release_excel"]["mislinked"][:3]:
         out.append(f"The Excel link beside the {long(m['release'])} release opens the tables for {long(m['workbook_ends'])}")
     rev = c["agreement_between_releases"]
+    con = c.get("contributions_add_up_to_inflation") or {}
+    if con.get("agency_table_months_off"):
+        out.append(f"The agency's table of what each group contributed to inflation doesn't add up to its own inflation rate in "
+                   f"{con['agency_table_months_off']} months ({long(con['agency_table_first_off'])} to "
+                   f"{long(con['agency_table_last_off'])}), by up to {con['agency_table_largest_gap']:.2f} points. This page "
+                   "recomputes contributions from the group indices and weights, which do add up")
     out.append(f"Only {rev['revised']} of {rev['values_published_more_than_once']:,} restated values were ever revised between releases")
     if checks["not_parsed"]:
         out.append(f"{len(checks['not_parsed'])} releases ({', '.join(long(m) for m in checks['not_parsed'][:4])}) print the table as an "
                    "image, so it can't be read without OCR; every month they cover is restated in other releases")
     return out
+
+
+# Spending groups shown on the page: the three that move inflation most, then everything else.
+BANDS = {"transport": ["transport"], "food_drink": ["food", "alcohol_tobacco"], "housing": ["housing_utilities"]}
+
+
+def group_data(months_all: list[str], idx_all: list) -> tuple[dict, dict, dict]:
+    """Contributions by band (from the pipeline's recomputed contributions), the price-jump breakdown, and the
+    inputs for the page's what-if tool."""
+    contrib = list(csv.DictReader(open(SRC / "cpi_contributions.csv")))
+    groups = list(csv.DictReader(open(SRC / "cpi_groups.csv")))
+    weights = json.loads((SRC / "cpi_checks.json").read_text())["group_weights"]
+    months = sorted({r["month"] for r in contrib})
+    pts = {(r["month"], r["group"]): float(r["points"]) for r in contrib}
+    gi = {(r["month"], r["group"]): float(r["index"]) for r in groups}
+    in_band = {g for gs in BANDS.values() for g in gs}
+    allg = sorted({r["group"] for r in contrib})
+    bands = {b: [round(sum(pts[(m, g)] for g in gs), 3) for m in months] for b, gs in BANDS.items()}
+    bands["other"] = [round(sum(pts[(m, g)] for g in allg if g not in in_band), 3) for m in months]
+
+    # The largest one-month jump: how much of it came from each group (weight x change in the group's index,
+    # as a share of the all-items index the month before; these add up to the all-items change).
+    jumps = [(gi[(m, "all_items")] / gi[(p, "all_items")] - 1, m, p) for p, m in zip(months_all, months_all[1:])
+             if (m, "all_items") in gi and (p, "all_items") in gi and m >= "2019-01"]
+    _, jm, jp = max(jumps)
+    total_w = sum(weights[g] for g in allg)
+    month_pts = {g: 100 * weights[g] * (gi[(jm, g)] - gi[(jp, g)]) / (total_w * gi[(jp, "all_items")]) for g in allg}
+    last = months[-1]
+    tr_share = weights["transport"] * gi[(last, "transport")] / (total_w * gi[(last, "all_items")])
+    # Typical monthly rise: the average over the last five years.
+    n = len(idx_all) - 1
+    typical = 100 * ((idx_all[n] / idx_all[n - 60]) ** (1 / 60) - 1)
+    figs = {
+        "jump_transport_pct": round(100 * (gi[(jm, "transport")] / gi[(jp, "transport")] - 1), 1),
+        "jump_transport_points": round(month_pts["transport"], 1),
+        "jump_total_points": round(sum(month_pts.values()), 1),
+        "transport_weight": round(weights["transport"], 1),
+        "latest_transport_points": round(pts[(last, "transport")], 1),
+        "latest_food_points": round(bands["food_drink"][-1], 1),
+        "contrib_from": months[0],
+        "typical_monthly_rise": round(typical, 2),
+    }
+    scenario = {"index": idx_all[-12:], "months": months_all[-12:], "transport_share": round(tr_share, 4),
+                "typical_monthly_rise": round(typical, 3)}
+    return {"months": months, "bands": bands}, figs, scenario
 
 
 def main() -> None:
@@ -93,6 +144,7 @@ def main() -> None:
     imp = series["imported_tradeables"]["inflation"]
     imp_peak = max((i for i in range(len(months)) if imp[i] is not None), key=lambda i: imp[i])
 
+    groups, gfigs, scenario = group_data(months, idx)
     c = checks["checks"]
     data = {
         "months": months,
@@ -106,7 +158,10 @@ def main() -> None:
             "jump_from": idx[jump_i - 1], "jump_to": idx[jump_i],
             "imported_peak_month": months[imp_peak], "imported_peak": imp[imp_peak],
             "imported_latest": imp[latest], "non_tradeables_latest": series["non_tradeables"]["inflation"][latest],
+            **gfigs,
         },
+        "groups": groups,
+        "scenario": scenario,
         "pipeline": {
             "releases_found": checks["releases_found"], "releases_parsed": checks["releases_parsed"],
             "not_parsed": checks["not_parsed"], "observations": checks["observations"],
@@ -118,6 +173,8 @@ def main() -> None:
                          | {"examples": c["agreement_between_releases"]["examples"][:5]},
             "excel_same_release": {k: c["pdf_vs_same_release_excel"][k] for k in ("workbooks", "compared", "mismatches", "mislinked")},
             "excel_series": {k: (c["series_vs_newest_excel"] or {}).get(k) for k in ("compared", "mismatches", "workbook")},
+            "groups": c["groups_add_up_to_headline"],
+            "contributions": {k: v for k, v in c["contributions_add_up_to_inflation"].items() if k != "examples"},
         },
     }
     data["caught"] = caught(checks)
