@@ -62,9 +62,9 @@
         <div class="wrap">
           <h2 class="kf-title">Key figures</h2>
           <dl class="kf-grid">
-            <div><dd>7</dd><dt>Projects with code and results</dt></div>
+            <div><dd>8</dd><dt>Projects with code and results</dt></div>
             <div><dd>4</dd><dt>Live applications</dt></div>
-            <div><dd>158</dd><dt>Automated tests</dt></div>
+            <div><dd>182</dd><dt>Automated tests</dt></div>
             <div><dd>79</dd><dt>Data-quality checks</dt></div>
           </dl>
         </div>
@@ -265,33 +265,20 @@
           </article>
 
           <article class="card">
-            <div class="card-media diagram" aria-hidden="true">
-              <svg viewBox="0 0 420 300">
-                <g class="d-box"><rect x="20" y="30" width="110" height="54" rx="3"/><text x="75" y="54">Stats site</text><text x="75" y="71" class="d-sub">PDF releases</text></g>
-                <g class="d-box"><rect x="155" y="30" width="110" height="54" rx="3"/><text x="210" y="54">Crawl</text><text x="210" y="71" class="d-sub">polite · retries</text></g>
-                <g class="d-box"><rect x="290" y="30" width="110" height="54" rx="3"/><text x="345" y="54">Versioned</text><text x="345" y="71" class="d-sub">SHA-256 hash</text></g>
-                <g class="d-box"><rect x="290" y="118" width="110" height="54" rx="3"/><text x="345" y="142">Extract</text><text x="345" y="159" class="d-sub">raw text kept</text></g>
-                <g class="d-box accent"><rect x="290" y="208" width="110" height="54" rx="3"/><text x="345" y="232">Open data</text><text x="345" y="249" class="d-sub">Parquet · CSV</text></g>
-                <g class="d-box"><rect x="20" y="208" width="245" height="54" rx="3"/><text x="142" y="232">Next projects</text><text x="142" y="249" class="d-sub">nowcast · exports · debt</text></g>
-                <g class="d-line">
-                  <path d="M130 57 H151" marker-end="url(#arrow)"/>
-                  <path d="M265 57 H286" marker-end="url(#arrow)"/>
-                  <path d="M345 84 V114" marker-end="url(#arrow)"/>
-                  <path d="M345 172 V204" marker-end="url(#arrow)"/>
-                  <path d="M290 235 H269" marker-end="url(#arrow)"/>
-                </g>
-              </svg>
-            </div>
+            <a class="card-media" href="botswana-open-stats/" tabindex="-1" aria-hidden="true">
+              <img src="assets/open-stats.png" alt="" loading="lazy">
+            </a>
             <div class="card-body">
-              <p class="label">Data engineering · Real public data · In progress</p>
+              <p class="label">Data engineering · Forecasting · Real public data</p>
               <h3>Botswana Open Stats</h3>
-              <p>Statistics Botswana publishes its releases mainly as PDFs. This pipeline crawls them politely, keeps every revision of every file, and turns the tables into clean Parquet and CSV that anyone can query. It is the data layer for a GDP nowcaster, an export diversification map and a public debt tracker.</p>
+              <p>Statistics Botswana publishes its figures mainly as PDFs. This pipeline collects every release, keeps every revision, and turns the tables into open data. Its first finished series is the Consumer Price Index: every monthly release since 2012, checked three ways, then used to forecast inflation.</p>
               <ul class="facts">
-                <li><strong>Every</strong> revision kept: a quietly updated release becomes a new version, never an overwrite</li>
-                <li><strong>21</strong> automated tests against a local mock of the site, no internet needed</li>
+                <li><strong>171</strong> CPI releases parsed; <strong>11,170</strong> values match the agency's own Excel tables, with 0 mismatches</li>
+                <li><strong>0.69</strong> points average error a month ahead, against 0.83 for "no change", on years the model never saw</li>
               </ul>
-              <p class="tools"><span>Tools</span> Python · requests · pdfplumber · DuckDB · Parquet · GitHub Actions</p>
+              <p class="tools"><span>Tools</span> Python · pdfplumber · DuckDB · scikit-learn · Parquet · GitHub Actions</p>
               <div class="links">
+                <a href="botswana-open-stats/">Explore the results</a>
                 <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Code</a>
               </div>
             </div>

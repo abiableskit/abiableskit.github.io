@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botswana Open Stats · Abia Bleskit</title>
+  <meta name="description" content="Botswana's monthly inflation since 2010, rebuilt from every Statistics Botswana CPI release published as a PDF, and checked against the agency's own spreadsheets.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botswana Open Stats: inflation rebuilt from every CPI release since 2012">
+  <meta property="og:description" content="A data pipeline that turns Statistics Botswana's PDF releases into checked, versioned open data, starting with the Consumer Price Index.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/botswana-open-stats/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/botswana-open-stats/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Page-only chart styles; everything else comes from the shared stylesheet. */
+    .ref-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .hover-line { stroke: #9aa5b4; stroke-width: 1; }
+    .hover-dot { fill: var(--navy); stroke: var(--white); stroke-width: 2; }
+    .hover-text { fill: var(--navy); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--white); stroke-width: 4px; }
+    .legend-key { display: inline-block; width: 22px; height: 0; margin: 0 6px 3px 0; vertical-align: middle; border-top: 2.5px solid var(--navy); }
+    .legend-key.ref { border-top: 1.5px dashed #9aa5b4; }
+    .legend-key.fc { border-top: 2.5px dashed var(--blue); }
+    .fc-line { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 6 4; }
+    .fc-band { fill: rgba(0, 99, 166, .12); }
+    .naive-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .flow li { position: relative; padding: 14px 16px 14px 0; border-top: 3px solid var(--navy); counter-increment: step; }
+    .flow li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
+    .flow li::before { content: counter(step); display: block; margin-bottom: 6px; font: 700 1.4rem/1 var(--serif); color: var(--blue); }
+    .flow strong { display: block; margin-bottom: 4px; font: 700 1.05rem/1.3 var(--serif); color: var(--navy); }
+    .flow span { font-size: .93rem; color: var(--muted); }
+    .status { display: inline-block; margin-left: 6px; padding: 1px 8px; font: 700 .72rem/1.6 var(--sans); letter-spacing: .06em;
+      text-transform: uppercase; border: 1px solid currentColor; vertical-align: 2px; }
+    .status.done { color: #1d6b3a; }
+    .status.next { color: var(--blue); }
+    .status.later { color: var(--muted); }
+    @media (max-width: 900px) {
+      .flow { grid-template-columns: minmax(0, 1fr); }
+      .flow li, .flow li + li { padding: 14px 0; border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#inflation">Inflation</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#checks">Checks</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#next">Next</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Data engineering · Real public data · Statistics Botswana</p>
+        <h1 class="h1-wide">Botswana's inflation, rebuilt from every CPI release since 2012</h1>
+        <p class="lead">
+          Statistics Botswana publishes its figures mainly as PDF reports. I built a pipeline that collects every release,
+          keeps every revision, and turns the tables into open data. The first series it finishes end to end is the Consumer
+          Price Index: every monthly release since 2012, parsed into one series, checked three independent ways
+          (including against the agency's own spreadsheets), and used to forecast inflation six months ahead.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#inflation">See the series</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Pipeline code</a>
+          <a class="btn btn-secondary" href="cpi_monthly.csv" download>Data (CSV)</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance</h2>
+          <dl class="kf-grid">
+            <div><dd id="kf-releases">–</dd><dt>Monthly CPI releases parsed from PDF</dt></div>
+            <div><dd id="kf-span">–</dd><dt>Years covered, <span data-fig="p.first_month" data-fmt="month">–</span> to <span data-fig="p.last_month" data-fmt="month">–</span></dt></div>
+            <div><dd id="kf-cells">–</dd><dt>Values compared with the agency's own Excel tables</dt></div>
+            <div><dd id="kf-mismatch">–</dd><dt>Mismatches with those spreadsheets</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ The series ============ -->
+    <section id="inflation" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · What the data shows</p>
+          <h2>Annual inflation, month by month</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="cpi-title">
+          <div class="demo-text">
+            <h3 id="cpi-title">Pick a measure</h3>
+            <p>Every CPI release splits inflation by tradeability: whether prices are set at home or follow world markets.
+              That split is the clearest way to see where price pressure comes from.</p>
+            <div class="control">
+              <span class="control-label" id="cpi-label">Measure</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="cpi-label" id="cpi-measure"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt data-fig="f.latest_month" data-fmt="month">Latest</dt><dd id="cpi-latest">–</dd></div>
+              <div><dt>A year earlier</dt><dd id="cpi-yago">–</dd></div>
+              <div><dt id="cpi-peak-l">Highest</dt><dd id="cpi-peak">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="cpi-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="cpi-chart" viewBox="0 0 560 330" role="img" aria-labelledby="cpi-cap"></svg>
+            <figcaption id="cpi-cap"><span class="legend-key" aria-hidden="true"></span>Selected measure
+              <span class="legend-key ref" aria-hidden="true" style="margin-left:14px"></span>All items, for comparison.
+              Annual inflation: each month's index against the same month a year earlier, as published. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs" id="findings">
+          <div>
+            <h3>2026: a price shock</h3>
+            <ul>
+              <li>The all-items index rose <strong><span data-fig="f.jump_pct">–</span>%</strong> in a single month,
+                <span data-fig="f.jump_month" data-fmt="month">–</span> (<span data-fig="f.jump_from">–</span> to <span data-fig="f.jump_to">–</span>), the largest monthly move in the series</li>
+              <li>Inflation peaked at <strong><span data-fig="f.peak_inflation" data-fmt="pct">–</span></strong> in <span data-fig="f.peak_month" data-fmt="month">–</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Imported prices rose most</h3>
+            <ul>
+              <li>Imported tradeables peaked at <strong><span data-fig="f.imported_peak" data-fmt="pct">–</span></strong> (<span data-fig="f.imported_peak_month" data-fmt="month">–</span>)</li>
+              <li>In <span data-fig="f.latest_month" data-fmt="month">–</span>: imported <span data-fig="f.imported_latest" data-fmt="pct">–</span>, non-tradeables <span data-fig="f.non_tradeables_latest" data-fmt="pct">–</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Where it stands</h3>
+            <ul>
+              <li>Headline inflation <strong><span data-fig="f.latest_inflation" data-fmt="pct">–</span></strong> in <span data-fig="f.latest_month" data-fmt="month">–</span>, against <span data-fig="f.year_ago_inflation" data-fmt="pct">–</span> a year earlier</li>
+              <li>Lowest in the series: <span data-fig="f.low_inflation" data-fmt="pct">–</span> (<span data-fig="f.low_month" data-fmt="month">–</span>)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Read with care</h3>
+            <ul>
+              <li>This shows what happened, not why: the causes are in the agency's commentary, not these tables</li>
+              <li>Index levels before 2016 use the old base (September 2006 = 100); inflation rates are comparable throughout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ Forecast ============ -->
+    <section id="forecast" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Predictive · What happens next</p>
+          <h2>Can the CPI alone forecast inflation?</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="fc-title">
+          <div class="demo-text">
+            <h3 id="fc-title">The next six months</h3>
+            <p>Annual inflation compares this month's prices with the same month a year earlier. Looking a few months
+              ahead, most of the months in that comparison are already published, so much of the forecast is arithmetic.
+              Only the months still to come need a guess.</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fc-n1-l">Next month</dt><dd id="fc-n1">–</dd></div>
+              <div><dt id="fc-n3-l">In 3 months</dt><dd id="fc-n3">–</dd></div>
+              <div><dt id="fc-n6-l">In 6 months</dt><dd id="fc-n6">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fc-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fc-cap"></svg>
+            <figcaption id="fc-cap">Published annual inflation for the last three years (solid) and the forecast (dashed). The
+              shaded band is where 80% of the method's errors fell in the test period: a likely range, not a guarantee. The
+              forecast stops at six months: a year ahead, nothing beat assuming inflation stays where it is.</figcaption>
+          </figure>
+        </article>
+
+        <h3 class="subhead">How well did it work on years it never saw?</h3>
+        <article class="demo" aria-labelledby="bt-title">
+          <div class="demo-text">
+            <h3 id="bt-title">Pick a horizon</h3>
+            <p>The method was chosen on <span data-fig="fc.selection.0">–</span> to <span data-fig="fc.selection.1">–</span>,
+              then scored once on every month from <span data-fig="fc.test_from" data-fmt="month">–</span>, including the 2022
+              and 2026 price shocks. Each forecast uses only data published at the time.</p>
+            <div class="control">
+              <span class="control-label" id="bt-label">Months ahead</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="bt-label" id="bt-h"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Average error, chosen method</dt><dd id="bt-mae">–</dd></div>
+              <div><dt>Average error, "no change"</dt><dd id="bt-naive">–</dd></div>
+              <div><dt>Gain (95% interval)</dt><dd id="bt-gain">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="bt-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="bt-chart" viewBox="0 0 560 330" role="img" aria-labelledby="bt-cap"></svg>
+            <figcaption id="bt-cap"><span class="legend-key" aria-hidden="true"></span>What happened
+              <span class="legend-key fc" aria-hidden="true" style="margin-left:14px"></span>Forecast made <span id="bt-hl">h</span> earlier
+              <span class="legend-key ref" aria-hidden="true" style="margin-left:14px"></span>"No change" rule. Average error is in
+              percentage points of inflation.</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs" id="fc-methods">
+          <div>
+            <h3>Methods compared</h3>
+            <ul><li>"No change": inflation stays where it is</li><li>Base effects + recent momentum</li><li>Base effects + usual seasonal pattern</li><li>Ridge regression and gradient boosting</li></ul>
+          </div>
+          <div>
+            <h3>Chosen per horizon</h3>
+            <ul id="fc-chosen"><li>–</li></ul>
+          </div>
+          <div>
+            <h3>What it can't do</h3>
+            <ul><li>Foresee shocks: a fuel price or tax change shows up only after it happens</li><li>Beat "no change" a year ahead</li><li>It uses CPI data only: no exchange rates, oil prices or policy decisions</li></ul>
+          </div>
+          <div>
+            <h3>Read with care</h3>
+            <ul><li>The ranges come from one test period with two big shocks</li><li>Forecasts use final figures; the checks found releases almost never revise past months, so this matters little</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Checks ============ -->
+    <section id="checks" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Evidence · Can the numbers be trusted?</p>
+          <h2>Three checks that don't rely on trusting the parser</h2>
+        </header>
+        <p class="section-intro">Each CPI release restates about three years of months, so the same number is printed many times
+          by the agency itself. That makes it possible to test the extraction against the publisher instead of against my own
+          expectations.</p>
+        <div class="skills recs">
+          <div>
+            <h3>1. Arithmetic</h3>
+            <ul>
+              <li>Published inflation must match the published index against a year earlier</li>
+              <li><strong><span data-fig="c.arithmetic.checked">–</span></strong> rates checked; <span data-fig="c.arithmetic.failures">–</span> inconsistent</li>
+            </ul>
+          </div>
+          <div>
+            <h3>2. Agreement</h3>
+            <ul>
+              <li>Every release that restates a month must print the same number</li>
+              <li><strong><span data-fig="c.agreement.values_published_more_than_once">–</span></strong> values printed more than once; <span data-fig="c.agreement.revised">–</span> revised</li>
+            </ul>
+          </div>
+          <div>
+            <h3>3. The agency's spreadsheets</h3>
+            <ul>
+              <li>Since mid-2024 each release also has Excel tables, at full precision</li>
+              <li><strong><span data-fig="c.excel_same_release.compared">–</span></strong> values in <span data-fig="c.excel_same_release.workbooks">–</span> releases checked against their own workbook; <span data-fig="c.excel_same_release.mismatches">–</span> mismatches</li>
+              <li><strong><span data-fig="c.excel_series.compared">–</span></strong> values in the final series checked against the newest workbook; <span data-fig="c.excel_series.mismatches">–</span> mismatches</li>
+            </ul>
+          </div>
+          <div id="caught">
+            <h3>What the checks caught</h3>
+            <ul id="caught-list">
+              <li>Filled in from the check report</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pipeline ============ -->
+    <section id="pipeline" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Engineering · How it works</p>
+          <h2>From a slow government website to a checked series</h2>
+        </header>
+        <ol class="flow">
+          <li><strong>Find</strong><span>Polite crawler: obeys robots.txt, waits between requests, retries when the site drops connections</span></li>
+          <li><strong>Keep every version</strong><span>Each file is stored under its SHA-256 hash, so a quietly revised release becomes a new version, never an overwrite</span></li>
+          <li><strong>Only fetch what changed</strong><span>Later runs ask the server "modified since?" and skip unchanged files</span></li>
+          <li><strong>Parse the series</strong><span>A CPI-specific parser reads the tradeability table in every layout used since 2012, across a change of index base</span></li>
+          <li><strong>Check and publish</strong><span>Three checks, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
+        </ol>
+        <p class="chart-note">Python, pdfplumber, DuckDB, Parquet, GitHub Actions. Tests run against a fake copy of the site, so they need no
+          internet. Code: <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Next ============ -->
+    <section id="next" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Roadmap · Built on the same data layer</p>
+          <h2>What comes next</h2>
+        </header>
+        <div class="skills recs">
+          <div>
+            <h3>Pipeline, CPI and forecast <span class="status done">Done</span></h3>
+            <ul><li>Every CPI release since 2012, checked and published</li><li>Inflation forecast, back-tested on unseen years</li><li>Weekly refresh on GitHub Actions</li></ul>
+          </div>
+          <div>
+            <h3>Trade and GDP parsers <span class="status next">Next</span></h3>
+            <ul><li>Same method: one table, every release, checked against restated figures</li><li>The inputs a GDP nowcast needs</li></ul>
+          </div>
+          <div>
+            <h3>GDP nowcast <span class="status later">Planned</span></h3>
+            <ul><li>Estimate the quarter before its release from mining, trade and prices</li><li>Back-tested against a simple baseline</li></ul>
+          </div>
+          <div>
+            <h3>Exports and debt <span class="status later">Planned</span></h3>
+            <ul><li>Which non-diamond exports are within reach (product-space method)</li><li>Public debt against its legal ceiling</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">About this project</p>
+          <h2>Real data, checked against its publisher</h2>
+          <p>Every figure on this page is computed from the published series by <code>build_data.py</code>; none is typed in.
+            Source: Statistics Botswana, Consumer Price Index releases. Credit them when you use the data.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="../#projects">See all projects</a>
+          <a class="btn btn-outline-light" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
+      <p>Data: Statistics Botswana · <a href="../">Portfolio</a></p>
+      <p class="rights">© Abia Bleskit. All rights reserved. The text, code, analysis and designs on this site may not be copied or reused without written permission. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+  <script src="cpi.js" defer></script>
+</body>
+</html>
