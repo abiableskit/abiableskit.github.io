@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Botswana Open Stats · Abia Bleskit</title>
-  <meta name="description" content="Botswana's monthly inflation since 2010, rebuilt from every Statistics Botswana CPI release published as a PDF, and checked against the agency's own spreadsheets.">
+  <meta name="description" content="Botswana's monthly inflation and merchandise trade, rebuilt from every Statistics Botswana release published as a PDF, and checked against the agency's own spreadsheets.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Botswana Open Stats: inflation rebuilt from every CPI release since 2012">
   <meta property="og:description" content="A data pipeline that turns Statistics Botswana's PDF releases into checked, versioned open data, starting with the Consumer Price Index.">
@@ -32,6 +32,14 @@
     .swatch { display: inline-block; width: 11px; height: 11px; margin: 0 5px -1px 0; }
     .swatch.bar-transport { background: var(--blue); } .swatch.bar-food_drink { background: #c47f17; }
     .swatch.bar-housing { background: #2f7d4a; } .swatch.bar-other { background: #b7c0cc; }
+    .bar-tr-diamond, .swatch.tr-diamond { fill: var(--navy); background: var(--navy); }
+    .bar-tr-other, .swatch.tr-other { fill: #c47f17; background: #c47f17; }
+    .bar-partial { opacity: .45; }
+    .imp-line { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+    .imp-dot { fill: var(--blue); stroke: var(--white); stroke-width: 1.5; }
+    .legend-key.imp { border-top: 2.5px solid var(--blue); }
+    .subhead { margin: 40px 0 0; font: 700 1.3rem/1.3 var(--serif); color: var(--navy); }
+    .recs .wide { grid-column: 1 / -1; }
     .legend-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 6px; }
     .slider { display: grid; gap: 4px; margin: 0 0 14px; }
     .slider label { font-weight: 600; color: var(--navy); font-size: .95rem; }
@@ -70,6 +78,7 @@
         <a href="#inflation">Inflation</a>
         <a href="#drivers">Why</a>
         <a href="#forecast">Forecast</a>
+        <a href="#trade">Trade</a>
         <a href="#checks">Checks</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#next">Next</a>
@@ -88,7 +97,8 @@
           keeps every revision, and turns the tables into open data. The first series it finishes end to end is the Consumer
           Price Index: every monthly release since 2012, parsed into one series, checked five independent ways
           (including against the agency's own spreadsheets), broken down by what drove it, and tested as a forecast
-          against a simple baseline.
+          against a simple baseline. The second is monthly merchandise trade: exports, imports and the diamond split,
+          from every trade digest since 2016, checked the same way.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#inflation">See the series</a>
@@ -332,12 +342,135 @@
       </div>
     </section>
 
+
+    <!-- ============ Trade ============ -->
+    <section id="trade" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · Second series</p>
+          <h2>Exports, imports and the diamond share</h2>
+        </header>
+        <p class="section-intro">Statistics Botswana's monthly trade digest prints exports, imports and the trade balance, and splits
+          exports into diamonds and everything else. The pipeline reads <span data-fig="t.p.releases_parsed">–</span> digests,
+          <span data-fig="t.p.first_month" data-fmt="month">–</span> to <span data-fig="t.p.last_month" data-fmt="month">–</span>,
+          into one series, keeping every version a month was printed in.</p>
+
+        <article class="demo" aria-labelledby="tr-title">
+          <div class="demo-text">
+            <h3 id="tr-title">Exports against imports</h3>
+            <p>Bars are exports, split into diamonds and all other goods; the line is imports. Where the bar ends below the
+              line, Botswana bought more than it sold.</p>
+            <div class="control">
+              <span class="control-label" id="tr-label">Show</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="tr-label" id="tr-view"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="tr-period">Latest</dt><dd id="tr-exports">–</dd></div>
+              <div><dt>Imports</dt><dd id="tr-imports">–</dd></div>
+              <div><dt id="tr-balance-l">Balance</dt><dd id="tr-balance">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="tr-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true">
+              <span><span class="swatch tr-diamond"></span>Diamond exports</span>
+              <span><span class="swatch tr-other"></span>Other exports</span>
+              <span><span class="legend-key imp"></span>Imports</span>
+            </div>
+            <svg id="tr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="tr-cap"></svg>
+            <figcaption id="tr-cap">Billion pula. Exports free on board, imports including cost, insurance and freight, as the
+              agency publishes them. <span data-fig="t.f.cur_year">–</span> covers January to
+              <span data-fig="t.f.cur_to_month" data-fmt="month">–</span> only. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs">
+          <div>
+            <h3>Diamonds: still most, less than before</h3>
+            <ul>
+              <li>Diamonds were <strong><span data-fig="t.f.share_peak" data-fmt="pct">–</span></strong> of exports in
+                <span data-fig="t.f.share_peak_year">–</span>, <span data-fig="t.f.share_last_full" data-fmt="pct">–</span> in
+                <span data-fig="t.f.last_full_year">–</span>, and <span data-fig="t.f.share_cur" data-fmt="pct">–</span> so far in
+                <span data-fig="t.f.cur_year">–</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Other exports grew</h3>
+            <ul>
+              <li>Non-diamond exports rose from <strong>P<span data-fig="t.f.nd_low_bn">–</span> billion</strong> in
+                <span data-fig="t.f.nd_low_year">–</span> to <strong>P<span data-fig="t.f.nd_last_full_bn">–</span> billion</strong> in
+                <span data-fig="t.f.last_full_year">–</span>, about <span data-fig="t.f.nd_growth_x">–</span> times as much</li>
+            </ul>
+          </div>
+          <div>
+            <h3>A deficit every year since <span data-fig="t.f.deficit_from">–</span></h3>
+            <ul>
+              <li>Imports exceeded exports by P<span data-fig="t.f.deficit_last_full_bn">–</span> billion in
+                <span data-fig="t.f.last_full_year">–</span></li>
+              <li>In <span data-fig="t.f.latest_month" data-fmt="month">–</span>: exports P<span data-fig="t.f.latest_exports">–</span>
+                million, imports P<span data-fig="t.f.latest_imports">–</span> million</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Read with care</h3>
+            <ul>
+              <li>First prints move: the typical revision is <span data-fig="t.c.agreement.imports_median" data-fmt="pct">–</span>
+                for imports and <span data-fig="t.c.agreement.exports_median" data-fmt="pct">–</span> for exports, and a month
+                usually settles after about <span data-fig="t.c.agreement.exports_settle">–</span>–<span data-fig="t.c.agreement.imports_settle">–</span> months</li>
+              <li>So the latest months on this chart will change</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subhead">How the trade series is checked</h3>
+        <div class="skills recs">
+          <div>
+            <h3>1. Rows add up</h3>
+            <ul>
+              <li>Exports minus imports must equal the balance; diamond totals must equal their product codes</li>
+              <li><strong><span data-fig="t.c.identities.rows">–</span></strong> rows checked; <span data-fig="t.c.identities.failures">–</span> don't add up</li>
+              <li><strong><span data-fig="t.c.subtotals.checked">–</span></strong> quarter and year totals checked against their months; <span data-fig="t.c.subtotals.failures">–</span> don't</li>
+            </ul>
+          </div>
+          <div>
+            <h3>2. Agreement between digests</h3>
+            <ul>
+              <li>Each digest reprints earlier months, so revisions can be measured</li>
+              <li><strong><span data-fig="t.c.agreement.values_published_more_than_once">–</span></strong> values printed more than once; <span data-fig="t.c.agreement.revised">–</span> revised at some point</li>
+            </ul>
+          </div>
+          <div>
+            <h3>3. The agency's revision table</h3>
+            <ul>
+              <li>Recent digests print the previous digest's figures beside the new ones</li>
+              <li><strong><span data-fig="t.c.table_a.compared">–</span></strong> values in <span data-fig="t.c.table_a.digests_with_table_a">–</span> digests checked against both; <span data-fig="t.c.table_a.mismatches">–</span> mismatches</li>
+            </ul>
+          </div>
+          <div>
+            <h3>4. The agency's spreadsheets</h3>
+            <ul>
+              <li><strong><span data-fig="t.c.excel_same_release.compared">–</span></strong> values in <span data-fig="t.c.excel_same_release.workbooks">–</span> digests checked against their own workbook; <span data-fig="t.c.excel_same_release.mismatches">–</span> mismatches</li>
+              <li><strong><span data-fig="t.c.excel_series.compared">–</span></strong> values in the final series checked against the newest workbook; <span data-fig="t.c.excel_series.mismatches">–</span> mismatches</li>
+            </ul>
+          </div>
+          <div class="wide">
+            <h3>What the checks caught</h3>
+            <ul id="trade-caught">
+              <li>Filled in from the check report</li>
+            </ul>
+          </div>
+        </div>
+        <p class="chart-note">Every failure left is in the agency's own tables, not the extraction; the series uses the latest printed value
+          for each month. <a href="trade_monthly.csv" download>Download the trade series (CSV)</a>.</p>
+      </div>
+    </section>
+
     <!-- ============ Checks ============ -->
-    <section id="checks" class="section section-alt">
+    <section id="checks" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Evidence · Can the numbers be trusted?</p>
-          <h2>Five checks that don't rely on trusting the parser</h2>
+          <h2>Five checks on the CPI that don't rely on trusting the parser</h2>
         </header>
         <p class="section-intro">Each CPI release restates about three years of months, so the same number is printed many times
           by the agency itself. That makes it possible to test the extraction against the publisher instead of against my own
@@ -390,7 +523,7 @@
     </section>
 
     <!-- ============ Pipeline ============ -->
-    <section id="pipeline" class="section">
+    <section id="pipeline" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Engineering · How it works</p>
@@ -400,8 +533,8 @@
           <li><strong>Find</strong><span>Polite crawler: obeys robots.txt, waits between requests, retries when the site drops connections</span></li>
           <li><strong>Keep every version</strong><span>Each file is stored under its SHA-256 hash, so a quietly revised release becomes a new version, never an overwrite</span></li>
           <li><strong>Only fetch what changed</strong><span>Later runs ask the server "modified since?" and skip unchanged files</span></li>
-          <li><strong>Parse the series</strong><span>A CPI-specific parser reads the tradeability table in every layout used since 2012, across three index bases; the group tables come from the agency's workbooks</span></li>
-          <li><strong>Check and publish</strong><span>Five checks, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
+          <li><strong>Parse the series</strong><span>One parser per series. The CPI parser reads the tradeability table in every layout used since 2012, across three index bases; the trade parser reads the main table and the diamond table in every digest, across page breaks and column orders</span></li>
+          <li><strong>Check and publish</strong><span>Checks against the agency's own figures, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
         </ol>
         <p class="chart-note">Python, pdfplumber, DuckDB, Parquet, GitHub Actions. Tests run against a fake copy of the site, so they need no
           internet. Code: <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>.</p>
@@ -409,7 +542,7 @@
     </section>
 
     <!-- ============ Next ============ -->
-    <section id="next" class="section section-alt">
+    <section id="next" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Roadmap · Built on the same data layer</p>
@@ -421,8 +554,12 @@
             <ul><li>Every CPI release since 2012, checked and published</li><li>What drove inflation, by spending group</li><li>Forecast back-tested two ways, plus a what-if tool</li><li>Weekly refresh on GitHub Actions</li></ul>
           </div>
           <div>
-            <h3>Trade and GDP parsers <span class="status next">Next</span></h3>
-            <ul><li>Same method: one table, every release, checked against restated figures</li><li>The inputs a GDP nowcast needs</li></ul>
+            <h3>Trade series <span class="status done">Done</span></h3>
+            <ul><li>Every monthly trade digest since 2016: exports, imports, balance, diamonds</li><li>Checked against restated figures, the revision table and the agency's workbooks</li></ul>
+          </div>
+          <div>
+            <h3>GDP parser <span class="status next">Next</span></h3>
+            <ul><li>Same method: one table, every release, checked against restated figures</li><li>With trade and prices, the inputs a GDP nowcast needs</li></ul>
           </div>
           <div>
             <h3>GDP nowcast <span class="status later">Planned</span></h3>
@@ -442,7 +579,7 @@
           <p class="kicker">About this project</p>
           <h2>Real data, checked against its publisher</h2>
           <p>Every figure on this page is computed from the published series by <code>build_data.py</code>; none is typed in.
-            Sources: Statistics Botswana, Consumer Price Index releases and tables; oil price and rand exchange rate from FRED,
+            Sources: Statistics Botswana, Consumer Price Index releases and tables and International Merchandise Trade Statistics monthly digests; oil price and rand exchange rate from FRED,
             Federal Reserve Bank of St. Louis. Credit them when you use the data.</p>
         </div>
         <div class="actions">
@@ -461,5 +598,6 @@
     </div>
   </footer>
   <script src="cpi.js" defer></script>
+  <script src="trade.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
-"""Build data.json for the Botswana Open Stats page from the pipeline's published CPI outputs.
+"""Build data.json for the Botswana Open Stats page from the pipeline's published CPI and trade outputs.
 
-The numbers come from github.com/abiableskit/botswana-open-stats (`python -m bwstats cpi`), which
-reads every monthly CPI release, checks it three ways and writes data/open/series/. This script only
+The numbers come from github.com/abiableskit/botswana-open-stats (`python -m bwstats cpi` and
+`python -m bwstats trade`), which read every monthly release, check it against the agency's own
+figures and write data/open/series/. This script only
 reshapes those outputs for the page and computes the figures the text quotes, so nothing on the
 page is typed in by hand.
 
@@ -114,6 +115,118 @@ def group_data(months_all: list[str], idx_all: list) -> tuple[dict, dict, dict]:
     return {"months": months, "bands": bands}, figs, scenario
 
 
+def trade_data() -> dict | None:
+    """Monthly trade from the pipeline's trade series (`python -m bwstats trade`): totals by year, the diamond
+    split, the figures the text quotes, and the check results. None if the trade series hasn't been built."""
+    if not (SRC / "trade_monthly.csv").exists():
+        return None
+    rows = list(csv.DictReader(open(SRC / "trade_monthly.csv")))
+    report = json.loads((SRC / "trade_checks.json").read_text())
+    c = report["checks"]
+    v = {(r["month"], r["measure"]): float(r["value"]) for r in rows}
+    months = sorted({r["month"] for r in rows})
+    keep = ["imports_cif", "total_exports", "trade_balance", "diamond_exports", "non_diamond_exports", "re_exports"]
+    monthly = {me: [v.get((m, me)) for m in months] for me in keep}
+
+    # Calendar-year totals; the last year is marked partial if it has fewer than twelve months.
+    years = sorted({m[:4] for m in months})
+    yearly = {"years": years, "months_in_year": [sum(m[:4] == y for m in months) for y in years]}
+    for me in keep:
+        yearly[me] = [round(sum(v[(m, me)] for m in months if m[:4] == y), 1) for y in years]
+    share = [round(100 * d / t, 1) for d, t in zip(yearly["diamond_exports"], yearly["total_exports"])]
+    yearly["diamond_share"] = share
+    full = [i for i, n in enumerate(yearly["months_in_year"]) if n == 12]
+    last_full, cur = full[-1], len(years) - 1
+
+    # Consecutive years of deficit up to the latest full year.
+    deficit_from = None
+    for i in reversed(full):
+        if yearly["trade_balance"][i] >= 0:
+            break
+        deficit_from = years[i]
+    peak = max(full, key=lambda i: share[i])
+    nd_low = min((i for i in full if years[i] >= "2017"), key=lambda i: yearly["non_diamond_exports"][i])
+    rx_recent = max(yearly["re_exports"][i] for i in full if years[i] >= "2018")
+    last = months[-1]
+    bn = lambda x: round(x / 1000, 1)  # million pula -> billion pula
+    figures = {
+        "latest_month": last,
+        "latest_imports": v[(last, "imports_cif")], "latest_exports": v[(last, "total_exports")],
+        "latest_balance": v[(last, "trade_balance")], "latest_diamonds": v[(last, "diamond_exports")],
+        "latest_non_diamond": v[(last, "non_diamond_exports")],
+        "share_peak_year": years[peak], "share_peak": share[peak],
+        "last_full_year": years[last_full], "share_last_full": share[last_full],
+        "cur_year": years[cur], "cur_months": yearly["months_in_year"][cur], "share_cur": share[cur],
+        "cur_to_month": last,
+        "nd_low_year": years[nd_low], "nd_low_bn": bn(yearly["non_diamond_exports"][nd_low]),
+        "nd_last_full_bn": bn(yearly["non_diamond_exports"][last_full]),
+        "nd_growth_x": round(yearly["non_diamond_exports"][last_full] / yearly["non_diamond_exports"][nd_low], 1),
+        "deficit_from": deficit_from,
+        "deficit_last_full_bn": bn(-yearly["trade_balance"][last_full]),
+        "re_exports_2012_16_bn": [bn(min(yearly["re_exports"][i] for i in full if years[i] <= "2016")),
+                                  bn(max(yearly["re_exports"][i] for i in full if years[i] <= "2016"))],
+        "re_exports_recent_max_bn": bn(rx_recent),
+    }
+
+    ag = c["agreement_between_releases"]
+    rs = ag["revision_summary"]
+    checks = {
+        "identities": {k: c["row_identities"][k] for k in ("rows", "failures")},
+        "subtotals": {k: c["subtotals"][k] for k in ("checked", "failures")},
+        "agreement": {k: ag[k] for k in ("values_published_more_than_once", "revised")}
+                     | {"imports_median": rs["imports_cif"]["median_abs_revision_pct"],
+                        "imports_settle": rs["imports_cif"]["median_months_to_settle"],
+                        "exports_median": rs["total_exports"]["median_abs_revision_pct"],
+                        "exports_settle": rs["total_exports"]["median_months_to_settle"]},
+        "table_a": {k: c["agency_revision_tables"][k] for k in ("digests_with_table_a", "compared", "mismatches")},
+        "excel_same_release": {k: c["pdf_vs_same_release_excel"][k] for k in ("workbooks", "compared", "mismatches")},
+        "excel_series": {k: (c["series_vs_newest_excel"] or {}).get(k) for k in ("compared", "mismatches")},
+    }
+    pipeline = {k: report[k] for k in ("releases_found", "releases_parsed", "observations", "first_month", "last_month")}
+    pipeline["blank_cells_rebuilt"] = len(report["blank_cells_rebuilt"])
+    return {"months": months, "monthly": monthly, "yearly": yearly, "figures": figures, "checks": checks,
+            "pipeline": pipeline, "caught": trade_caught(report)}
+
+
+def trade_caught(report: dict) -> list[str]:
+    """What the trade checks found, in plain English, from the check report."""
+    c = report["checks"]
+    out = []
+    seen = set()
+    for r in c["agreement_between_releases"]["largest_revisions"]:
+        if r["measure"] != "total_exports" or r["month"] in seen:
+            continue
+        seen.add(r["month"])
+        vals = list(r["by_release"].items())
+        out.append(f"{long(r['month'])} exports were first printed as {vals[0][1]:,.1f} million pula; later digests raised them "
+                   f"to {vals[-1][1]:,.1f} million")
+        if len(seen) == 2:
+            break
+    for p in c["row_identities"]["problems"]:
+        if p["identity"].startswith("balance") and p["releases"] > 1 and len(p["row"]) == 7:
+            out.append(f"The {long(p['row'])} trade balance is printed as {p['printed']:,.1f} in {p['releases']} digests, but "
+                       f"exports minus imports is {p['from_parts']:,.1f}")
+            break
+    ta = c["agency_revision_tables"]["examples"]
+    same = [e for e in ta if e["measure"] == "trade_balance"]
+    if len(same) >= 2 and same[0]["table_a"] == same[1]["table_a"]:
+        out.append(f"The {long(same[0]['release'])} digest's revision table prints the same balance, {same[0]['table_a']:,.1f}, "
+                   f"for both {long(same[0]['month'])} and {long(same[1]['month'])}")
+    bad = {k: w for k, w in c["pdf_vs_same_release_excel"]["by_workbook"].items() if w["mismatches"]}
+    if bad:
+        n = sum(w["mismatches"] for w in bad.values())
+        out.append(f"All {n} differences between a digest and its own workbook are in the diamond table of the "
+                   f"{' and '.join(long(k) for k in bad)} digests; the workbook figures match the digest's own HS-code detail")
+    for note in c["pdf_vs_same_release_excel"].get("notes", []):
+        if any("in pula" in t for t in note["notes"]):
+            out.append(f"The {long(note['workbook'])} workbook gives its main table in pula rather than million pula; "
+                       "the parser detects the scale and converts it")
+    if report["blank_cells_rebuilt"]:
+        out.append(f"{len(report['blank_cells_rebuilt'])} blank cells were rebuilt from the table's own identities "
+                   "(imports, exports and balance must add up)")
+    return out
+
+
 def main() -> None:
     rows, checks = load()
     # One value per month and measure. Where a month was published on both index bases, the
@@ -178,8 +291,14 @@ def main() -> None:
         },
     }
     data["caught"] = caught(checks)
+    data["trade"] = trade_data()
     OUT.write_text(json.dumps(data, separators=(",", ":")))
-    shutil.copyfile(SRC / "cpi_monthly.csv", OUT.with_name("cpi_monthly.csv"))  # the page's download link
+    shutil.copyfile(SRC / "cpi_monthly.csv", OUT.with_name("cpi_monthly.csv"))  # the page's download links
+    if data["trade"]:
+        shutil.copyfile(SRC / "trade_monthly.csv", OUT.with_name("trade_monthly.csv"))
+        print(json.dumps(data["trade"]["figures"], indent=2))
+        print(json.dumps(data["trade"]["checks"], indent=2))
+        print("\n".join(data["trade"]["caught"]))
     try:
         card_image(data, OUT.parent.parent / "assets" / "open-stats.png")
     except ImportError:
