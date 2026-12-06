@@ -64,7 +64,7 @@
           <dl class="kf-grid">
             <div><dd>8</dd><dt>Projects with code and results</dt></div>
             <div><dd>4</dd><dt>Live applications</dt></div>
-            <div><dd>188</dd><dt>Automated tests</dt></div>
+            <div><dd>211</dd><dt>Automated tests</dt></div>
             <div><dd>79</dd><dt>Data-quality checks</dt></div>
           </dl>
         </div>
@@ -271,10 +271,11 @@
             <div class="card-body">
               <p class="label">Data engineering · Forecasting · Real public data</p>
               <h3>Botswana Open Stats</h3>
-              <p>Statistics Botswana publishes its figures mainly as PDFs. This pipeline collects every release, keeps every revision, and turns the tables into open data. Its first finished series is the Consumer Price Index: every monthly release since 2012, checked five ways, broken down by what drove it, and tested as a forecast against a simple baseline.</p>
+              <p>Statistics Botswana publishes its figures mainly as PDFs. This pipeline collects every release, keeps every revision, and turns the tables into open data. Two series are finished: the Consumer Price Index, every monthly release since 2012, checked five ways, broken down by what drove it and tested as a forecast; and monthly merchandise trade, every digest since 2016, with exports split into diamonds and everything else.</p>
               <ul class="facts">
                 <li><strong>171</strong> CPI releases parsed; <strong>11,170</strong> values match the agency's own Excel tables, with 0 mismatches</li>
                 <li><strong>5.6</strong> of April 2026's 6.7% price jump traced to one group, transport; the checks also found an agency table that doesn't add up</li>
+                <li><strong>110</strong> trade digests parsed: diamonds fell from <strong>90.6%</strong> of exports in 2017 to 62.9% in 2026 so far, while other exports grew 3.8 times from 2019 to 2025</li>
               </ul>
               <p class="tools"><span>Tools</span> Python · pdfplumber · DuckDB · scikit-learn · Parquet · GitHub Actions</p>
               <div class="links">
