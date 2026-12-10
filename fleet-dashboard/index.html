@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet Dashboard · Abia Bleskit</title>
+  <meta name="description" content="A morning dashboard for a trucking firm: six fleet numbers per truck and route, with exception rules that price each problem in pula. Simulated data.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fleet Dashboard: where a trucking firm loses money">
+  <meta property="og:description" content="Six fleet numbers, exception rules and the cost of each problem in pula, on a simulated 24-truck fleet.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/fleet-dashboard/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/fleet-dashboard/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#numbers">Six numbers</a>
+        <a href="#exceptions">Exceptions</a>
+        <a href="#method">Method</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Logistics · Business intelligence · Simulated data</p>
+        <h1 class="h1-wide">Where a trucking firm loses money, found from six numbers</h1>
+        <p class="lead">
+          Fleet owners rarely lack data: fuel slips, trip sheets and delivery notes pile up every day. What they lack is one
+          page that shows which truck or route is leaking money, and how much. This dashboard computes the six numbers every
+          fleet owner cares about for a fictional 24-truck firm, applies exception rules, and prices each problem in pula.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#numbers">Explore the fleet</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a>
+          <a class="btn btn-secondary" href="fleet_monthly.csv" download>Data (CSV)</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance</h2>
+          <dl class="kf-grid">
+            <div><dd data-fig="figures.n_trucks">–</dd><dt>Trucks on three routes, one year</dt></div>
+            <div><dd data-fig="figures.n_trips">–</dd><dt>Trips simulated</dt></div>
+            <div><dd data-fig="figures.n_exceptions">–</dd><dt>Exceptions raised by the rules</dt></div>
+            <div><dd data-fig="figures.exceptions_cost" data-fmt="pula">–</dd><dt>Money at stake in those exceptions</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="numbers" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Dashboard · Every truck, every number</p>
+          <h2>The six fleet numbers</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="fl-title">
+          <div class="demo-text">
+            <h3 id="fl-title">Pick a number</h3>
+            <p id="fl-explain">Each bar is one truck over the year. Amber bars break an exception rule; the dashed line is the fleet figure.</p>
+            <div class="control">
+              <span class="control-label" id="fl-label">Measure</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fl-label" id="fl-measure"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fl-sel-l">Truck</dt><dd id="fl-sel">–</dd></div>
+              <div><dt>Whole fleet</dt><dd id="fl-fleet">–</dd></div>
+              <div><dt id="fl-range-l">Best to worst</dt><dd id="fl-range">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fl-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fl-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fl-cap"></svg>
+            <figcaption id="fl-cap"><span class="sw"></span>Truck <span class="sw flag" style="margin-left:12px"></span>Breaks a rule
+              <span class="lk grey" style="margin-left:12px"></span>Whole fleet. Trucks T01, T04, T07… run Route A; T02, T05… Route B;
+              T03, T06… Route C. Hover or tap a bar.</figcaption>
+          </figure>
+        </article>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Number</th><th scope="col">Formula</th><th scope="col">What it tells the owner</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cost per km</th><td>total cost ÷ km driven</td><td>Whether a route makes money</td></tr>
+              <tr><th scope="row">Fuel use</th><td>litres ÷ km × 100</td><td>Theft, bad driving or a failing engine</td></tr>
+              <tr><th scope="row">Empty running</th><td>empty km ÷ total km × 100</td><td>Trips that earn nothing</td></tr>
+              <tr><th scope="row">Utilisation</th><td>days worked ÷ days available × 100</td><td>Trucks to repair, sell or hire out</td></tr>
+              <tr><th scope="row">On-time delivery</th><td>on-time deliveries ÷ all deliveries × 100</td><td>Customer satisfaction</td></tr>
+              <tr><th scope="row">Revenue per truck</th><td>revenue ÷ number of trucks</td><td>Which trucks pay for themselves</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="exceptions" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Exception report · What to fix first</p>
+          <h2>Each problem, with its price in pula</h2>
+        </header>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-describedby="ex-note">
+            <thead><tr><th scope="col">Truck</th><th scope="col">Route</th><th scope="col">Rule broken</th><th scope="col">What the data shows</th><th scope="col">Kind of money</th><th scope="col" class="num">Pula, one year</th></tr></thead>
+            <tbody id="ex-rows"></tbody>
+          </table>
+        </div>
+        <p class="chart-note" id="ex-note">Pula amounts use the assumptions listed under Method. Revenue lost and extra margin are
+          estimates, not costs already paid; only the extra diesel was actually bought.</p>
+
+        <h3 class="subhead-sm">The fuel alert, month by month</h3>
+        <article class="demo" aria-labelledby="fu-title">
+          <div class="demo-text">
+            <h3 id="fu-title">Truck T07 against the rest of Route A</h3>
+            <p>Same route, same loads, same kind of truck. From July, T07 burns about a fifth more diesel per kilometre than the
+              trucks beside it, and keeps doing so. A one-off bad month would not trigger the rule; two months in a row does.</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fu-m">Month</dt><dd id="fu-t07">–</dd></div>
+              <div><dt>Rest of Route A</dt><dd id="fu-rest">–</dd></div>
+              <div><dt>Gap</dt><dd id="fu-gap">–</dd></div>
+            </dl>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fu-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fu-cap"></svg>
+            <figcaption id="fu-cap"><span class="lk amber"></span>T07 <span class="lk" style="margin-left:12px"></span>Other Route A trucks.
+              Litres per 100 km by month.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="wrap two-col">
+        <div class="method prose">
+          <h2 class="subhead-sm" style="margin-top:0">How it works</h2>
+          <ol>
+            <li><strong>Simulate.</strong> A seeded simulator generates every trip for 24 trucks over 2026: working days,
+              loaded and empty legs, litres, deliveries and on-time arrivals.</li>
+            <li><strong>Measure.</strong> The six numbers are computed per truck, per route and for the whole fleet with the
+              formulas above.</li>
+            <li><strong>Apply rules.</strong> Fuel use more than 10% above the route median for two months in a row; utilisation
+              below 70%; empty running above 40%; on time below 85%.</li>
+            <li><strong>Price it.</strong> Extra diesel against the truck's own earlier rate; revenue lost against the fleet's
+              normal utilisation; extra margin if one in four empty returns found a load.</li>
+            <li><strong>Test.</strong> <span data-fig="figures.n_tests">10</span> automated checks confirm the numbers add up and
+              that the rules catch the designed problems and flag no other truck.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
+          <ul class="sources">
+            <li>Diesel: <strong data-fig="assumptions.diesel_pula_per_litre" data-fmt="dec2">–</strong> pula per litre</li>
+            <li>Revenue: <strong data-fig="assumptions.revenue_pula_per_loaded_km" data-fmt="dec2">–</strong> pula per loaded km</li>
+            <li>Maintenance: <strong data-fig="assumptions.maintenance_pula_per_km" data-fmt="dec2">–</strong> pula per km</li>
+            <li>Driver, insurance and finance: <strong data-fig="assumptions.fixed_pula_per_truck_month" data-fmt="pula">–</strong> per truck per month</li>
+          </ul>
+          <p class="note">These are modelling assumptions, not market prices. With a real client they come from the firm's own
+            accounts.</p>
+        </div>
+        <div class="honesty" style="grid-column: 1 / -1">
+          <strong>About the data.</strong> Kgosi Haulage is fictional and every trip is simulated, because real fleet data is
+          private. Three problems were designed into the simulator (T07's fuel, T15's breakdowns and Route C's empty returns and
+          border delays), so finding them proves the rules work, not that real fleets have these exact problems. Real fuel
+          data is noisier; with a client the rule thresholds would be tuned on their history first.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/minicharts.js"></script>
+  <script src="fleet.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

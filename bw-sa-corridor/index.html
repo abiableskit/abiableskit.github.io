@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botswana–South Africa Trade Corridor · Abia Bleskit</title>
+  <meta name="description" content="How much of Botswana's trade runs through South Africa, and what Botswana pays to bring its imports in. UN Comtrade and Statistics Botswana data.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Botswana–South Africa trade corridor">
+  <meta property="og:description" content="South Africa's share of Botswana's imports and exports, and the freight bill on imports since 2012. Real public data.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/bw-sa-corridor/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/bw-sa-corridor/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#partner">Partner</a>
+        <a href="#freight">Freight bill</a>
+        <a href="#sources">Sources</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Logistics · Trade · Real public data · UN Comtrade and Statistics Botswana</p>
+        <h1 class="h1-wide">The Botswana–South Africa corridor: most imports, and their freight bill</h1>
+        <p class="lead">
+          For a logistics business, the most important trade route in Botswana is the one to South Africa. This page measures
+          it: how much of Botswana's imports and exports go to and from South Africa, and how much Botswana pays every year in
+          freight and insurance to bring its imports in. It combines UN Comtrade with the trade series from my own
+          <a href="../botswana-open-stats/">Botswana Open Stats</a> pipeline.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#partner">See the corridor</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance</h2>
+          <dl class="kf-grid">
+            <div><dd data-fig="figures.za_import_share_latest" data-fmt="pct">–</dd><dt>of Botswana's imports came from South Africa in <span data-fig="figures.za_import_latest_year">–</span></dt></div>
+            <div><dd data-fig="figures.za_export_share_latest" data-fmt="pct">–</dd><dt>of its exports went there in <span data-fig="figures.za_export_latest_year">–</span></dt></div>
+            <div><dd>P<span data-fig="figures.freight_latest_bn" data-fmt="dec1">–</span> bn</dd><dt>paid in freight on imports in <span data-fig="figures.freight_latest_year">–</span></dt></div>
+            <div><dd data-fig="figures.freight_share_latest" data-fmt="pct">–</dd><dt>of the import bill was freight in <span data-fig="figures.freight_latest_year">–</span>, against <span data-fig="figures.freight_share_2019_2021" data-fmt="pct">–</span> in 2019–2021</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="partner" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · One partner dominates</p>
+          <h2>South Africa's share of Botswana's trade</h2>
+        </header>
+        <article class="demo" aria-labelledby="pa-title">
+          <div class="demo-text">
+            <h3 id="pa-title">Imports and exports</h3>
+            <p id="pa-explain"></p>
+            <div class="control">
+              <span class="control-label" id="pa-label">Flow</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="pa-label" id="pa-flow"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="pa-y">Year</dt><dd id="pa-share">–</dd></div>
+              <div><dt>With South Africa</dt><dd id="pa-za">–</dd></div>
+              <div><dt>With the world</dt><dd id="pa-world">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="pa-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="pa-chart" viewBox="0 0 560 330" role="img" aria-labelledby="pa-cap"></svg>
+            <figcaption id="pa-cap">South Africa's share of Botswana's trade by value, per cent. UN Comtrade, as reported by Botswana.
+              Hover or tap a bar.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="freight" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · What moving goods costs</p>
+          <h2>Botswana's freight bill on imports, <span data-fig="figures.first_year">–</span> onward</h2>
+          <p class="section-intro">Statistics Botswana values imports at the border (CIF), which includes the freight and
+            insurance paid to bring them in. My pipeline keeps the three parts separately for every month since 2012, so the
+            freight bill can be followed over time. It covers imports from every country, since the digests don't split freight by
+            partner.</p>
+        </header>
+        <article class="demo" aria-labelledby="fr-title">
+          <div class="demo-text">
+            <h3 id="fr-title">Pick a view</h3>
+            <p id="fr-explain"></p>
+            <div class="control">
+              <span class="control-label" id="fr-label">View</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fr-label" id="fr-view"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fr-y">Year</dt><dd id="fr-freight">–</dd></div>
+              <div><dt>Share of import bill</dt><dd id="fr-share">–</dd></div>
+              <div><dt>Insurance</dt><dd id="fr-ins">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fr-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fr-cap"></svg>
+            <figcaption id="fr-cap">Full years only. Statistics Botswana monthly trade digests, parsed by Botswana Open Stats.</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs">
+          <div><h3>The size of the market</h3><ul><li>P<strong data-fig="figures.freight_total_bn" data-fmt="dec1">–</strong> bn paid in freight on imports over <span data-fig="figures.freight_years">–</span> full years</li></ul></div>
+          <div><h3>A rising share</h3><ul><li>Freight took <span data-fig="figures.freight_share_latest" data-fmt="pct">–</span> of the import bill in <span data-fig="figures.freight_latest_year">–</span>, up from about <span data-fig="figures.freight_share_2019_2021" data-fmt="pct">–</span></li></ul></div>
+          <div><h3>Why it matters</h3><ul><li>South Africa supplies about 60% of imports by value, so a large part of this bill is likely paid on that corridor; the digests can't confirm how much</li></ul></div>
+          <div><h3>Read with care</h3><ul><li>The data shows the bill, not its causes; fuel prices, the exchange rate and what is imported all affect it</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section">
+      <div class="wrap">
+        <header class="section-head"><p class="kicker">Sources and method</p><h2>Where every number comes from</h2></header>
+        <div class="two-col">
+          <div class="method prose">
+            <ol>
+              <li><strong>Partner shares.</strong> UN Comtrade's public API: Botswana's total imports and exports with the world
+                and with South Africa, by year, in US dollars. Export years after 2022 could not be retrieved through the free
+                preview, so they are left out rather than estimated.</li>
+              <li><strong>Freight.</strong> The monthly trade series from Botswana Open Stats, taking the latest revision of each
+                month, summed into years.</li>
+              <li><strong>Check.</strong> Six automated tests, including that import value at the border equals goods plus
+                freight plus insurance in every month, and that Comtrade's dollar totals and Statistics Botswana's pula totals
+                roughly agree.</li>
+            </ol>
+          </div>
+          <ul class="sources">
+            <li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: annual trade by partner, reporter Botswana (code 72), partner South Africa (710)</li>
+            <li><a href="../botswana-open-stats/#trade">Botswana Open Stats: monthly merchandise trade</a>, from Statistics Botswana's International Merchandise Trade Statistics digests</li>
+            <li><a href="https://www.statsbots.org.bw/" target="_blank" rel="noopener">Statistics Botswana</a></li>
+          </ul>
+        </div>
+        <div class="honesty">
+          <strong>What this page does not claim.</strong> It measures the corridor from published trade statistics. It does not
+          estimate how much of the freight bill a new logistics business could win, or why freight costs rose; both need more
+          data, such as freight rates by route.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/minicharts.js"></script>
+  <script src="corridor.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

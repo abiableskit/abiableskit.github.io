@@ -12,3 +12,4 @@ tools/
 .DS_Store
 .gitignore
 **/external/
+requirements.txt

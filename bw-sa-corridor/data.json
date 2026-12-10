@@ -1,0 +1,222 @@
+{
+ "comtrade": {
+  "imports": [
+   {
+    "year": 2020,
+    "world_usd": 6605141603.255,
+    "south_africa_usd": 3850320815.019,
+    "share_pct": 58.3,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2020&flowCode=M&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2021,
+    "world_usd": 8462769246.193,
+    "south_africa_usd": 4638793131.182,
+    "share_pct": 54.8,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2021&flowCode=M&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2022,
+    "world_usd": 8114914546.663,
+    "south_africa_usd": 5084872335.25,
+    "share_pct": 62.7,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2022&flowCode=M&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2023,
+    "world_usd": 6417467724.96,
+    "south_africa_usd": 4173143143.402,
+    "share_pct": 65.0,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2023&flowCode=M&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2024,
+    "world_usd": 7114053253.409,
+    "south_africa_usd": 4258680890.266,
+    "share_pct": 59.9,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2024&flowCode=M&cmdCode=TOTAL&partnerCode=0,710"
+   }
+  ],
+  "exports": [
+   {
+    "year": 2020,
+    "world_usd": 4376456237.842,
+    "south_africa_usd": 581776644.954,
+    "share_pct": 13.3,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2020&flowCode=X&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2021,
+    "world_usd": 7474891657.999,
+    "south_africa_usd": 681855998.661,
+    "share_pct": 9.1,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2021&flowCode=X&cmdCode=TOTAL&partnerCode=0,710"
+   },
+   {
+    "year": 2022,
+    "world_usd": 8414813595.923,
+    "south_africa_usd": 848793617.111,
+    "share_pct": 10.1,
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period=2022&flowCode=X&cmdCode=TOTAL&partnerCode=0,710"
+   }
+  ]
+ },
+ "freight": {
+  "years": [
+   {
+    "year": 2012,
+    "months": 12,
+    "imports_cif": 62115.2,
+    "imports_fob": 59343.9,
+    "freight": 2757.2,
+    "insurance": 14.3,
+    "freight_share_pct": 4.44
+   },
+   {
+    "year": 2013,
+    "months": 12,
+    "imports_cif": 70218.9,
+    "imports_fob": 67288.0,
+    "freight": 2916.3,
+    "insurance": 14.7,
+    "freight_share_pct": 4.15
+   },
+   {
+    "year": 2014,
+    "months": 12,
+    "imports_cif": 72426.9,
+    "imports_fob": 69625.4,
+    "freight": 2787.9,
+    "insurance": 13.8,
+    "freight_share_pct": 3.85
+   },
+   {
+    "year": 2015,
+    "months": 12,
+    "imports_cif": 73182.4,
+    "imports_fob": 70272.0,
+    "freight": 2898.6,
+    "insurance": 11.9,
+    "freight_share_pct": 3.96
+   },
+   {
+    "year": 2016,
+    "months": 12,
+    "imports_cif": 66868.5,
+    "imports_fob": 64001.5,
+    "freight": 2821.4,
+    "insurance": 45.6,
+    "freight_share_pct": 4.22
+   },
+   {
+    "year": 2017,
+    "months": 12,
+    "imports_cif": 55216.9,
+    "imports_fob": 52983.2,
+    "freight": 2217.9,
+    "insurance": 15.9,
+    "freight_share_pct": 4.02
+   },
+   {
+    "year": 2018,
+    "months": 12,
+    "imports_cif": 64569.5,
+    "imports_fob": 62014.1,
+    "freight": 2541.2,
+    "insurance": 14.4,
+    "freight_share_pct": 3.94
+   },
+   {
+    "year": 2019,
+    "months": 12,
+    "imports_cif": 70614.5,
+    "imports_fob": 67812.7,
+    "freight": 2786.3,
+    "insurance": 15.4,
+    "freight_share_pct": 3.95
+   },
+   {
+    "year": 2020,
+    "months": 12,
+    "imports_cif": 74572.8,
+    "imports_fob": 71643.0,
+    "freight": 2915.4,
+    "insurance": 14.4,
+    "freight_share_pct": 3.91
+   },
+   {
+    "year": 2021,
+    "months": 12,
+    "imports_cif": 93163.6,
+    "imports_fob": 89472.9,
+    "freight": 3670.9,
+    "insurance": 19.8,
+    "freight_share_pct": 3.94
+   },
+   {
+    "year": 2022,
+    "months": 12,
+    "imports_cif": 100541.2,
+    "imports_fob": 96342.9,
+    "freight": 4174.7,
+    "insurance": 23.3,
+    "freight_share_pct": 4.15
+   },
+   {
+    "year": 2023,
+    "months": 12,
+    "imports_cif": 88216.3,
+    "imports_fob": 84378.1,
+    "freight": 3816.9,
+    "insurance": 21.3,
+    "freight_share_pct": 4.33
+   },
+   {
+    "year": 2024,
+    "months": 12,
+    "imports_cif": 97886.1,
+    "imports_fob": 93588.3,
+    "freight": 4271.3,
+    "insurance": 26.5,
+    "freight_share_pct": 4.36
+   },
+   {
+    "year": 2025,
+    "months": 12,
+    "imports_cif": 87182.9,
+    "imports_fob": 82947.7,
+    "freight": 4201.4,
+    "insurance": 33.7,
+    "freight_share_pct": 4.82
+   },
+   {
+    "year": 2026,
+    "months": 9,
+    "imports_cif": 69694.2,
+    "imports_fob": 66636.1,
+    "freight": 3041.8,
+    "insurance": 16.2,
+    "freight_share_pct": 4.36
+   }
+  ],
+  "first_month": "2012-01",
+  "last_month": "2026-09",
+  "max_cif_gap": 0.1
+ },
+ "figures": {
+  "za_import_share_min": 54.8,
+  "za_import_share_max": 65.0,
+  "za_import_share_latest": 59.9,
+  "za_import_latest_year": 2024,
+  "za_imports_latest_usd": 4258680890.266,
+  "za_export_share_latest": 10.1,
+  "za_export_latest_year": 2022,
+  "freight_latest_year": 2025,
+  "freight_latest_bn": 4.2,
+  "freight_share_latest": 4.82,
+  "freight_share_2019_2021": 3.93,
+  "freight_total_bn": 44.8,
+  "freight_years": 14,
+  "first_year": 2012
+ }
+}

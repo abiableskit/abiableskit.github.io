@@ -62,9 +62,9 @@
         <div class="wrap">
           <h2 class="kf-title">Key figures</h2>
           <dl class="kf-grid">
-            <div><dd>8</dd><dt>Projects with code and results</dt></div>
+            <div><dd>13</dd><dt>Projects with code and results</dt></div>
             <div><dd>4</dd><dt>Live applications</dt></div>
-            <div><dd>211</dd><dt>Automated tests</dt></div>
+            <div><dd>257</dd><dt>Automated tests</dt></div>
             <div><dd>79</dd><dt>Data-quality checks</dt></div>
           </dl>
         </div>
@@ -286,6 +286,106 @@
           </article>
 
           <article class="card">
+            <a class="card-media" href="bw-sa-corridor/" tabindex="-1" aria-hidden="true">
+              <img src="assets/corridor.png" alt="" loading="lazy" style="object-position:center">
+            </a>
+            <div class="card-body">
+              <p class="label">Logistics · Trade · Real public data</p>
+              <h3>Botswana–South Africa Trade Corridor</h3>
+              <p>How much of Botswana's trade runs through South Africa, and the freight bill on its imports since 2012, combining UN Comtrade with the trade series from Botswana Open Stats.</p>
+              <ul class="facts">
+                <li><strong>59.9%</strong> of Botswana's imports came from South Africa in 2024</li>
+                <li><strong>P4.2 bn</strong> paid in freight on imports in 2025, 4.8% of the import bill</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · UN Comtrade API · data pipeline reuse · SVG charts</p>
+              <div class="links">
+                <a href="bw-sa-corridor/">Explore the results</a>
+                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="botswana-unemployment/" tabindex="-1" aria-hidden="true">
+              <img src="assets/unemployment.png" alt="" loading="lazy" style="object-position:center">
+            </a>
+            <div class="card-body">
+              <p class="label">Economics · Real public data</p>
+              <h3>Botswana Unemployment</h3>
+              <p>Twenty years of unemployment for all workers, young people, women and men, next to Statistics Botswana's own survey figures, with why they differ. The first step of a project on causes and policy.</p>
+              <ul class="facts">
+                <li><strong>46.0%</strong> of 15 to 24 year-olds in the labour force unemployed in 2025 (ILO estimate)</li>
+                <li><strong>+11.4</strong> points for young people since 2019, against +4.4 overall</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · World Bank API · source checking · SVG charts</p>
+              <div class="links">
+                <a href="botswana-unemployment/">Explore the results</a>
+                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="fleet-dashboard/" tabindex="-1" aria-hidden="true">
+              <img src="assets/fleet-dashboard.png" alt="" loading="lazy" style="object-position:center">
+            </a>
+            <div class="card-body">
+              <p class="label">Logistics · Business intelligence · Synthetic data</p>
+              <h3>Fleet Dashboard</h3>
+              <p>A morning dashboard for a fictional 24-truck firm: the six numbers every fleet owner needs, exception rules that find the problem trucks and routes, and the cost of each in pula.</p>
+              <ul class="facts">
+                <li><strong>4</strong> exceptions found, including a truck burning about a fifth more fuel from July</li>
+                <li><strong>P2,424,515</strong> a year at stake across those exceptions</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · KPI design · exception rules · pytest</p>
+              <div class="links">
+                <a href="fleet-dashboard/">Explore the results</a>
+                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="loan-book/" tabindex="-1" aria-hidden="true">
+              <img src="assets/loan-book.png" alt="" loading="lazy" style="object-position:center">
+            </a>
+            <div class="card-body">
+              <p class="label">Finance · Credit risk · Synthetic data</p>
+              <h3>Microlender Loan Book</h3>
+              <p>PAR30, collections and write-offs for a fictional lender's two products, and a test of which number warns first when a lending decision goes wrong.</p>
+              <ul class="facts">
+                <li><strong>1 month</strong> earlier warning of relaxed credit checks from first-instalment misses than from PAR30</li>
+                <li><strong>3.4%</strong> of the book at risk; 14.7% for cash loans, 1.5% for payroll loans</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · credit risk metrics · vintage analysis · pytest</p>
+              <div class="links">
+                <a href="loan-book/">Explore the results</a>
+                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="card-media" href="route-optimiser/" tabindex="-1" aria-hidden="true">
+              <img src="assets/route-optimiser.png" alt="" loading="lazy" style="object-position:center">
+            </a>
+            <div class="card-body">
+              <p class="label">Operations research · Synthetic demand</p>
+              <h3>Route Optimiser</h3>
+              <p>Which depot should serve which town, solved as a mixed-integer linear programme and compared with the nearest-depot rule most distributors use, with the value of extra depot space.</p>
+              <ul class="facts">
+                <li><strong>6.9%</strong> lower weekly delivery cost than the nearest-depot rule, same trucks</li>
+                <li><strong>P2,948</strong> a week saved by 50 more tonnes of depot space</li>
+              </ul>
+              <p class="tools"><span>Tools</span> Python · SciPy (HiGHS) · linear programming · pytest</p>
+              <div class="links">
+                <a href="route-optimiser/">Explore the results</a>
+                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
             <a class="card-media" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/analysis-channels.png" alt="" loading="lazy">
             </a>
@@ -458,7 +558,7 @@
             <p>Designed and built responsive websites using HTML, CSS and JavaScript, focusing on usability and a consistent
               look across devices.</p>
             <p class="cv-title">Portfolio projects</p>
-            <p>Eight projects with code, tests and results, described in <a href="#projects">Projects</a> above.</p>
+            <p>Thirteen projects with code, tests and results, described in <a href="#projects">Projects</a> above.</p>
           </div>
           <div class="cv-item">
             <h3>Certifications</h3>

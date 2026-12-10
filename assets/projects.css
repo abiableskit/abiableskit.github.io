@@ -1,0 +1,36 @@
+/* Extra chart and table styles shared by the December 2026 project pages. Loaded after styles.css. */
+.ref-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.hover-line { stroke: #9aa5b4; stroke-width: 1; }
+.hover-dot { fill: var(--navy); stroke: var(--white); stroke-width: 2; }
+.bar-flag { fill: #b45309; transition: fill .15s; }
+.bar-group:hover .bar-flag, .bar-group.active .bar-flag { fill: #8a3f06; }
+.bar-good { fill: #2f7d4a; }
+.bar-group.active .bar-good { fill: #1d5a33; }
+.s-navy { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; }
+.s-blue { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; }
+.s-amber { fill: none; stroke: #c47f17; stroke-width: 2.5; stroke-linejoin: round; }
+.s-green { fill: none; stroke: #2f7d4a; stroke-width: 2.5; stroke-linejoin: round; }
+.s-grey { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.lk { display: inline-block; width: 22px; height: 0; margin: 0 6px 3px 0; vertical-align: middle; border-top: 2.5px solid var(--navy); }
+.lk.blue { border-color: var(--blue); } .lk.amber { border-color: #c47f17; } .lk.green { border-color: #2f7d4a; }
+.lk.grey { border-top: 1.5px dashed #9aa5b4; }
+.sw { display: inline-block; width: 11px; height: 11px; margin: 0 5px -1px 0; background: #8ea3bd; }
+.sw.flag { background: #b45309; } .sw.good { background: #2f7d4a; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: .88rem; color: var(--muted); }
+.data-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.data-table thead th { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.data-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table tbody th { font-weight: 600; color: var(--ink); }
+.table-wrap { overflow-x: auto; }
+.honesty { margin-top: 28px; padding: 16px 18px; background: #fff8ec; border-left: 3px solid #c47f17; font-size: .95rem; }
+.honesty strong { color: var(--ink); }
+.method ol { margin: 0; padding-left: 20px; }
+.method li { margin-bottom: 8px; }
+.sources { font-size: .92rem; }
+.sources li { margin-bottom: 6px; }
+.slider-row { display: grid; gap: 4px; margin: 0 0 14px; }
+.slider-row label { font-weight: 600; color: var(--ink); }
+.slider-row output { font: 700 1.1rem/1 var(--serif); color: var(--navy); }
+.slider-row input[type=range] { width: 100%; height: 32px; accent-color: var(--navy); }
+.subhead-sm { margin: 40px 0 14px; font: 700 1.25rem/1.3 var(--serif); color: var(--navy); }

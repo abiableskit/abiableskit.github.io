@@ -1,0 +1,799 @@
+{
+ "company": "Tshwaragano Cash Loans (fictional)",
+ "simulated": true,
+ "seed": 7,
+ "relaxed_from": "2026-03",
+ "assumptions": {
+  "flat_rate_per_month_pct": 3.0,
+  "operating_cost_per_month": 95000,
+  "write_off_after_missed": 4
+ },
+ "months": [
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11",
+  "2026-12"
+ ],
+ "book": [
+  {
+   "month": "2025-01",
+   "balance": 0,
+   "par30": null,
+   "collection_rate": null,
+   "written_off": 0
+  },
+  {
+   "month": "2025-02",
+   "balance": 694771,
+   "par30": 0.0,
+   "collection_rate": 93.74,
+   "written_off": 0
+  },
+  {
+   "month": "2025-03",
+   "balance": 1278635,
+   "par30": 0.5,
+   "collection_rate": 93.53,
+   "written_off": 0
+  },
+  {
+   "month": "2025-04",
+   "balance": 1707305,
+   "par30": 0.94,
+   "collection_rate": 92.84,
+   "written_off": 0
+  },
+  {
+   "month": "2025-05",
+   "balance": 1974894,
+   "par30": 0.89,
+   "collection_rate": 91.87,
+   "written_off": 6372
+  },
+  {
+   "month": "2025-06",
+   "balance": 2264301,
+   "par30": 1.52,
+   "collection_rate": 90.67,
+   "written_off": 0
+  },
+  {
+   "month": "2025-07",
+   "balance": 2485476,
+   "par30": 2.06,
+   "collection_rate": 89.98,
+   "written_off": 3088
+  },
+  {
+   "month": "2025-08",
+   "balance": 2616366,
+   "par30": 1.48,
+   "collection_rate": 88.89,
+   "written_off": 9021
+  },
+  {
+   "month": "2025-09",
+   "balance": 2783396,
+   "par30": 1.18,
+   "collection_rate": 90.29,
+   "written_off": 23878
+  },
+  {
+   "month": "2025-10",
+   "balance": 2927922,
+   "par30": 1.96,
+   "collection_rate": 91.54,
+   "written_off": 0
+  },
+  {
+   "month": "2025-11",
+   "balance": 2994461,
+   "par30": 1.79,
+   "collection_rate": 89.66,
+   "written_off": 8900
+  },
+  {
+   "month": "2025-12",
+   "balance": 2958143,
+   "par30": 2.52,
+   "collection_rate": 89.8,
+   "written_off": 8922
+  },
+  {
+   "month": "2026-01",
+   "balance": 2879352,
+   "par30": 1.94,
+   "collection_rate": 90.98,
+   "written_off": 14473
+  },
+  {
+   "month": "2026-02",
+   "balance": 2929474,
+   "par30": 2.1,
+   "collection_rate": 91.38,
+   "written_off": 4873
+  },
+  {
+   "month": "2026-03",
+   "balance": 3029550,
+   "par30": 1.78,
+   "collection_rate": 89.54,
+   "written_off": 13372
+  },
+  {
+   "month": "2026-04",
+   "balance": 3060871,
+   "par30": 1.03,
+   "collection_rate": 89.78,
+   "written_off": 18916
+  },
+  {
+   "month": "2026-05",
+   "balance": 2998959,
+   "par30": 1.91,
+   "collection_rate": 91.26,
+   "written_off": 15349
+  },
+  {
+   "month": "2026-06",
+   "balance": 2943126,
+   "par30": 3.11,
+   "collection_rate": 89.23,
+   "written_off": 3855
+  },
+  {
+   "month": "2026-07",
+   "balance": 2957158,
+   "par30": 3.2,
+   "collection_rate": 86.51,
+   "written_off": 4012
+  },
+  {
+   "month": "2026-08",
+   "balance": 2932746,
+   "par30": 4.27,
+   "collection_rate": 84.12,
+   "written_off": 10727
+  },
+  {
+   "month": "2026-09",
+   "balance": 2988626,
+   "par30": 4.29,
+   "collection_rate": 81.44,
+   "written_off": 11067
+  },
+  {
+   "month": "2026-10",
+   "balance": 2896389,
+   "par30": 3.27,
+   "collection_rate": 81.78,
+   "written_off": 31721
+  },
+  {
+   "month": "2026-11",
+   "balance": 2903032,
+   "par30": 4.03,
+   "collection_rate": 83.74,
+   "written_off": 17658
+  },
+  {
+   "month": "2026-12",
+   "balance": 2965149,
+   "par30": 3.39,
+   "collection_rate": 83.53,
+   "written_off": 8596
+  }
+ ],
+ "products": {
+  "Payroll": [
+   {
+    "month": "2025-01",
+    "balance": 0,
+    "par30": null,
+    "collection_rate": null,
+    "written_off": 0
+   },
+   {
+    "month": "2025-02",
+    "balance": 564433,
+    "par30": 0.0,
+    "collection_rate": 97.07,
+    "written_off": 0
+   },
+   {
+    "month": "2025-03",
+    "balance": 1022827,
+    "par30": 0.0,
+    "collection_rate": 96.71,
+    "written_off": 0
+   },
+   {
+    "month": "2025-04",
+    "balance": 1390066,
+    "par30": 0.0,
+    "collection_rate": 98.34,
+    "written_off": 0
+   },
+   {
+    "month": "2025-05",
+    "balance": 1641890,
+    "par30": 0.0,
+    "collection_rate": 97.56,
+    "written_off": 0
+   },
+   {
+    "month": "2025-06",
+    "balance": 1892879,
+    "par30": 0.28,
+    "collection_rate": 96.62,
+    "written_off": 0
+   },
+   {
+    "month": "2025-07",
+    "balance": 2141349,
+    "par30": 0.71,
+    "collection_rate": 95.82,
+    "written_off": 0
+   },
+   {
+    "month": "2025-08",
+    "balance": 2249672,
+    "par30": 0.86,
+    "collection_rate": 92.87,
+    "written_off": 0
+   },
+   {
+    "month": "2025-09",
+    "balance": 2413326,
+    "par30": 0.63,
+    "collection_rate": 92.95,
+    "written_off": 12149
+   },
+   {
+    "month": "2025-10",
+    "balance": 2554248,
+    "par30": 1.42,
+    "collection_rate": 93.26,
+    "written_off": 0
+   },
+   {
+    "month": "2025-11",
+    "balance": 2601970,
+    "par30": 1.37,
+    "collection_rate": 92.11,
+    "written_off": 4366
+   },
+   {
+    "month": "2025-12",
+    "balance": 2578149,
+    "par30": 1.89,
+    "collection_rate": 92.55,
+    "written_off": 5480
+   },
+   {
+    "month": "2026-01",
+    "balance": 2507698,
+    "par30": 1.46,
+    "collection_rate": 94.74,
+    "written_off": 11095
+   },
+   {
+    "month": "2026-02",
+    "balance": 2543189,
+    "par30": 1.38,
+    "collection_rate": 94.33,
+    "written_off": 4873
+   },
+   {
+    "month": "2026-03",
+    "balance": 2624547,
+    "par30": 1.22,
+    "collection_rate": 92.64,
+    "written_off": 8160
+   },
+   {
+    "month": "2026-04",
+    "balance": 2686301,
+    "par30": 0.74,
+    "collection_rate": 93.34,
+    "written_off": 8024
+   },
+   {
+    "month": "2026-05",
+    "balance": 2619775,
+    "par30": 1.43,
+    "collection_rate": 93.66,
+    "written_off": 14767
+   },
+   {
+    "month": "2026-06",
+    "balance": 2540346,
+    "par30": 1.66,
+    "collection_rate": 94.68,
+    "written_off": 0
+   },
+   {
+    "month": "2026-07",
+    "balance": 2561083,
+    "par30": 1.57,
+    "collection_rate": 93.08,
+    "written_off": 0
+   },
+   {
+    "month": "2026-08",
+    "balance": 2496247,
+    "par30": 1.47,
+    "collection_rate": 91.42,
+    "written_off": 6392
+   },
+   {
+    "month": "2026-09",
+    "balance": 2520397,
+    "par30": 1.12,
+    "collection_rate": 91.16,
+    "written_off": 6347
+   },
+   {
+    "month": "2026-10",
+    "balance": 2483142,
+    "par30": 1.32,
+    "collection_rate": 91.49,
+    "written_off": 8047
+   },
+   {
+    "month": "2026-11",
+    "balance": 2485848,
+    "par30": 1.31,
+    "collection_rate": 93.26,
+    "written_off": 0
+   },
+   {
+    "month": "2026-12",
+    "balance": 2542215,
+    "par30": 1.51,
+    "collection_rate": 91.78,
+    "written_off": 5035
+   }
+  ],
+  "Cash": [
+   {
+    "month": "2025-01",
+    "balance": 0,
+    "par30": null,
+    "collection_rate": null,
+    "written_off": 0
+   },
+   {
+    "month": "2025-02",
+    "balance": 130338,
+    "par30": 0.0,
+    "collection_rate": 87.65,
+    "written_off": 0
+   },
+   {
+    "month": "2025-03",
+    "balance": 255808,
+    "par30": 2.49,
+    "collection_rate": 88.83,
+    "written_off": 0
+   },
+   {
+    "month": "2025-04",
+    "balance": 317239,
+    "par30": 5.08,
+    "collection_rate": 84.58,
+    "written_off": 0
+   },
+   {
+    "month": "2025-05",
+    "balance": 333004,
+    "par30": 5.25,
+    "collection_rate": 82.93,
+    "written_off": 6372
+   },
+   {
+    "month": "2025-06",
+    "balance": 371422,
+    "par30": 7.81,
+    "collection_rate": 79.98,
+    "written_off": 0
+   },
+   {
+    "month": "2025-07",
+    "balance": 344127,
+    "par30": 10.48,
+    "collection_rate": 78.72,
+    "written_off": 3088
+   },
+   {
+    "month": "2025-08",
+    "balance": 366694,
+    "par30": 5.29,
+    "collection_rate": 81.02,
+    "written_off": 9021
+   },
+   {
+    "month": "2025-09",
+    "balance": 370069,
+    "par30": 4.74,
+    "collection_rate": 84.21,
+    "written_off": 11729
+   },
+   {
+    "month": "2025-10",
+    "balance": 373675,
+    "par30": 5.65,
+    "collection_rate": 87.4,
+    "written_off": 0
+   },
+   {
+    "month": "2025-11",
+    "balance": 392491,
+    "par30": 4.61,
+    "collection_rate": 83.69,
+    "written_off": 4534
+   },
+   {
+    "month": "2025-12",
+    "balance": 379994,
+    "par30": 6.75,
+    "collection_rate": 82.21,
+    "written_off": 3442
+   },
+   {
+    "month": "2026-01",
+    "balance": 371654,
+    "par30": 5.19,
+    "collection_rate": 80.51,
+    "written_off": 3378
+   },
+   {
+    "month": "2026-02",
+    "balance": 386285,
+    "par30": 6.85,
+    "collection_rate": 82.61,
+    "written_off": 0
+   },
+   {
+    "month": "2026-03",
+    "balance": 405004,
+    "par30": 5.38,
+    "collection_rate": 80.34,
+    "written_off": 5212
+   },
+   {
+    "month": "2026-04",
+    "balance": 374570,
+    "par30": 3.12,
+    "collection_rate": 79.39,
+    "written_off": 10892
+   },
+   {
+    "month": "2026-05",
+    "balance": 379184,
+    "par30": 5.24,
+    "collection_rate": 84.05,
+    "written_off": 581
+   },
+   {
+    "month": "2026-06",
+    "balance": 402780,
+    "par30": 12.2,
+    "collection_rate": 73.73,
+    "written_off": 3855
+   },
+   {
+    "month": "2026-07",
+    "balance": 396075,
+    "par30": 13.74,
+    "collection_rate": 69.18,
+    "written_off": 4012
+   },
+   {
+    "month": "2026-08",
+    "balance": 436499,
+    "par30": 20.27,
+    "collection_rate": 66.48,
+    "written_off": 4335
+   },
+   {
+    "month": "2026-09",
+    "balance": 468229,
+    "par30": 21.4,
+    "collection_rate": 59.73,
+    "written_off": 4720
+   },
+   {
+    "month": "2026-10",
+    "balance": 413248,
+    "par30": 15.01,
+    "collection_rate": 62.76,
+    "written_off": 23674
+   },
+   {
+    "month": "2026-11",
+    "balance": 417184,
+    "par30": 20.25,
+    "collection_rate": 63.21,
+    "written_off": 17658
+   },
+   {
+    "month": "2026-12",
+    "balance": 422934,
+    "par30": 14.66,
+    "collection_rate": 65.87,
+    "written_off": 3562
+   }
+  ]
+ },
+ "vintages": [
+  {
+   "issued": "2025-01",
+   "Payroll": 0.0,
+   "Cash": 13.04
+  },
+  {
+   "issued": "2025-02",
+   "Payroll": 0.0,
+   "Cash": 10.91
+  },
+  {
+   "issued": "2025-03",
+   "Payroll": 0.0,
+   "Cash": 9.09
+  },
+  {
+   "issued": "2025-04",
+   "Payroll": 3.23,
+   "Cash": 9.3
+  },
+  {
+   "issued": "2025-05",
+   "Payroll": 1.45,
+   "Cash": 7.84
+  },
+  {
+   "issued": "2025-06",
+   "Payroll": 0.0,
+   "Cash": 4.76
+  },
+  {
+   "issued": "2025-07",
+   "Payroll": 3.03,
+   "Cash": 5.66
+  },
+  {
+   "issued": "2025-08",
+   "Payroll": 2.63,
+   "Cash": 7.27
+  },
+  {
+   "issued": "2025-09",
+   "Payroll": 2.7,
+   "Cash": 2.17
+  },
+  {
+   "issued": "2025-10",
+   "Payroll": 1.47,
+   "Cash": 6.9
+  },
+  {
+   "issued": "2025-11",
+   "Payroll": 0.0,
+   "Cash": 6.0
+  },
+  {
+   "issued": "2025-12",
+   "Payroll": 2.94,
+   "Cash": 9.52
+  },
+  {
+   "issued": "2026-01",
+   "Payroll": 0.0,
+   "Cash": 2.33
+  },
+  {
+   "issued": "2026-02",
+   "Payroll": 3.95,
+   "Cash": 1.92
+  },
+  {
+   "issued": "2026-03",
+   "Payroll": 1.32,
+   "Cash": 16.67
+  },
+  {
+   "issued": "2026-04",
+   "Payroll": 2.94,
+   "Cash": 20.0
+  },
+  {
+   "issued": "2026-05",
+   "Payroll": 1.56,
+   "Cash": 18.52
+  },
+  {
+   "issued": "2026-06",
+   "Payroll": 4.55,
+   "Cash": 25.58
+  },
+  {
+   "issued": "2026-07",
+   "Payroll": 0.0,
+   "Cash": 13.79
+  },
+  {
+   "issued": "2026-08",
+   "Payroll": 1.37,
+   "Cash": 23.64
+  }
+ ],
+ "fpd": [
+  {
+   "issued": "2025-01",
+   "Payroll": 4.17,
+   "Cash": 10.87
+  },
+  {
+   "issued": "2025-02",
+   "Payroll": 1.54,
+   "Cash": 9.09
+  },
+  {
+   "issued": "2025-03",
+   "Payroll": 0.0,
+   "Cash": 6.82
+  },
+  {
+   "issued": "2025-04",
+   "Payroll": 1.61,
+   "Cash": 4.65
+  },
+  {
+   "issued": "2025-05",
+   "Payroll": 2.9,
+   "Cash": 9.8
+  },
+  {
+   "issued": "2025-06",
+   "Payroll": 0.0,
+   "Cash": 4.76
+  },
+  {
+   "issued": "2025-07",
+   "Payroll": 4.55,
+   "Cash": 5.66
+  },
+  {
+   "issued": "2025-08",
+   "Payroll": 2.63,
+   "Cash": 5.45
+  },
+  {
+   "issued": "2025-09",
+   "Payroll": 2.7,
+   "Cash": 6.52
+  },
+  {
+   "issued": "2025-10",
+   "Payroll": 1.47,
+   "Cash": 10.34
+  },
+  {
+   "issued": "2025-11",
+   "Payroll": 1.54,
+   "Cash": 12.0
+  },
+  {
+   "issued": "2025-12",
+   "Payroll": 4.41,
+   "Cash": 9.52
+  },
+  {
+   "issued": "2026-01",
+   "Payroll": 0.0,
+   "Cash": 6.98
+  },
+  {
+   "issued": "2026-02",
+   "Payroll": 2.63,
+   "Cash": 3.85
+  },
+  {
+   "issued": "2026-03",
+   "Payroll": 0.0,
+   "Cash": 16.67
+  },
+  {
+   "issued": "2026-04",
+   "Payroll": 4.41,
+   "Cash": 14.0
+  },
+  {
+   "issued": "2026-05",
+   "Payroll": 1.56,
+   "Cash": 20.37
+  },
+  {
+   "issued": "2026-06",
+   "Payroll": 1.52,
+   "Cash": 30.23
+  },
+  {
+   "issued": "2026-07",
+   "Payroll": 3.23,
+   "Cash": 13.79
+  },
+  {
+   "issued": "2026-08",
+   "Payroll": 5.48,
+   "Cash": 20.0
+  },
+  {
+   "issued": "2026-09",
+   "Payroll": 4.69,
+   "Cash": 23.91
+  },
+  {
+   "issued": "2026-10",
+   "Payroll": 2.67,
+   "Cash": 4.55
+  },
+  {
+   "issued": "2026-11",
+   "Payroll": 4.23,
+   "Cash": 12.0
+  }
+ ],
+ "fpd_alarm": {
+  "first_vintage": "2026-03",
+  "known": "2026-05",
+  "baseline_pct": 7.2,
+  "threshold_pct": 11.2
+ },
+ "early_warning": {
+  "n_seasoned": 1885,
+  "n_missed_first": 90,
+  "write_off_if_missed_first": 43.3,
+  "write_off_if_paid_first": 1.0,
+  "times_more_likely": 43.2
+ },
+ "figures": {
+  "n_loans": 2831,
+  "issued_amount": 15574500.0,
+  "par30_latest": 3.39,
+  "cash_par30_latest": 14.66,
+  "payroll_par30_latest": 1.51,
+  "write_off_rate_pct": 4.28,
+  "yield_pct_per_year": 56.8,
+  "cost_per_loan": 805,
+  "collection_rate_2026": 86.8,
+  "change_detected": "2026-03",
+  "par30_alarm": "2026-06",
+  "par30_alarm_threshold": 7.9,
+  "fpd_alarm_known": "2026-05",
+  "cash_loans_between_alarms": 54,
+  "cash_base_bad_pct": 6.9,
+  "cash_relaxed_bad_pct": 19.7
+ }
+}
