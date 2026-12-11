@@ -45,3 +45,7 @@
 .raw-vs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .raw-vs > div, .code-grid > * { min-width: 0; }
 .code-grid.one { grid-template-columns: minmax(0, 1fr); }
+/* data dictionary: prose cells in the body font and allowed to wrap */
+.mini-table.dict { font-family: var(--sans); font-size: .9rem; }
+.mini-table.dict td { white-space: normal; vertical-align: top; min-width: 9em; }
+.mini-table.dict td:first-child { white-space: nowrap; min-width: 0; }

@@ -136,7 +136,7 @@
           <dl class="kf-grid">
             <div><dd id="kf-releases" data-pre>171</dd><dt>Monthly CPI releases parsed from PDF</dt></div>
             <div><dd id="kf-span" data-pre>2009–2026</dd><dt>Years covered, <span data-fig="p.first_month" data-fmt="month">January 2009</span> to <span data-fig="p.last_month" data-fmt="month">October 2026</span></dt></div>
-            <div><dd id="kf-cells" data-pre>11,170</dd><dt>Values compared with the agency's own Excel tables</dt></div>
+            <div><dd id="kf-cells" data-pre>11,170</dd><dt>Values checked against the agency's own Excel tables: each release's PDF against its workbook, then the final series against the newest one (checks, not total rows)</dt></div>
             <div><dd id="kf-mismatch" data-pre>0</dd><dt>Mismatches with those spreadsheets</dt></div>
           </dl>
         </div>
@@ -934,6 +934,44 @@ ORDER BY fetches DESC;</code></pre>
 
         <h3 class="subhead">Download the data, every version included</h3>
         <ul class="downloads" id="downloads" data-prerender><!--pre:downloads--><li><a href="cpi_all_vintages.csv" download="">CPI: every value as each release printed it</a><small> cpi_all_vintages.csv, 1.7 MB</small></li><li><a href="trade_all_vintages.csv" download="">Trade: every value as each digest printed it</a><small> trade_all_vintages.csv, 1.5 MB</small></li><li><a href="trade_exports_by_group.csv" download="">Exports by commodity group, by month</a><small> trade_exports_by_group.csv, 84 KB</small></li><li><a href="trade_exports_by_partner.csv" download="">Exports by destination, by month</a><small> trade_exports_by_partner.csv, 72 KB</small></li><li><a href="gdp_quarterly.csv" download="">Real GDP, agriculture and mining, latest estimates</a><small> gdp_quarterly.csv, 14 KB</small></li><li><a href="gdp_all_vintages.csv" download="">GDP: every value as each release printed it</a><small> gdp_all_vintages.csv, 402 KB</small></li><li><a href="revisions_by_month.csv" download="">First print against latest value, every month</a><small> revisions_by_month.csv, 45 KB</small></li><li><a href="agency_errata.csv" download="">Errors found in the agency's tables</a><small> agency_errata.csv, 27 KB</small></li><!--/pre:downloads--></ul>
+
+        <h3 class="subhead" id="use">Use the data</h3>
+        <p>Every file is also published in the pipeline repository and refreshed by the weekly run, so you can load it straight
+          from GitHub without downloading anything. The main tables:</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Data dictionary">
+          <table class="mini-table dict">
+            <thead><tr><th>File</th><th>One row per</th><th>Columns</th><th>From</th><th>Units</th></tr></thead>
+            <tbody>
+              <tr><td><code>cpi_monthly</code></td><td>month and measure (latest release)</td><td>release, base, month, measure, index, inflation</td><td>Jan 2009</td><td>index; inflation in % on a year earlier</td></tr>
+              <tr><td><code>cpi_groups</code></td><td>month and spending group</td><td>month, group, index</td><td>Jan 2003</td><td>index (Dec 2018 = 100)</td></tr>
+              <tr><td><code>cpi_contributions</code></td><td>month and group</td><td>month, group, points</td><td>Jan 2020</td><td>percentage points of annual inflation</td></tr>
+              <tr><td><code>trade_monthly</code></td><td>month and measure (latest digest)</td><td>release, month, measure, value</td><td>Jan 2012</td><td>million pula; imports CIF, exports FOB</td></tr>
+              <tr><td><code>trade_exports_by_group</code></td><td>month and commodity group</td><td>release, month, group, value</td><td>Jan 2012</td><td>million pula</td></tr>
+              <tr><td><code>trade_exports_by_partner</code></td><td>month and destination</td><td>month, partner, value, region</td><td>Aug 2016</td><td>million pula; region = true for groupings like SACU</td></tr>
+              <tr><td><code>gdp_quarterly</code></td><td>period and measure (latest release)</td><td>release, base, period, measure, value</td><td>2004</td><td>million pula at constant prices; base year in <code>base</code></td></tr>
+              <tr><td><code>*_all_vintages</code></td><td>value as each release printed it</td><td>as above, one row per release</td><td></td><td>for revision analysis</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-note">Index levels on different bases aren't comparable, and GDP growth should only be computed within one
+          <code>base</code>. Recent months are provisional: the <code>_all_vintages</code> files show how far they usually move.</p>
+        <div class="code-grid one">
+          <figure class="codeblock">
+            <figcaption><strong>Load a series and query it with SQL.</strong> Runs as written with pandas and DuckDB installed.</figcaption>
+            <pre><code>import pandas as pd, duckdb
+
+URL = "https://raw.githubusercontent.com/abiableskit/botswana-open-stats/main/published/series/"
+cpi = pd.read_csv(URL + "cpi_monthly.csv")
+
+duckdb.sql("""
+    SELECT month, inflation
+    FROM cpi
+    WHERE measure = 'all_items'
+    ORDER BY month DESC
+    LIMIT 3
+""").show()</code></pre>
+          </figure>
+        </div>
       </div>
     </section>
 
