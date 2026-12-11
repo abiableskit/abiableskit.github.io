@@ -407,3 +407,11 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
   .d-box text.d-sub { font-size: 13.5px; }
 }
 
+
+/* One-sentence result under each project title, so a skimming reader gets the point first */
+.key-finding { max-width: 70ch; margin: 18px 0 0; padding: 12px 16px; border-left: 4px solid var(--blue); background: var(--panel);
+  font-size: clamp(1.02rem, 1.5vw, 1.12rem); color: var(--ink); line-height: 1.5; }
+.key-finding strong { color: var(--navy); }
+.page-jump { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.page-jump a { color: var(--blue); text-decoration: none; white-space: nowrap; }
+.page-jump a:hover { text-decoration: underline; }
