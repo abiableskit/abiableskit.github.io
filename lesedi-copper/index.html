@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesedi Copper: Operational Intelligence Platform · Abia Bleskit</title>
+  <meta name="description" content="A data platform for a fictional copper mine near Ghanzi, Botswana: one tested warehouse for fleet, maintenance, plant, diesel, haulage and finance, with predictive maintenance, market basket analysis and a Monte Carlo cash outlook.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lesedi Copper: one mine, every department in one warehouse">
+  <meta property="og:description" content="Predictive maintenance that catches 73% of breakdowns two days early, repair kits from market basket analysis, and copper price risk 15 times diesel's. Simulated data, real methods.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/lesedi-copper/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/lesedi-copper/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#platform">Platform</a>
+        <a href="#findings">Findings</a>
+        <a href="#limits">Limits</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Mining · Data engineering · Machine learning · Simulated data</p>
+        <h1 class="h1-wide">Lesedi Copper: one mine, every department in one warehouse</h1>
+        <p class="key-finding"><strong>Key finding.</strong> Flagging just three trucks a day for inspection would have caught 73% of breakdowns at least two days early, worth an estimated P14.5 million a year, and copper price risk turns out to be 15 times larger than diesel price risk.</p>
+        <p class="lead">
+          A data platform for a fictional open-pit copper mine near Ghanzi, Botswana. The mine's separate systems
+          (fleet sensors, maintenance, the processing plant, diesel supply, haulage to Walvis Bay and the finance ERP) are
+          combined in one tested warehouse, then each department's key question is answered, from a truck's engine vibration to
+          the company's profit margin. This page is the fast summary; the live dashboard is one click away.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#findings">See the findings</a>
+          <a class="btn btn-secondary" href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener">Open the live dashboard</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Code and notebooks</a>
+        </div>
+        <p class="note" style="margin-top:10px">The live dashboard runs on free hosting: if nobody has opened it recently, it takes about 30 seconds to wake up.</p>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">Selected results</h2>
+          <dl class="kf-grid">
+            <div><dd>73%</dd><dt>of breakdowns caught at least two days early, on six months the model never saw</dt></div>
+            <div><dd>2% → 32%</dd><dt>repairs completed first time with kits designed by market basket analysis</dt></div>
+            <div><dd>57</dd><dt>data tests, including reconciliations between finance, fuel and transport systems</dt></div>
+            <div><dd>15×</dd><dt>more profit risk from the copper price than from diesel</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">The platform</p>
+          <h2>Separate, messy systems; one set of numbers</h2>
+          <p class="section-intro">Each source system arrives with its own problems, as real ones do. The pipeline validates
+            and loads them, dbt models them into one warehouse, and tests check that the systems agree with each other.</p>
+        </header>
+        <div class="skills recs">
+          <div><h3>Ingest</h3><ul><li>Duplicated telemetry, impossible sensor readings and day-first dates are quarantined with a reason, never silently dropped</li><li>Each file is checksummed and loaded once, all or nothing, so re-runs are safe</li></ul></div>
+          <div><h3>Model</h3><ul><li>dbt on DuckDB: staging, core dimensions, then mining, fuel, logistics, finance and enterprise marts</li><li>Machine-learning features built in SQL, with an as-of join for the label</li></ul></div>
+          <div><h3>Reconcile</h3><ul><li>Finance's diesel bill must match fuel deliveries; freight costs must match the transport system; invoiced copper must match copper at port</li><li>57 data tests in all</li></ul></div>
+          <div><h3>Serve</h3><ul><li>Five analysis notebooks and a Streamlit control tower with automatic alerts</li><li>A small dependency-graph runner orchestrates the whole build in about 45 seconds</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Findings</p>
+          <h2>Six questions, each ending in a decision</h2>
+        </header>
+        <article class="lesedi-mod" id="maintenance">
+          <div class="lesedi-text">
+            <p class="kicker">Mining · Predictive maintenance</p>
+            <h3>Which trucks will break down next?</h3>
+            <p><strong>Found.</strong> Logistic regression, gradient boosting and a neural network, compared with walk-forward cross-validation. Their ROC AUCs were almost tied (about 0.82), so the model was chosen on average precision, which suits rare failures: gradient boosting. On six months it never saw, flagging three trucks a day would have caught <strong>73% of breakdowns at least two days early</strong>, with 88% of alerts real, against 51% for the baseline.</p>
+            <p><strong>Recommended.</strong> Pilot a daily top-three risk inspection list: worth an estimated <strong>P14.5 million a year</strong> in repair costs and about 18,000 truck-hours of downtime.</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/01_mining_operations.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-mining_predictive_maintenance.png" alt="" loading="lazy"></figure>
+        </article>
+        <article class="lesedi-mod" id="production">
+          <div class="lesedi-text">
+            <p class="kicker">Mining · Production</p>
+            <h3>Are we hitting budget?</h3>
+            <p><strong>Found.</strong> Copper output changed <strong>−6.1%</strong> in 2025. Variance analysis shows ore grade was the main driver (<strong>−1,237 t</strong> in the second half), not the plant or the fleet, which ran at 88.8% physical availability.</p>
+            <p><strong>Recommended.</strong> Re-phase the budget around planned mill shutdowns; review the mining sequence for higher-grade blocks.</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/01_mining_operations.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-control_tower.png" alt="" loading="lazy"></figure>
+        </article>
+        <article class="lesedi-mod" id="fuel">
+          <div class="lesedi-text">
+            <p class="kicker">Fuel and energy</p>
+            <h3>How close did we come to running out of diesel?</h3>
+            <p><strong>Found.</strong> During the March 2025 supply disruption, diesel fell to <strong>9.7 days</strong> of cover, close to the 7-day minimum. The reorder point looked safe on paper, but tankers arrived only <strong>80% full</strong>.</p>
+            <p><strong>Recommended.</strong> Track delivery fill rate and make the reorder point dynamic (about 790,000 litres during shortages).</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/02_fuel_and_energy.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-fuel_days_of_cover.png" alt="" loading="lazy"></figure>
+        </article>
+        <article class="lesedi-mod" id="logistics">
+          <div class="lesedi-text">
+            <p class="kicker">Supply chain · Trans-Kalahari corridor</p>
+            <h3>Is copper reaching Walvis Bay on time?</h3>
+            <p><strong>Found.</strong> Transporter C is the cheapest per tonne but the least reliable (<strong>73% on time</strong>); per on-time tonne it is the most expensive. Monday and month-end departures add 1.3 to 1.8 hours at the border.</p>
+            <p><strong>Recommended.</strong> Add on-time penalties to Transporter C's contract; avoid Monday and month-end departures.</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/03_supply_chain_logistics.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-logistics_scorecard.png" alt="" loading="lazy"></figure>
+        </article>
+        <article class="lesedi-mod" id="finance">
+          <div class="lesedi-text">
+            <p class="kicker">Finance</p>
+            <h3>What does a pound of copper cost, and which risks matter?</h3>
+            <p><strong>Found.</strong> EBITDA margin narrowed from <strong>58% to 52%</strong> as the copper price eased (US$4.69 to US$4.26 a pound) and lower-grade ore raised the C1 cash cost (average $1.92 a pound). Copper price risk is <strong>15 times larger</strong> than diesel price risk (Monte Carlo and sensitivity analysis).</p>
+            <p><strong>Recommended.</strong> Consider hedging part of 2026 production; focus cost work on grade and recovery.</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/04_finance.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-finance_unit_costs.png" alt="" loading="lazy"></figure>
+        </article>
+        <article class="lesedi-mod" id="parts">
+          <div class="lesedi-text">
+            <p class="kicker">Spare parts · Market basket analysis</p>
+            <h3>Which parts are needed together?</h3>
+            <p><strong>Found.</strong> Association rules from <strong>719</strong> breakdown repairs: parts cluster by repair type (lift up to 12). When a transmission-solenoid job starts, a clutch pack with a 35-day lead time is needed 70% of the time.</p>
+            <p><strong>Recommended.</strong> Pre-pack kits from the rules: repairs completed first time rise from <strong>2% to 32%</strong>. Hold minimum stock of slow parts that common jobs depend on.</p>
+            <p class="work-links"><a href="https://github.com/abiableskit/lesedi-copper-intelligence/blob/main/notebooks/05_spare_parts_basket_analysis.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+          </div>
+          <figure class="lesedi-fig"><img src="../assets/lesedi-parts_market_basket.png" alt="" loading="lazy"></figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="limits" class="section">
+      <div class="wrap two-col">
+        <div class="honesty" style="margin-top:0"><strong>What this project does not claim.</strong> Lesedi Copper is invented and
+          the data is simulated by a generator I wrote, so some patterns the analysis finds (the grade decline, Transporter C's
+          unreliability, the diesel disruption, sensor warnings before failures) were designed in. It demonstrates the methods
+          end to end; it makes no claim about any real mine. Real sensor data is noisier, so real models usually score lower.
+          Finance is simplified: no capital spending, tax or by-product credits. The industry measures (C1 cash cost, physical
+          availability, days of cover, Botswana's 5% base-metal royalty) and the Trans-Kalahari route are real.</div>
+        <div class="prose">
+          <h2 class="subhead-sm" style="margin-top:0">Methods used</h2>
+          <ul class="sources">
+            <li>Logistic regression, gradient boosting and a neural network, compared with walk-forward cross-validation (ROC AUC, average precision)</li>
+            <li>Apriori association rules (support, confidence, lift), also computed in SQL and cross-checked to 15 decimal places</li>
+            <li>Safety stock, reorder points and a Holt-Winters fuel forecast</li>
+            <li>Regression of border-delay drivers with confidence intervals; production variance by volume, grade and recovery</li>
+            <li>C1 cash cost, EBITDA with royalties, tornado sensitivity and a Monte Carlo cash outlook</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
