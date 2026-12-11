@@ -115,7 +115,9 @@
     gridlines(svg, s, M, W, opts.axisFmt || opts.fmt);
     const x = (i) => M.left + (n === 1 ? PW / 2 : (PW * i) / (n - 1));
     const every = opts.tickEvery || Math.ceil(n / 8);
-    opts.labels.forEach((l, i) => { if (i % every === 0 || i === n - 1) el("text", { x: x(i), y: H - M.bottom + 18, class: "tick" }, svg, l); });
+    opts.labels.forEach((l, i) => {
+      if (i % every === 0 || i === n - 1) el("text", { x: x(i), y: H - M.bottom + 18, class: "tick", ...(i === n - 1 && n > 1 ? { "text-anchor": "end" } : {}) }, svg, l);
+    });
     if (opts.band) {
       const top = opts.band.hi.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${s.y(v).toFixed(1)}`).join("");
       const bot = opts.band.lo.map((v, i) => [i, v]).reverse().map(([i, v]) => `L${x(i).toFixed(1)},${s.y(v).toFixed(1)}`).join("");

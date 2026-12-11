@@ -1,0 +1,21 @@
+{
+  "source": "UN Comtrade public preview API, reporter South Africa (710), flow exports, partner Botswana (72), every 4-digit HS heading, downloaded 11 December 2026",
+  "note": "Tonnes are South Africa's recorded net weight summed over 4-digit headings. Category tonnes use the same grouping as the page.",
+  "years": [
+    {"year": 2020, "usd": 3275776874, "tonnes": 3639970, "headings": 1127, "est_usd": 1035371521, "zero_wt_usd": 117918624,
+     "categories": {"Fuel": 1164772, "Food, drink and farm": 1001775, "Building materials and steel": 1022084, "Chemicals, fertiliser and plastics": 313241, "Vehicles and machinery": 69736, "Other": 68361},
+     "cement": 691313, "fuel_2710": 1127632, "maize": 306224},
+    {"year": 2021, "usd": 4359799515, "tonnes": 3836911, "headings": 1130, "est_usd": 1115144037, "zero_wt_usd": 107535176,
+     "categories": {"Fuel": 1177815, "Food, drink and farm": 1019666, "Building materials and steel": 1165393, "Chemicals, fertiliser and plastics": 305634, "Vehicles and machinery": 88933, "Other": 79469},
+     "cement": 786679, "fuel_2710": 1140049, "maize": 268598},
+    {"year": 2022, "usd": 4686989298, "tonnes": 3681249, "headings": 1144, "est_usd": 1091658414, "zero_wt_usd": 86705230,
+     "categories": {"Fuel": 1157486, "Food, drink and farm": 1005000, "Building materials and steel": 1010909, "Chemicals, fertiliser and plastics": 315440, "Vehicles and machinery": 76989, "Other": 115426},
+     "cement": 650924, "fuel_2710": 1125482, "maize": 248429},
+    {"year": 2023, "usd": 4191666693, "tonnes": 3752030, "headings": 1135, "est_usd": 1109242216, "zero_wt_usd": 68491162,
+     "categories": {"Fuel": 1193971, "Food, drink and farm": 1101460, "Building materials and steel": 998052, "Chemicals, fertiliser and plastics": 317968, "Vehicles and machinery": 71156, "Other": 69422},
+     "cement": 615217, "fuel_2710": 1159482, "maize": 282236},
+    {"year": 2024, "usd": 4331106438, "tonnes": 3784260, "headings": 1134, "est_usd": 1171655437, "zero_wt_usd": 135543950,
+     "categories": {"Fuel": 928304, "Food, drink and farm": 1259226, "Building materials and steel": 1109355, "Chemicals, fertiliser and plastics": 316174, "Vehicles and machinery": 84156, "Other": 87045},
+     "cement": 679815, "fuel_2710": 889602, "maize": 344491}
+  ]
+}

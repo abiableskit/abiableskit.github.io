@@ -207,11 +207,128 @@
   "year": 2023,
   "years": [
    {
+    "year": 2020,
+    "tonnes": 3639970,
+    "usd": 3275776874,
+    "categories": {
+     "Fuel": 1164772,
+     "Food, drink and farm": 1001775,
+     "Building materials and steel": 1022084,
+     "Chemicals, fertiliser and plastics": 313241,
+     "Vehicles and machinery": 69736,
+     "Other": 68361
+    },
+    "cement": 691313,
+    "fuel_2710": 1127632,
+    "maize": 306224,
+    "estimated_weight_value_pct": 31.6,
+    "mirror_match_pct": 85.1,
+    "freight_bill_pula_m": 2915.4,
+    "za_value_share_pct": 58.3,
+    "za_freight_pula_m": 1699.7,
+    "freight_per_tonne_pula": 467,
+    "freight_per_tonne_all_pula": 801
+   },
+   {
+    "year": 2021,
+    "tonnes": 3836911,
+    "usd": 4359799515,
+    "categories": {
+     "Fuel": 1177815,
+     "Food, drink and farm": 1019666,
+     "Building materials and steel": 1165393,
+     "Chemicals, fertiliser and plastics": 305634,
+     "Vehicles and machinery": 88933,
+     "Other": 79469
+    },
+    "cement": 786679,
+    "fuel_2710": 1140049,
+    "maize": 268598,
+    "estimated_weight_value_pct": 25.6,
+    "mirror_match_pct": 94.0,
+    "freight_bill_pula_m": 3670.9,
+    "za_value_share_pct": 54.8,
+    "za_freight_pula_m": 2011.7,
+    "freight_per_tonne_pula": 524,
+    "freight_per_tonne_all_pula": 957
+   },
+   {
+    "year": 2022,
+    "tonnes": 3681249,
+    "usd": 4686989298,
+    "categories": {
+     "Fuel": 1157486,
+     "Food, drink and farm": 1005000,
+     "Building materials and steel": 1010909,
+     "Chemicals, fertiliser and plastics": 315440,
+     "Vehicles and machinery": 76989,
+     "Other": 115426
+    },
+    "cement": 650924,
+    "fuel_2710": 1125482,
+    "maize": 248429,
+    "estimated_weight_value_pct": 23.3,
+    "mirror_match_pct": 92.2,
+    "freight_bill_pula_m": 4174.7,
+    "za_value_share_pct": 62.7,
+    "za_freight_pula_m": 2617.5,
+    "freight_per_tonne_pula": 711,
+    "freight_per_tonne_all_pula": 1134
+   },
+   {
     "year": 2023,
-    "usd": 4191666696,
-    "tonnes": 3748379
+    "tonnes": 3752030,
+    "usd": 4191666693,
+    "categories": {
+     "Fuel": 1193971,
+     "Food, drink and farm": 1101460,
+     "Building materials and steel": 998052,
+     "Chemicals, fertiliser and plastics": 317968,
+     "Vehicles and machinery": 71156,
+     "Other": 69422
+    },
+    "cement": 615217,
+    "fuel_2710": 1159482,
+    "maize": 282236,
+    "estimated_weight_value_pct": 26.5,
+    "mirror_match_pct": 100.4,
+    "freight_bill_pula_m": 3816.9,
+    "za_value_share_pct": 65.0,
+    "za_freight_pula_m": 2481.0,
+    "freight_per_tonne_pula": 661,
+    "freight_per_tonne_all_pula": 1017
+   },
+   {
+    "year": 2024,
+    "tonnes": 3784260,
+    "usd": 4331106438,
+    "categories": {
+     "Fuel": 928304,
+     "Food, drink and farm": 1259226,
+     "Building materials and steel": 1109355,
+     "Chemicals, fertiliser and plastics": 316174,
+     "Vehicles and machinery": 84156,
+     "Other": 87045
+    },
+    "cement": 679815,
+    "fuel_2710": 889602,
+    "maize": 344491,
+    "estimated_weight_value_pct": 27.1,
+    "mirror_match_pct": 101.7,
+    "freight_bill_pula_m": 4271.3,
+    "za_value_share_pct": 59.9,
+    "za_freight_pula_m": 2558.5,
+    "freight_per_tonne_pula": 676,
+    "freight_per_tonne_all_pula": 1129
    }
   ],
+  "change": {
+   "from": 2020,
+   "to": 2024,
+   "freight_bill_pct": 46.5,
+   "tonnes_pct": 4.0,
+   "per_tonne_pct": 44.8
+  },
   "value_total_usd": 4191666696,
   "value_with_weight_pct": 97.4,
   "estimated_weight_value_pct": 20.6,

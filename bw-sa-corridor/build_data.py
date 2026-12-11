@@ -123,6 +123,29 @@ def category(hs4: str) -> str:
     return "Other"
 
 
+def cost_per_tonne(ct: dict, fr: dict) -> list:
+    """Each year: South Africa's tonnes to Botswana, Botswana's freight bill on all imports, and the part of that bill
+    allocated to South Africa by its share of import value. Freight per tonne is that allocation over the tonnes:
+    an estimate, because the digests do not split freight by partner."""
+    rows = []
+    for y in json.loads(SA_YEARS.read_text())["years"]:
+        imp = next((r for r in ct["imports"] if r["year"] == y["year"]), None)
+        fy = next((r for r in fr["years"] if r["year"] == y["year"] and r["months"] == 12), None)
+        if imp is None or fy is None:
+            continue
+        alloc = fy["freight"] * imp["share_pct"] / 100
+        rows.append({"year": y["year"], "tonnes": y["tonnes"], "usd": y["usd"], "categories": y["categories"],
+                     "cement": y["cement"], "fuel_2710": y["fuel_2710"], "maize": y["maize"],
+                     "estimated_weight_value_pct": round(100 * y["est_usd"] / y["usd"], 1),
+                     # South Africa's export records against Botswana's import records, same year
+                     "mirror_match_pct": round(100 * y["usd"] / imp["south_africa_usd"], 1),
+                     "freight_bill_pula_m": fy["freight"], "za_value_share_pct": imp["share_pct"],
+                     "za_freight_pula_m": round(alloc, 1),
+                     "freight_per_tonne_pula": round(alloc * 1e6 / y["tonnes"]),
+                     "freight_per_tonne_all_pula": round(fy["freight"] * 1e6 / y["tonnes"])})
+    return sorted(rows, key=lambda r: r["year"])
+
+
 def corridor(ct: dict, fr: dict) -> dict:
     """Measure the corridor from South Africa's own export records. Botswana's reports to UN Comtrade carry no weights,
     so the mirror flow (South Africa's exports to Botswana, with net weight) is the only complete source of tonnes.
@@ -157,12 +180,14 @@ def corridor(ct: dict, fr: dict) -> dict:
     north = sum(p["north"]["hgv_per_day"] for p in b["posts"])
     south = sum(p["south"]["hgv_per_day"] for p in b["posts"])
     hours = sum(p[d]["hgv_per_day"] * p[d]["median_h"] for p in b["posts"] for d in ("north", "south"))
-    by_year = json.loads(SA_YEARS.read_text())["years"] if SA_YEARS.exists() else []
-    if not any(y["year"] == year for y in by_year):
-        by_year.append({"year": year, "usd": round(total_usd), "tonnes": round(tonnes)})
-    by_year.sort(key=lambda y: y["year"])
+    by_year = cost_per_tonne(ct, fr)
+    first, last = by_year[0], by_year[-1]
+    change = {"from": first["year"], "to": last["year"],
+              "freight_bill_pct": round(100 * (last["freight_bill_pula_m"] / first["freight_bill_pula_m"] - 1), 1),
+              "tonnes_pct": round(100 * (last["tonnes"] / first["tonnes"] - 1), 1),
+              "per_tonne_pct": round(100 * (last["freight_per_tonne_pula"] / first["freight_per_tonne_pula"] - 1), 1)}
     return {
-        "year": year, "years": by_year,
+        "year": year, "years": by_year, "change": change,
         "value_total_usd": round(total_usd),
         "value_with_weight_pct": round(100 * (total_usd - zero_usd) / total_usd, 1),
         "estimated_weight_value_pct": round(100 * est_usd / total_usd, 1), "headings": rows, "categories": sorted(cats.values(), key=lambda c: -c["tonnes"]),

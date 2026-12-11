@@ -68,3 +68,16 @@ def test_weights_cover_most_value():
     c = DATA["corridor"]
     assert c["value_with_weight_pct"] > 90
     assert all(y["tonnes"] > 0 for y in c["years"])
+
+
+def test_yearly_tonnes_match_the_detailed_year():
+    c = DATA["corridor"]
+    y = next(r for r in c["years"] if r["year"] == c["year"])
+    assert abs(y["tonnes"] - c["tonnes_measured"]) / c["tonnes_measured"] < 0.01   # 4-digit and 6-digit sums agree
+    assert abs(sum(y["categories"].values()) - y["tonnes"]) < 10
+
+
+def test_freight_per_tonne_is_the_allocation_over_tonnes():
+    for y in DATA["corridor"]["years"]:
+        assert abs(y["freight_per_tonne_pula"] - y["za_freight_pula_m"] * 1e6 / y["tonnes"]) < 1
+        assert 80 < y["mirror_match_pct"] < 115, y

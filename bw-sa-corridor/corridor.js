@@ -118,6 +118,37 @@
     C.segmented($("bd-dir"), DIRS, "north", (v) => { dir = v; update(); });
   }
 
+  function costPerTonne(d) {
+    const ys = d.corridor.years, num = (v) => Math.round(v).toLocaleString("en-GB");
+    let year = ys.at(-1).year, touched = false;
+    const row = () => ys.find((y) => y.year === year);
+    const base = ys[0];
+    const update = () => {
+      const r = row(), load = +$("ms-load").value;
+      if (!touched) $("ct-share").value = r.za_value_share_pct;
+      const share = +$("ct-share").value / 100;
+      $("ct-share-out").textContent = `${(share * 100).toFixed(1)}%${touched ? "" : " (its share of import value)"}`;
+      const market = r.freight_bill_pula_m * share, perT = (market * 1e6) / r.tonnes;
+      $("ct-t").textContent = `P${num(perT)}`;
+      $("ct-load-l").textContent = `Per ${load} t truckload`;
+      $("ct-load").textContent = `P${num(perT * load)}`;
+      $("ct-market").textContent = `P${(market / 1000).toFixed(2)} bn`;
+      $("ct-finding").textContent = `In ${r.year}, South Africa sent ${(r.tonnes / 1e6).toFixed(2)} million tonnes. If ${(share * 100).toFixed(1)}% of the ` +
+        `P${(r.freight_bill_pula_m / 1000).toFixed(2)} bn freight bill was paid on them, moving a tonne cost about P${num(perT)}, or P${num(perT * load)} a ${load} t load. ` +
+        (r.year !== base.year ? `Tonnes were ${r.tonnes >= base.tonnes ? "up" : "down"} ${Math.abs(100 * (r.tonnes / base.tonnes - 1)).toFixed(1)}% on ${base.year}; the freight bill was up ${(100 * (r.freight_bill_pula_m / base.freight_bill_pula_m - 1)).toFixed(1)}%.` : `This is the base year for the chart.`) +
+        (r.mirror_match_pct < 90 ? ` South Africa's records cover only ${r.mirror_match_pct.toFixed(0)}% of Botswana's imports from it this year, so tonnes may be undercounted and the cost per tonne overstated.` : "");
+    };
+    const idx = (k) => ys.map((y) => (100 * y[k]) / base[k]);
+    C.lines($("ct-chart"), [{ cls: "s-navy", values: idx("tonnes") }, { cls: "s-amber", values: idx("freight_bill_pula_m") }, { cls: "s-blue", values: idx("freight_per_tonne_pula") }],
+      { labels: ys.map((y) => String(y.year)), fmt: (v) => v.toFixed(0), axisFmt: (v) => v.toFixed(0), tickEvery: 1,
+        onHover: (i) => seg.set(String(ys[i].year)) });
+    const YEARS = ys.map((y) => ({ value: String(y.year), label: String(y.year) }));
+    const seg = C.segmented($("ct-year"), YEARS, String(year), (v) => { year = +v; update(); });
+    $("ct-share").addEventListener("input", () => { touched = true; update(); });
+    $("ct-reset").addEventListener("click", () => { touched = false; update(); });
+    $("ms-load").addEventListener("input", update);
+  }
+
   function whatif(d) {
     const imp = d.comtrade.imports, fy = d.freight.years.filter((r) => r.months === 12);
     // Pula per dollar implied by the two sources for each year both cover: Statistics Botswana's CIF total ÷ Comtrade's.
@@ -153,6 +184,6 @@
 
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    partner(d); measure(d); borders(d); freight(d); whatif(d);
+    partner(d); measure(d); borders(d); costPerTonne(d); freight(d); whatif(d);
   }).catch(() => { $("pa-finding").textContent = "The data could not be loaded."; });
 })();
