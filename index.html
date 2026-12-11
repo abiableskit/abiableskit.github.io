@@ -29,9 +29,9 @@
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
       <nav class="primary-nav" aria-label="Main">
-        <a href="#featured">Featured project</a>
+        <a href="#featured">Flagship projects</a>
         <a href="#demos">Try the analysis</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">More work</a>
         <a href="#skills">Skills</a>
         <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
@@ -65,7 +65,7 @@
           </div>
         </figure>
         <div class="actions">
-          <a class="btn btn-primary" href="#featured">View featured project</a>
+          <a class="btn btn-primary" href="#featured">See the flagship projects</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
           <a class="btn btn-secondary" href="assets/Abia_Bleskit_CV_Data_Analyst.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn profile</a>
@@ -89,7 +89,7 @@
     <section id="featured" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Featured project · Real public data</p>
+          <p class="kicker">Flagship 1 of 3 · Real public data</p>
           <h2>Botswana's official statistics, rebuilt and checked</h2>
         </header>
         <article class="feature">
@@ -125,10 +125,49 @@
     </section>
 
     <!-- ============ Featured simulation ============ -->
+    <!-- ============ Flagship 2 (real data) ============ -->
+    <section id="corridor" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Flagship 2 of 3 · Real public data</p>
+          <h2>Botswana's lifeline to South Africa, measured in tonnes, trucks and hours</h2>
+        </header>
+        <article class="feature">
+          <div class="feature-text">
+            <p class="label">Logistics · Trade · Forecasting</p>
+            <h3>Botswana–South Africa Trade Corridor</h3>
+            <p>
+              Botswana's own trade records carry no weights, so I measured the corridor from the other side: South Africa's
+              exports to Botswana, every product, with net weight, checked against Botswana's import records. Then I compared the
+              trucks that trade implies with trucks counted at the border, split the rising freight bill into volume and price, and
+              tested whether machine learning can forecast it.
+            </p>
+            <ul class="figures">
+              <li><strong>3.7 million</strong><span>tonnes from South Africa in 2023; the value matches Botswana's import records within 0.4%</span></li>
+              <li><strong>+46.5% vs +4%</strong><span>freight bill against tonnes, 2020 to 2024: each tonne got dearer, the corridor barely got busier</span></li>
+              <li><strong>342 vs 935</strong><span>full loads a day implied by trade, against trucks counted crossing into Botswana</span></li>
+              <li><strong>No edge</strong><span>for machine learning over a 12-month average when forecasting the freight bill, so the page says so</span></li>
+            </ul>
+            <p class="tools"><span>Tools</span> Python · UN Comtrade API · mirror trade data · scikit-learn · SVG charts</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="bw-sa-corridor/">Explore the results</a>
+              <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+          <figure class="feature-media">
+            <a href="bw-sa-corridor/" aria-label="Explore the Botswana–South Africa Trade Corridor">
+              <img src="assets/corridor-freight.png" alt="Index chart, 2020 = 100: Botswana's freight bill and freight per tonne rise to about 145 by 2024, while tonnes from South Africa stay near 104." loading="lazy">
+            </a>
+            <figcaption><span class="lk amber"></span>Freight bill <span class="lk blue"></span>Freight per tonne <span class="lk"></span>Tonnes from South Africa. Index, 2020 = 100.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
     <section id="industry" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Largest simulation · Synthetic data</p>
+          <p class="kicker">Flagship 3 of 3 · Simulated data</p>
           <h2>One copper mine, every department in one warehouse</h2>
         </header>
 
@@ -292,262 +331,104 @@
     <section id="projects" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Selected work</p>
-          <h2>All projects</h2>
-          <p class="section-intro">Grouped by where the data comes from. Real data is official and public; simulated data is
-            generated to look like a real business, and every page says which it is.</p>
+          <p class="kicker">More work</p>
+          <h2>Ten more projects, strongest first</h2>
+          <p class="section-intro">Each tag says where the data comes from: <span class="tag tag-real">Real data</span> is official and public;
+            <span class="tag tag-sim">Simulated</span> is generated to behave like a real business, so the problems inside are known
+            and the methods can be checked; <span class="tag tag-soft">Software</span> is application work.</p>
         </header>
-
-        <h3 class="subhead">Real Botswana data</h3>
-        <div class="cards">
-          <article class="card">
-            <a class="card-media" href="botswana-food-imports/" tabindex="-1" aria-hidden="true">
-              <img src="assets/food-imports.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Machine learning · Real public data</p>
-              <h3>Botswana Food Imports</h3>
-              <p>44 months of official Statistics Botswana figures for 15 food categories, rebuilt from three reports and checked against the published totals, then a pre-registered test of which categories will rise.</p>
-              <ul class="facts">
-                <li><strong>0.84</strong> ROC AUC three months ahead, on a year the model never saw</li>
-                <li><strong>+0.20</strong> over the best rule of thumb (95% interval +0.11 to +0.30)</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · pandas · scikit-learn · PDF data extraction · bootstrap</p>
-              <div class="links">
-                <a href="botswana-food-imports/">Explore the analysis</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-food-imports" target="_blank" rel="noopener">Code</a>
-              </div>
+        <ol class="work-list">
+          <li class="work-row">
+            <a class="work-thumb" href="loan-book/" tabindex="-1" aria-hidden="true"><img src="assets/loan-book.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">04</span><span class="tag tag-sim">Simulated</span><span class="work-label">Finance · Credit risk · Machine learning</span></p>
+              <h3><a href="loan-book/">Microlender Loan Book</a></h3>
+              <p>A credit score tested on later loans ranks applicants at <strong>0.87 AUC</strong> (a simple affordability rule: 0.74), and first-instalment misses warned of a bad lending decision <strong>a month before</strong> PAR30.</p>
+              <p class="work-links"><a href="loan-book/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="bw-sa-corridor/" tabindex="-1" aria-hidden="true">
-              <img src="assets/corridor.png" alt="" loading="lazy" style="object-position:center">
-            </a>
-            <div class="card-body">
-              <p class="label">Logistics · Trade · Real public data</p>
-              <h3>Botswana–South Africa Trade Corridor</h3>
-              <p>How much of Botswana's trade runs through South Africa, measured in tonnes, trucks and border hours, with the freight bill on its imports since 2012. Combines UN Comtrade, SAAFF border counts and the trade series from Botswana Open Stats.</p>
-              <ul class="facts">
-                <li><strong>59.9%</strong> of Botswana's imports came from South Africa in 2024</li>
-                <li><strong>P4.2 bn</strong> paid in freight on imports in 2025, 4.8% of the import bill</li>
-                <li><strong>3.7 million</strong> tonnes from South Africa in 2023; <strong>935</strong> trucks a day crossing into Botswana</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · UN Comtrade API · mirror trade data · scikit-learn forecasting · SVG charts</p>
-              <div class="links">
-                <a href="bw-sa-corridor/">Explore the results</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="botswana-food-imports/" tabindex="-1" aria-hidden="true"><img src="assets/food-imports.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">05</span><span class="tag tag-real">Real data</span><span class="work-label">Machine learning · Statistics Botswana</span></p>
+              <h3><a href="botswana-food-imports/">Botswana Food Imports</a></h3>
+              <p>Predicts which of 15 food import categories will rise three months ahead: <strong>0.84 ROC AUC</strong> on a year the model never saw, <strong>+0.20</strong> over the best rule of thumb.</p>
+              <p class="work-links"><a href="botswana-food-imports/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-food-imports" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="botswana-unemployment/" tabindex="-1" aria-hidden="true">
-              <img src="assets/unemployment.png" alt="" loading="lazy" style="object-position:center">
-            </a>
-            <div class="card-body">
-              <p class="label">Economics · Real public data</p>
-              <h3>Botswana Unemployment</h3>
-              <p>Twenty years of unemployment for all workers, young people, women and men, next to Statistics Botswana's own survey figures, with why they differ. The first step of a project on causes and policy.</p>
-              <ul class="facts">
-                <li><strong>46.0%</strong> of 15 to 24 year-olds in the labour force unemployed in 2025 (ILO estimate)</li>
-                <li><strong>+11.4</strong> points for young people since 2019, against +4.4 overall</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · World Bank API · source checking · SVG charts</p>
-              <div class="links">
-                <a href="botswana-unemployment/">Explore the results</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="botswana-unemployment/" tabindex="-1" aria-hidden="true"><img src="assets/unemployment.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">06</span><span class="tag tag-real">Real data</span><span class="work-label">Economics · Public policy</span></p>
+              <h3><a href="botswana-unemployment/">Botswana Unemployment</a></h3>
+              <p><strong>46.0%</strong> of 15 to 24 year-olds in the labour force were unemployed in 2025 (ILO); youth <strong>+11.4 points</strong> since 2019 against +4.4 overall, beside the official survey figures and why they differ.</p>
+              <p class="work-links"><a href="botswana-unemployment/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-        </div>
-
-        <h3 class="subhead">Business problems, on simulated data</h3>
-        <div class="cards">
-          <article class="card">
-            <a class="card-media" href="fleet-dashboard/" tabindex="-1" aria-hidden="true">
-              <img src="assets/fleet-dashboard.png" alt="" loading="lazy" style="object-position:center">
-            </a>
-            <div class="card-body">
-              <p class="label">Logistics · Business intelligence · Synthetic data</p>
-              <h3>Fleet Dashboard</h3>
-              <p>A morning dashboard for a fictional 24-truck firm: the six numbers every fleet owner needs, exception rules that find the problem trucks and routes, and the cost of each in pula.</p>
-              <ul class="facts">
-                <li><strong>4</strong> exceptions found, including a truck burning about a fifth more fuel from July</li>
-                <li><strong>P2,424,515</strong> a year at stake across those exceptions</li>
-                <li>An ML anomaly detector, given no rules, ranks the same two problem trucks first</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · KPI design · exception rules · scikit-learn anomaly detection · pytest</p>
-              <div class="links">
-                <a href="fleet-dashboard/">Explore the results</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="fleet-dashboard/" tabindex="-1" aria-hidden="true"><img src="assets/fleet-dashboard.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">07</span><span class="tag tag-sim">Simulated</span><span class="work-label">Logistics · Business intelligence · Anomaly detection</span></p>
+              <h3><a href="fleet-dashboard/">Fleet Dashboard</a></h3>
+              <p>Exception rules price four problems at <strong>P2.42 million</strong> a year; an anomaly detector given no rules ranks the <strong>same two problem trucks</strong> first.</p>
+              <p class="work-links"><a href="fleet-dashboard/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="loan-book/" tabindex="-1" aria-hidden="true">
-              <img src="assets/loan-book.png" alt="" loading="lazy" style="object-position:center">
-            </a>
-            <div class="card-body">
-              <p class="label">Finance · Credit risk · Synthetic data</p>
-              <h3>Microlender Loan Book</h3>
-              <p>PAR30, collections and write-offs for a fictional lender's two products, and a test of which number warns first when a lending decision goes wrong.</p>
-              <ul class="facts">
-                <li><strong>1 month</strong> earlier warning of relaxed credit checks from first-instalment misses than from PAR30</li>
-                <li><strong>3.4%</strong> of the book at risk; 14.7% for cash loans, 1.5% for payroll loans</li>
-                <li><strong>0.87</strong> AUC for a credit score tested on later loans, against 0.74 for an affordability rule</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · credit risk metrics · vintage analysis · scikit-learn credit scoring · pytest</p>
-              <div class="links">
-                <a href="loan-book/">Explore the results</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="route-optimiser/" tabindex="-1" aria-hidden="true"><img src="assets/route-optimiser.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">08</span><span class="tag tag-sim">Simulated</span><span class="work-label">Operations research · Linear programming</span></p>
+              <h3><a href="route-optimiser/">Route Optimiser</a></h3>
+              <p>A mixed-integer programme cuts weekly delivery cost <strong>6.9%</strong> against the nearest-depot rule with the same trucks, and values 50 more tonnes of depot space at <strong>P2,948</strong> a week.</p>
+              <p class="work-links"><a href="route-optimiser/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="route-optimiser/" tabindex="-1" aria-hidden="true">
-              <img src="assets/route-optimiser.png" alt="" loading="lazy" style="object-position:center">
-            </a>
-            <div class="card-body">
-              <p class="label">Operations research · Synthetic demand</p>
-              <h3>Route Optimiser</h3>
-              <p>Which depot should serve which town, solved as a mixed-integer linear programme and compared with the nearest-depot rule most distributors use, with the value of extra depot space.</p>
-              <ul class="facts">
-                <li><strong>6.9%</strong> lower weekly delivery cost than the nearest-depot rule, same trucks</li>
-                <li><strong>P2,948</strong> a week saved by 50 more tonnes of depot space</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · SciPy (HiGHS) · linear programming · pytest</p>
-              <div class="links">
-                <a href="route-optimiser/">Explore the results</a>
-                <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/analysis-channels.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">09</span><span class="tag tag-sim">Simulated</span><span class="work-label">SQL · Statistics · A/B testing</span></p>
+              <h3><a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Customer and Marketing Analysis</a></h3>
+              <p>Referrals bring <strong>3.6×</strong> more revenue per customer than paid social; a 40,000-session A/B test shows free shipping lifts conversion <strong>23%</strong> (p &lt; 0.001).</p>
+              <p class="work-links"><a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Read</a> <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/analysis-channels.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Data analysis · Synthetic data</p>
-              <h3>Customer and Marketing Analysis</h3>
-              <p>Four leadership questions for a fictional online retailer, answered from 17,000 simulated orders and a 40,000-session A/B test, each ending in a recommendation.</p>
-              <ul class="facts">
-                <li><strong>3.6×</strong> more revenue per customer from referrals than from paid social</li>
-                <li><strong>+23%</strong> conversion from free shipping in an A/B test (p &lt; 0.001)</li>
-              </ul>
-              <p class="tools"><span>Tools</span> SQL · Python · SciPy · cohort and RFM analysis</p>
-              <div class="links">
-                <a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Read the analysis</a>
-                <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/retail-pipeline.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">10</span><span class="tag tag-sim">Simulated</span><span class="work-label">Data engineering · dbt · DuckDB</span></p>
+              <h3><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Retail Data Pipeline</a></h3>
+              <p>ELT from messy daily exports into a tested star schema: <strong>41K</strong> records loaded, <strong>374</strong> bad ones quarantined rather than dropped, ingestion <strong>30×</strong> faster.</p>
+              <p class="work-links"><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/dashboard.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Business intelligence · Demo data</p>
-              <h3>Sales Analytics Dashboard</h3>
-              <p>An interactive dashboard with KPIs compared against the previous period, filters, trend and seasonality charts, and insights written in plain English.</p>
-              <ul class="facts">
-                <li><strong>5</strong> KPIs with period-over-period change</li>
-                <li><strong>3</strong> data sources: warehouse, demo data or CSV upload</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · Streamlit · pandas · Plotly · DuckDB</p>
-              <div class="links">
-                <a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Live demo</a>
-                <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/dashboard.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">11</span><span class="tag tag-sim">Demo data</span><span class="work-label">Business intelligence · Streamlit</span></p>
+              <h3><a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Sales Analytics Dashboard</a></h3>
+              <p>Five KPIs against the previous period, filters, seasonality and insights written in plain English, on warehouse, demo or uploaded data.</p>
+              <p class="work-links"><a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Live demo</a> <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media diagram" aria-hidden="true">
-              <svg viewBox="0 0 420 300">
-                <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-                  </marker>
-                </defs>
-                <g class="d-box"><rect x="20" y="30" width="110" height="54" rx="3"/><text x="75" y="54">Daily files</text><text x="75" y="71" class="d-sub">messy JSON</text></g>
-                <g class="d-box"><rect x="155" y="30" width="110" height="54" rx="3"/><text x="210" y="54">Ingest</text><text x="210" y="71" class="d-sub">validate · load</text></g>
-                <g class="d-box warn"><rect x="155" y="118" width="110" height="46" rx="3"/><text x="210" y="139">Quarantine</text><text x="210" y="155" class="d-sub">374 bad rows</text></g>
-                <g class="d-box"><rect x="290" y="30" width="110" height="54" rx="3"/><text x="345" y="54">dbt staging</text><text x="345" y="71" class="d-sub">clean · type</text></g>
-                <g class="d-box accent"><rect x="290" y="118" width="110" height="54" rx="3"/><text x="345" y="142">Star schema</text><text x="345" y="159" class="d-sub">22 tests</text></g>
-                <g class="d-box"><rect x="290" y="208" width="110" height="54" rx="3"/><text x="345" y="232">Dashboard</text><text x="345" y="249" class="d-sub">serving layer</text></g>
-                <g class="d-line">
-                  <path d="M130 57 H151" marker-end="url(#arrow)"/>
-                  <path d="M265 57 H286" marker-end="url(#arrow)"/>
-                  <path d="M210 84 V114" marker-end="url(#arrow)"/>
-                  <path d="M345 84 V114" marker-end="url(#arrow)"/>
-                  <path d="M345 172 V204" marker-end="url(#arrow)"/>
-                </g>
-              </svg>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/expense.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">12</span><span class="tag tag-soft">Software</span><span class="work-label">React · TypeScript · FastAPI · Docker</span></p>
+              <h3><a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Expense Tracker</a></h3>
+              <p>A personal finance app in pula with exact decimal money handling, validation on both sides and <strong>32</strong> tests; one command runs it all.</p>
+              <p class="work-links"><a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Code</a></p>
             </div>
-            <div class="card-body">
-              <p class="label">Data engineering · Synthetic data</p>
-              <h3>Retail Data Pipeline</h3>
-              <p>An ELT pipeline that turns messy daily order exports into a tested star schema. Bad records are quarantined, never silently dropped, and re-runs never duplicate data.</p>
-              <ul class="facts">
-                <li><strong>41K</strong> records loaded; <strong>374</strong> bad ones caught</li>
-                <li><strong>30×</strong> faster ingestion (75 s to 2.4 s)</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · dbt · DuckDB · SQL · Docker · GitHub Actions</p>
-              <div class="links">
-                <a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Code</a>
-              </div>
+          </li>
+          <li class="work-row">
+            <a class="work-thumb" href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/taskflow.png" alt="" loading="lazy"></a>
+            <div class="work-body">
+              <p class="work-meta"><span class="rank">13</span><span class="tag tag-soft">Software</span><span class="work-label">React · TypeScript · Accessibility</span></p>
+              <h3><a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Taskflow</a></h3>
+              <p>A Kanban board built without UI libraries: drag and drop, undo, import and export, <strong>100%</strong> usable by keyboard and screen reader, <strong>29</strong> tests.</p>
+              <p class="work-links"><a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Live demo</a> <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Code</a></p>
             </div>
-          </article>
-
-        </div>
-
-        <h3 class="subhead">Software</h3>
-        <div class="cards">
-          <article class="card">
-            <a class="card-media" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/expense.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Full stack</p>
-              <h3>Expense Tracker</h3>
-              <p>A personal finance app in pula: a React and TypeScript interface on a FastAPI backend, with charts, validation on both sides and exact decimal money handling.</p>
-              <ul class="facts">
-                <li><strong>32</strong> automated tests across frontend and backend</li>
-                <li><strong>1</strong> command to run it all with Docker</li>
-              </ul>
-              <p class="tools"><span>Tools</span> React · TypeScript · FastAPI · SQLModel · Docker</p>
-              <div class="links">
-                <a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/taskflow.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Frontend</p>
-              <h3>Taskflow</h3>
-              <p>A Kanban board built without UI libraries, with drag and drop, search, undo and import/export, usable entirely by keyboard and screen reader.</p>
-              <ul class="facts">
-                <li><strong>29</strong> tests; every change is tested and deployed automatically</li>
-                <li><strong>100%</strong> keyboard accessible</li>
-              </ul>
-              <p class="tools"><span>Tools</span> React · TypeScript · Vitest</p>
-              <div class="links">
-                <a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Live demo</a>
-                <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -634,7 +515,7 @@
             <p>Designed and built responsive websites using HTML, CSS and JavaScript, focusing on usability and a consistent
               look across devices.</p>
             <p class="cv-title">Portfolio projects</p>
-            <p>Thirteen projects with code, tests and results, described in <a href="#projects">Projects</a> above.</p>
+            <p>Thirteen projects with code, tests and results: three <a href="#featured">flagships</a> and <a href="#projects">ten more</a> above.</p>
           </div>
           <div class="cv-item">
             <h3>Certifications</h3>

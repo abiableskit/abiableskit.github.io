@@ -449,3 +449,28 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 @media (prefers-reduced-motion: reduce) { .facts-list li.on { animation: none; } }
 .fact-rotator.live .facts-list { min-height: 7.4em; }
 @media (max-width: 480px) { .fact-rotator.live .facts-list { min-height: 8.6em; } }
+
+/* Ranked "more work" list */
+.work-list { list-style: none; margin: 0; padding: 0; }
+.work-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.work-thumb { display: block; border: 1px solid var(--rule); background: #fff; }
+.work-thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+.work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; font-size: .82rem; color: var(--muted); }
+.work-meta .rank { font: 700 .9rem/1 var(--serif); color: var(--navy); }
+.work-label { letter-spacing: .02em; }
+.work-body h3 { margin: 0 0 6px; font: 700 1.22rem/1.3 var(--serif); }
+.work-body h3 a { color: var(--ink); text-decoration: none; }
+.work-body h3 a:hover { color: var(--blue); }
+.work-body p { margin: 0 0 8px; max-width: 75ch; }
+.work-body strong { color: var(--navy); }
+.work-links { display: flex; gap: 18px; font-weight: 600; }
+.work-links a { color: var(--blue); text-decoration: none; }
+.work-links a:hover { text-decoration: underline; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 2px; font: 700 .72rem/1.5 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.tag-real { background: #e3f0e7; color: #1f5c34; }
+.tag-sim { background: #fbefd9; color: #7a4d0a; }
+.tag-soft { background: #e8edf3; color: #3a4a5e; }
+@media (max-width: 640px) { .work-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .work-thumb { display: none; } .work-body h3 { font-size: 1.12rem; } }
+.feature-media .lk { display: inline-block; width: 18px; height: 0; margin: 0 5px 3px 10px; vertical-align: middle; border-top: 2.5px solid var(--navy); }
+.feature-media .lk:first-child { margin-left: 0; }
+.feature-media .lk.blue { border-color: var(--blue); } .feature-media .lk.amber { border-color: #c47f17; }
