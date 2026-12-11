@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try the analysis · Abia Bleskit</title>
+  <meta name="description" content="Three interactive demos by Abia Bleskit built on real model outputs: predictive maintenance, market basket analysis and an A/B test.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Try the analysis · Abia Bleskit">
+  <meta property="og:description" content="Three interactive demos by Abia Bleskit built on real model outputs: predictive maintenance, market basket analysis and an A/B test.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/try/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/try/">
+  <meta property="og:image" content="https://abia-bleskit.vercel.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="demos" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Try it yourself</p>
+          <h1 class="page-title">Three decisions you can test yourself</h1>
+          <p class="section-intro">Each demo runs on the projects' real outputs: the trained model's results, the association
+            rules from the warehouse and the A/B test sessions. Change the input and the numbers come from the data, not from an
+            illustration. The data itself is synthetic.</p>
+        </header>
+
+        <!-- 1. Predictive maintenance -->
+        <article class="demo" id="demo-maintenance" aria-labelledby="dm-title">
+          <div class="demo-text">
+            <p class="label">Lesedi Copper · Predictive maintenance</p>
+            <h3 id="dm-title">How many trucks should we inspect each day?</h3>
+            <p>The model ranks all 40 haul trucks by breakdown risk every morning. A planner can only inspect a few, so the real
+              question is the trade-off: more inspections catch more breakdowns, but more of the alerts turn out to be false.</p>
+            <div class="control">
+              <label for="dm-range">Trucks inspected per day: <output id="dm-out" for="dm-range">3</output></label>
+              <input type="range" id="dm-range" min="1" max="8" step="1" value="3">
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="dm-catch-n">Breakdowns caught 2+ days early</dt><dd id="dm-catch" data-pre>73%</dd></div>
+              <div><dt>Alerts that were real</dt><dd id="dm-precision" data-pre>88%</dd></div>
+              <div><dt>Caught by the simpler baseline model</dt><dd id="dm-base" data-pre>51%</dd></div>
+            </dl>
+            <p class="demo-finding" id="dm-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="dm-chart" viewBox="0 0 560 330" role="img" aria-labelledby="dm-cap"></svg>
+            <figcaption id="dm-cap">Share of the 190 breakdowns in six months the model never saw that were flagged 2 to 7 days
+              ahead, by inspection budget. <span class="key"><i class="k-navy"></i>Gradient boosting</span>
+              <span class="key"><i class="k-grey"></i>Logistic regression baseline</span></figcaption>
+          </figure>
+        </article>
+
+        <!-- 2. Market basket -->
+        <article class="demo" id="demo-basket" aria-labelledby="db-title">
+          <div class="demo-text">
+            <p class="label">Lesedi Copper · Market basket analysis</p>
+            <h3 id="db-title">A mechanic starts a repair. What else will they need?</h3>
+            <p>Association rules from 719 breakdown repairs show which spare parts are used together. Strong rules become
+              pre-packed repair kits, so the job is not stopped waiting for stores.</p>
+            <div class="control">
+              <label for="db-select">First part used in the repair</label>
+              <select id="db-select"></select>
+            </div>
+            <p class="demo-finding" id="db-finding" aria-live="polite"></p>
+          </div>
+          <div class="demo-chart">
+            <table class="rules" aria-describedby="db-note">
+              <caption class="visually-hidden">Parts used in the same repair</caption>
+              <thead><tr><th scope="col">Also needed</th><th scope="col">How often <span class="th-sub">confidence</span></th><th scope="col" class="num">Lift</th><th scope="col" class="num">Lead time</th></tr></thead>
+              <tbody id="db-rows"></tbody>
+            </table>
+            <p class="chart-note" id="db-note"><strong>Kit</strong>: needed at least 60% of the time and at least twice as often as
+              in an average repair. <strong>Lift</strong>: how many times more likely than in an average repair.</p>
+          </div>
+        </article>
+
+        <!-- 3. A/B test -->
+        <article class="demo" id="demo-ab" aria-labelledby="da-title">
+          <div class="demo-text">
+            <p class="label">Customer analysis · A/B test</p>
+            <h3 id="da-title">When could we have trusted the result?</h3>
+            <p>An online store tested free shipping over $50 on 40,000 sessions over four weeks. Step through the test day by day
+              to see why stopping early is risky: the early estimate is far larger than the final one.</p>
+            <div class="control">
+              <label for="da-range">Results after day <output id="da-out" for="da-range">28</output> of 28</label>
+              <input type="range" id="da-range" min="1" max="28" step="1" value="28">
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="da-conv-n">Conversion with free shipping</dt><dd id="da-conv" data-pre>3.78%</dd></div>
+              <div><dt id="da-ci">Estimated lift (95% interval)</dt><dd id="da-lift" data-pre>+23%</dd></div>
+              <div><dt>p-value</dt><dd id="da-p" data-pre>&lt; 0.001</dd></div>
+            </dl>
+            <p class="demo-finding" id="da-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="da-chart" viewBox="0 0 560 330" role="img" aria-labelledby="da-cap"></svg>
+            <figcaption id="da-cap">Estimated lift in conversion with its 95% confidence interval, using every session up to each
+              day. Where the band crosses zero, the test cannot yet tell the difference from no effect.</figcaption>
+          </figure>
+        </article>
+
+        <noscript><p class="note">The interactive demos need JavaScript. The results are on the <a href="../lesedi-copper/">Lesedi Copper</a> page and in the <a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb">customer analysis notebook</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let's talk</h2>
+          <p>I'm looking for data analyst and business intelligence roles in Botswana or remote. If you have a role, a question,
+            or feedback on a project, I'd be glad to hear from you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn btn-outline-light" href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana</p>
+      <p><a href="../economy-monitor/">Economy Monitor</a> · <a href="../engineering/">Engineering</a> · <a href="../try/">Try the analysis</a></p>
+      <p>Projects use synthetic data where stated · <a href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/abiableskit" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/abiableskit/abiableskit.github.io" target="_blank" rel="noopener">Site source</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. The text, code, analysis and designs on this site may not be copied or reused without written permission. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../demos.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
