@@ -1,0 +1,73 @@
+// Power BI measures for the Tshwaragano loan book (fictional, simulated).
+// Paste each one into Power BI Desktop: Modeling > New measure, on the fact_loan_month table unless stated.
+// The numbers to check against the web dashboard are in README.md.
+
+// ---------- Calculated column (Modeling > New column, on fact_loan_month) ----------
+Months on Book =
+DATEDIFF ( RELATED ( dim_loan[issued_month] ), fact_loan_month[month], MONTH )
+
+
+// ---------- Balance and risk (a month-end snapshot: uses the last month in the current filter) ----------
+Outstanding Balance =
+VAR LastMonth = MAX ( dim_date[month] )
+RETURN
+    CALCULATE (
+        SUM ( fact_loan_month[balance] ),
+        dim_date[month] = LastMonth,
+        fact_loan_month[written_off] = 0
+    )
+
+PAR30 Balance =
+VAR LastMonth = MAX ( dim_date[month] )
+RETURN
+    CALCULATE (
+        SUM ( fact_loan_month[balance] ),
+        dim_date[month] = LastMonth,
+        fact_loan_month[written_off] = 0,
+        fact_loan_month[missed_instalments] >= 2    // two missed instalments = more than 30 days late
+    )
+
+PAR30 % =
+DIVIDE ( [PAR30 Balance], [Outstanding Balance] )
+
+
+// ---------- Flows over the selected period ----------
+Amount Due = SUM ( fact_loan_month[due] )
+
+Amount Paid = SUM ( fact_loan_month[paid] )
+
+Collection Rate % =
+DIVIDE ( [Amount Paid], [Amount Due] )
+
+Written Off = SUM ( fact_loan_month[written_off] )
+
+
+// ---------- By month of issue (uses the inactive dim_date[month] -> dim_loan[issued_month] relationship) ----------
+Loans Issued =
+CALCULATE (
+    COUNTROWS ( dim_loan ),
+    USERELATIONSHIP ( dim_date[month], dim_loan[issued_month] )
+)
+
+Amount Issued =
+CALCULATE (
+    SUM ( dim_loan[amount] ),
+    USERELATIONSHIP ( dim_date[month], dim_loan[issued_month] )
+)
+
+First Instalment Miss % =
+CALCULATE (
+    DIVIDE (
+        COUNTROWS ( FILTER ( dim_loan, dim_loan[missed_first_instalment] = 1 ) ),
+        COUNTROWS ( FILTER ( dim_loan, NOT ISBLANK ( dim_loan[missed_first_instalment] ) ) )
+    ),
+    USERELATIONSHIP ( dim_date[month], dim_loan[issued_month] )
+)
+
+
+// ---------- Vintage matrix (rows: dim_loan[issued_month], columns: fact_loan_month[Months on Book]) ----------
+Share 2+ Behind % =
+DIVIDE (
+    CALCULATE ( DISTINCTCOUNT ( fact_loan_month[loan_id] ), fact_loan_month[missed_instalments] >= 2 ),
+    DISTINCTCOUNT ( fact_loan_month[loan_id] )
+)

@@ -1,0 +1,10 @@
+{
+  "name": "Abia Bleskit portfolio",
+  "dataColors": ["#0b2341", "#c47f17", "#0063a6", "#2f7d4a", "#9aa5b4", "#13325a", "#667180", "#004b80"],
+  "background": "#ffffff",
+  "foreground": "#1a2433",
+  "tableAccent": "#0063a6",
+  "good": "#2f7d4a",
+  "neutral": "#c47f17",
+  "bad": "#b3261e"
+}

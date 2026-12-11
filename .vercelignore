@@ -13,3 +13,4 @@ tools/
 .gitignore
 **/external/
 requirements.txt
+powerbi-loan-book/
