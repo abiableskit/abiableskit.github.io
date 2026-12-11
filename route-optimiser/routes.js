@@ -3,6 +3,9 @@
   "use strict";
   const C = window.MiniCharts, $ = (id) => document.getElementById(id);
   const pula = (v) => `P${Math.round(v).toLocaleString("en-GB")}`;
+  // Every cost in the plan is distance × pula per km, so a different running cost scales all of them in proportion.
+  let kScale = 1, redrawSpace = null;
+  const pulaK = (v) => pula(v * kScale);
 
   function plan(d, shapes) {
     const svg = $("pl-map"), W = 560, H = 560, el = C.el;
@@ -72,7 +75,7 @@
         layer.querySelectorAll(`[data-town="${townName}"]`).forEach((n) => n.classList.add("on"));
         const t = town[townName], fs = byTown[townName] || [];
         const lines = [`${townName} · ${t.demand} t a week`].concat(fs.map((f) =>
-          `${f.depot === f.town ? "Local" : "From " + f.depot}: ${f.tonnes} t, ${f.trucks} truck${f.trucks === 1 ? "" : "s"}, ${pula(f.cost)}`));
+          `${f.depot === f.town ? "Local" : "From " + f.depot}: ${f.tonnes} t, ${f.trucks} truck${f.trucks === 1 ? "" : "s"}, ${pulaK(f.cost)}`));
         tipEl = tip(lines, x, y);
       };
       // Flows: one curved line per depot→town, width by tonnes, an arrow at the town, and a moving dash on top.
@@ -121,23 +124,23 @@
       const lg = el("g", { class: "rm-legend" }, svg);
       el("rect", { x: 12, y: 12, width: 168, height: 84, rx: 6, class: "bg" }, lg);
       el("text", { x: 24, y: 31, class: "t" }, lg, which === "optimal" ? "Optimised plan" : "Nearest-depot rule");
-      el("text", { x: 24, y: 47 }, lg, `${pula(p.cost)} a week · ${p.trucks} trucks`);
+      el("text", { x: 24, y: 47 }, lg, `${pulaK(p.cost)} a week · ${p.trucks} trucks`);
       el("line", { x1: 24, x2: 48, y1: 64, y2: 64, stroke: "#0b2341", "stroke-width": 4, "stroke-linecap": "round" }, lg);
       el("text", { x: 54, y: 68 }, lg, "From Gaborone");
       el("line", { x1: 24, x2: 48, y1: 82, y2: 82, stroke: "#c47f17", "stroke-width": 4, "stroke-linecap": "round" }, lg);
       el("text", { x: 54, y: 86 }, lg, "From Francistown");
 
-      $("pl-opt").textContent = pula(sc.optimal.cost);
-      $("pl-rule").textContent = pula(sc.rule.cost);
+      $("pl-opt").textContent = pulaK(sc.optimal.cost);
+      $("pl-rule").textContent = pulaK(sc.rule.cost);
       const diff = sc.rule.cost - sc.optimal.cost;
-      $("pl-diff").textContent = diff ? `${pula(diff)} (${(100 * diff / sc.rule.cost).toFixed(1)}%)` : "None";
+      $("pl-diff").textContent = diff ? `${pulaK(diff)} (${(100 * diff / sc.rule.cost).toFixed(1)}%)` : "None";
       $("pl-finding").textContent = diff
-        ? `At ${cap} tonnes the optimiser saves ${pula(diff)} a week with ${sc.optimal.trucks} truck trips against ${sc.rule.trucks}. It sends the overflow where a part-filled truck costs least, instead of wherever the nearest depot runs out.`
+        ? `At ${cap} tonnes the optimiser saves ${pulaK(diff)} a week with ${sc.optimal.trucks} truck trips against ${sc.rule.trucks}. It sends the overflow where a part-filled truck costs least, instead of wherever the nearest depot runs out.`
         : `At ${cap} tonnes Francistown can serve every town it is nearest to, so the rule of thumb is already the cheapest plan.`;
       const rows = [...p.flows].sort((a, b) => a.town.localeCompare(b.town) || a.depot.localeCompare(b.depot));
       $("pl-rows").replaceChildren(...rows.map((f) => {
         const tr = document.createElement("tr");
-        [f.town, `${f.tonnes} of ${town[f.town].demand}`, f.depot, f.trucks, f.depot === f.town ? "local" : Math.round(f.km_one_way), pula(f.cost)].forEach((v, i) => {
+        [f.town, `${f.tonnes} of ${town[f.town].demand}`, f.depot, f.trucks, f.depot === f.town ? "local" : Math.round(f.km_one_way), pulaK(f.cost)].forEach((v, i) => {
           const td = document.createElement(i ? "td" : "th"); if (!i) td.scope = "row";
           if ([1, 3, 4, 5].includes(i)) td.className = "num"; td.textContent = v; tr.appendChild(td);
         });
@@ -145,6 +148,7 @@
       }));
     }
     $("pl-cap").addEventListener("input", draw);
+    $("pl-km").addEventListener("input", () => { kScale = +$("pl-km").value / d.assumptions.pula_per_km; $("pl-km-out").textContent = `P${(+$("pl-km").value).toFixed(2)}`; draw(); if (redrawSpace) redrawSpace(); });
     C.segmented($("pl-plan"), [{ value: "optimal", label: "Optimised" }, { value: "rule", label: "Nearest depot" }], "optimal", (v) => { which = v; draw(); });
   }
 
@@ -154,13 +158,14 @@
     const show = (i) => {
       const s = sc[i];
       $("sp-cap").textContent = `Optimised, ${s.francistown_capacity} t`;
-      $("sp-opt").textContent = pula(s.optimal.cost);
-      $("sp-rule").textContent = pula(s.rule.cost);
-      $("sp-marg").textContent = i + 1 < sc.length ? pula(s.optimal.cost - sc[i + 1].optimal.cost) : "–";
+      $("sp-opt").textContent = pulaK(s.optimal.cost);
+      $("sp-rule").textContent = pulaK(s.rule.cost);
+      $("sp-marg").textContent = i + 1 < sc.length ? pulaK(s.optimal.cost - sc[i + 1].optimal.cost) : "–";
     };
     C.lines($("sp-chart"), [{ cls: "s-amber", values: sc.map((s) => s.rule.cost) }, { cls: "s-navy", values: sc.map((s) => s.optimal.cost) }],
-      { labels, fmt: (v) => `${Math.round(v / 1000)}k`, tickEvery: 1, onHover: show, onLeave: () => show(sc.findIndex((s) => s.francistown_capacity === 400)) });
+      { labels, fmt: (v) => `${Math.round((v * kScale) / 1000)}k`, tickEvery: 1, onHover: show, onLeave: () => show(sc.findIndex((s) => s.francistown_capacity === 400)) });
     show(sc.findIndex((s) => s.francistown_capacity === 400));
+    redrawSpace = () => space(d);
   }
 
   function trips() {

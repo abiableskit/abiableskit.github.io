@@ -189,6 +189,11 @@ def build(rows: list[dict]) -> dict:
                         "maintenance_pula_per_km": MAINTENANCE_PULA_PER_KM, "fixed_pula_per_truck_month": FIXED_PULA_PER_TRUCK_MONTH},
         "rules": RULES, "routes": {k: v["label"] for k, v in ROUTES.items()},
         "fleet": fleet, "trucks": trucks, "monthly": monthly, "exceptions": exc,
+        # Every truck-month, compact, so the page can recompute everything when a visitor changes an assumption.
+        "row_fields": ["month", "truck", "days_available", "days_worked", "km", "loaded_km", "empty_km", "litres", "deliveries", "on_time"],
+        "rows": [[months.index(r["month"]), TRUCKS.index(r["truck"]), r["days_available"], r["days_worked"], r["km"], r["loaded_km"],
+                  r["empty_km"], r["litres"], r["deliveries"], r["on_time"]] for r in rows],
+        "truck_ids": TRUCKS, "route_of": ROUTE_OF,
         "figures": {
             "n_trucks": len(TRUCKS), "n_trips": sum(r["trips"] for r in rows), "km": sum(r["km"] for r in rows),
             "n_exceptions": len(exc), "exceptions_cost": sum(e["cost_pula"] or 0 for e in exc),

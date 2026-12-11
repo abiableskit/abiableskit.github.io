@@ -58,8 +58,8 @@
           <dl class="kf-grid">
             <div><dd data-fig="figures.n_trucks">–</dd><dt>Trucks on three routes, one year</dt></div>
             <div><dd data-fig="figures.n_trips">–</dd><dt>Trips simulated</dt></div>
-            <div><dd data-fig="figures.n_exceptions">–</dd><dt>Exceptions raised by the rules</dt></div>
-            <div><dd data-fig="figures.exceptions_cost" data-fmt="pula">–</dd><dt>Money at stake in those exceptions</dt></div>
+            <div><dd data-fig="figures.n_exceptions" data-live="n_exceptions">–</dd><dt>Exceptions raised by the rules</dt></div>
+            <div><dd data-fig="figures.exceptions_cost" data-fmt="pula" data-live="exceptions_cost">–</dd><dt>Money at stake in those exceptions</dt></div>
           </dl>
         </div>
       </div>
@@ -118,6 +118,35 @@
           <h2>Each problem, with its price in pula</h2>
         </header>
 
+        <article class="demo" aria-labelledby="wi-title">
+          <div class="demo-text">
+            <h3 id="wi-title">What if?</h3>
+            <p>Change the diesel price, the revenue rate or the rules. Every chart, figure and exception on this page is
+              recalculated from the trip data as you move a slider.</p>
+            <div class="slider-row"><label for="wi-diesel">Diesel price per litre: <output id="wi-diesel-out">P15.00</output></label>
+              <input type="range" id="wi-diesel" min="10" max="25" step="0.5" value="15"></div>
+            <div class="slider-row"><label for="wi-rev">Revenue per loaded km: <output id="wi-rev-out">P22.00</output></label>
+              <input type="range" id="wi-rev" min="12" max="35" step="0.5" value="22"></div>
+            <button type="button" class="btn btn-secondary" id="wi-reset">Reset to defaults</button>
+          </div>
+          <div>
+            <div class="slider-row"><label for="wi-fuel">Fuel alert: above route median by more than <output id="wi-fuel-out">10%</output></label>
+              <input type="range" id="wi-fuel" min="1.02" max="1.30" step="0.01" value="1.10"></div>
+            <div class="slider-row"><label for="wi-util">Utilisation alert: below <output id="wi-util-out">70%</output></label>
+              <input type="range" id="wi-util" min="50" max="95" step="1" value="70"></div>
+            <div class="slider-row"><label for="wi-empty">Empty running alert: above <output id="wi-empty-out">40%</output></label>
+              <input type="range" id="wi-empty" min="20" max="50" step="1" value="40"></div>
+            <div class="slider-row"><label for="wi-ontime">On-time alert: below <output id="wi-ontime-out">85%</output></label>
+              <input type="range" id="wi-ontime" min="70" max="98" step="1" value="85"></div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Exceptions</dt><dd id="wi-count">–</dd></div>
+              <div><dt>Money at stake a year</dt><dd id="wi-total">–</dd></div>
+              <div><dt>Fleet cost per km</dt><dd id="wi-cpk">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="wi-finding" aria-live="polite"></p>
+          </div>
+        </article>
+
         <div class="table-wrap">
           <table class="data-table" aria-describedby="ex-note">
             <thead><tr><th scope="col">Truck</th><th scope="col">Route</th><th scope="col">Rule broken</th><th scope="col">What the data shows</th><th scope="col">Kind of money</th><th scope="col" class="num">Pula, one year</th></tr></thead>
@@ -130,18 +159,20 @@
         <h3 class="subhead-sm">The fuel alert, month by month</h3>
         <article class="demo" aria-labelledby="fu-title">
           <div class="demo-text">
-            <h3 id="fu-title">Truck T07 against the rest of Route A</h3>
-            <p>Same route, same loads, same kind of truck. From July, T07 burns about a fifth more diesel per kilometre than the
-              trucks beside it, and keeps doing so. A one-off bad month would not trigger the rule; two months in a row does.</p>
+            <h3 id="fu-title">Truck T07 against its route</h3>
+            <p>Pick any truck to compare its fuel use with the median of the trucks on its route. T07 is the designed problem:
+              from July it burns about a fifth more diesel per kilometre, and keeps doing so. A one-off bad month would not
+              trigger the rule; two months in a row does.</p>
+            <div class="control"><label for="fu-truck">Truck</label><select id="fu-truck"></select></div>
             <dl class="readout" aria-live="polite">
               <div><dt id="fu-m">Month</dt><dd id="fu-t07">–</dd></div>
-              <div><dt>Rest of Route A</dt><dd id="fu-rest">–</dd></div>
+              <div><dt>Route median</dt><dd id="fu-rest">–</dd></div>
               <div><dt>Gap</dt><dd id="fu-gap">–</dd></div>
             </dl>
           </div>
           <figure class="demo-chart">
             <svg id="fu-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fu-cap"></svg>
-            <figcaption id="fu-cap"><span class="lk amber"></span>T07 <span class="lk" style="margin-left:12px"></span>Other Route A trucks.
+            <figcaption id="fu-cap"><span class="lk amber"></span>Selected truck <span class="lk" style="margin-left:12px"></span>Median of its route.
               Litres per 100 km by month.</figcaption>
           </figure>
         </article>

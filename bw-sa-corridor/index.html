@@ -126,6 +126,30 @@
           </figure>
         </article>
 
+        <article class="demo" aria-labelledby="wf-title">
+          <div class="demo-text">
+            <h3 id="wf-title">What if?</h3>
+            <p>Comtrade reports in US dollars and Statistics Botswana in pula. Pick a year and an exchange rate to see South
+              Africa's imports in pula, and change the freight share to see what it means for the bill.</p>
+            <div class="control"><label for="wf-year">Year</label><select id="wf-year"></select></div>
+            <div class="slider-row"><label for="wf-fx">Pula per US dollar: <output id="wf-fx-out">–</output></label>
+              <input type="range" id="wf-fx" min="9" max="18" step="0.1" value="13.7"></div>
+            <div class="slider-row"><label for="wf-share">Freight as a share of the import bill: <output id="wf-share-out">–</output></label>
+              <input type="range" id="wf-share" min="3" max="7" step="0.01" value="4.82"></div>
+          </div>
+          <div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Imports from South Africa</dt><dd id="wf-za">–</dd></div>
+              <div><dt>All imports</dt><dd id="wf-world">–</dd></div>
+              <div><dt>Freight bill at that share</dt><dd id="wf-bill">–</dd></div>
+            </dl>
+            <dl class="readout" aria-live="polite" style="grid-template-columns:1fr">
+              <div><dt>Change against the actual freight bill</dt><dd id="wf-diff">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="wf-finding" aria-live="polite"></p>
+          </div>
+        </article>
+
         <div class="skills recs">
           <div><h3>The size of the market</h3><ul><li>P<strong data-fig="figures.freight_total_bn" data-fmt="dec1">–</strong> bn paid in freight on imports over <span data-fig="figures.freight_years">–</span> full years</li></ul></div>
           <div><h3>A rising share</h3><ul><li>Freight took <span data-fig="figures.freight_share_latest" data-fmt="pct">–</span> of the import bill in <span data-fig="figures.freight_latest_year">–</span>, up from about <span data-fig="figures.freight_share_2019_2021" data-fmt="pct">–</span></li></ul></div>

@@ -41,23 +41,56 @@
     });
   }
 
+  /* The alarm rules from build_data.py, with every setting adjustable. Defaults reproduce the build exactly. */
+  function fpdAlarm(d, product, ratio, gap, run, trailing = 12) {
+    const vals = d.fpd.map((r) => r[product]);
+    for (let i = 6; i <= vals.length - run; i++) {
+      const window = vals.slice(Math.max(0, i - trailing), i), base = window.reduce((a, v) => a + v, 0) / window.length;
+      const bar = Math.max(ratio * base, base + gap);
+      if (vals.slice(i, i + run).every((v) => v > bar)) {
+        const last = d.fpd[i + run - 1].issued, known = d.months[d.months.indexOf(last) + 1];
+        return { first: d.fpd[i].issued, known, base, bar };
+      }
+    }
+    return null;
+  }
+  function parAlarm(d, mult) {
+    const base = d.products.Cash.filter((s) => s.month < "2026-01" && s.par30 != null).map((s) => s.par30);
+    const avg = base.reduce((a, v) => a + v, 0) / base.length;
+    const hit = d.products.Cash.find((s) => s.month >= "2026-01" && s.par30 && s.par30 > mult * avg);
+    return { month: hit ? hit.month : null, threshold: mult * avg };
+  }
+  const monthsBetween = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5));
+
   function warning(d) {
-    const a = d.fpd_alarm;
     const rows = d.fpd.map((r) => ({ label: short(r.issued), value: r.Cash, cls: r.issued >= d.relaxed_from ? "bar-flag" : "bar-main", r }));
-    const show = (r) => {
-      $("fp-m").textContent = `Cash loans issued ${long(r.issued)}`;
-      $("fp-v").textContent = pct(r.Cash);
-    };
-    const def = () => {
-      const last = rows[rows.length - 1].r;
-      show(last);
-      $("fp-finding").textContent = a
-        ? `Loans issued in ${long(a.first_vintage)} and the month after both crossed the threshold, so the alarm could be raised at the end of ${long(a.known)}. PAR30 only crossed its own threshold at the end of ${long(d.figures.par30_alarm)}.`
-        : "No alarm was raised.";
-    };
-    C.bars($("fp-chart"), rows, { fmt: pct, axisFmt: (v) => `${+v.toFixed(0)}%`, ref: a ? a.threshold_pct : null,
-      tickEvery: 3, onHover: (r) => show(r.r), onLeave: def });
-    def();
+    const show = (r) => { $("fp-m").textContent = `Cash loans issued ${long(r.issued)}`; $("fp-v").textContent = pct(r.Cash); };
+    function update() {
+      const ratio = +$("ta-ratio").value, gap = +$("ta-gap").value, run = +$("ta-run").value, mult = +$("ta-par").value;
+      $("ta-ratio-out").textContent = `${ratio.toFixed(1)}×`; $("ta-gap-out").textContent = `${gap} pts`;
+      $("ta-run-out").textContent = `${run} month${run === 1 ? "" : "s"}`; $("ta-par-out").textContent = `${mult.toFixed(1)}×`;
+      const a = fpdAlarm(d, "Cash", ratio, gap, run), pay = fpdAlarm(d, "Payroll", ratio, gap, run), par = parAlarm(d, mult);
+      const falseAlarm = a && a.first < d.relaxed_from;
+      $("ta-fpd").textContent = a ? long(a.known) : "Never";
+      $("ta-parm").textContent = par.month ? long(par.month) : "Never";
+      let lead = "–";
+      if (a && par.month && !falseAlarm) { const m = monthsBetween(a.known, par.month); lead = m > 0 ? `${m} month${m === 1 ? "" : "s"} earlier` : m === 0 ? "Same month" : `${-m} month${m === -1 ? "" : "s"} later`; }
+      $("ta-lead").textContent = lead;
+      let text;
+      if (!a) text = "The first-instalment rule never fires at these settings: it is too insensitive to catch the relaxed credit checks.";
+      else if (falseAlarm) text = `False alarm: the rule fires on loans issued in ${long(a.first)}, before anything changed. Ordinary month-to-month noise is enough to trip a rule this sensitive.`;
+      else text = `The rule fires on loans issued from ${long(a.first)} and can raise the alarm at the end of ${long(a.known)}` + (par.month ? `; PAR30 at ${mult.toFixed(1)}× its 2025 level fires at the end of ${long(par.month)}.` : "; PAR30 never crosses its threshold at this setting.");
+      text += pay ? ` It also raises a false alarm on Payroll loans (issued ${long(pay.first)}).` : " Payroll loans stay quiet.";
+      $("ta-finding").textContent = text;
+      $("fp-finding").textContent = a && !falseAlarm ? `Loans issued in ${long(a.first)}${run > 1 ? " and the month" + (run > 2 ? "s" : "") + " after" : ""} crossed the threshold, so the alarm could be raised at the end of ${long(a.known)}.` : "No valid alarm at the current settings; move the sliders under Tune the alarm.";
+      $("fp-base").textContent = a ? pct(a.base) : "–"; $("fp-bar").textContent = a ? pct(a.bar) : "–";
+      C.bars($("fp-chart"), rows, { fmt: pct, axisFmt: (v) => `${+v.toFixed(0)}%`, ref: a ? a.bar : null, tickEvery: 3,
+        onHover: (r) => show(r.r), onLeave: () => show(rows[rows.length - 1].r) });
+      show(rows[rows.length - 1].r);
+    }
+    ["ta-ratio", "ta-gap", "ta-run", "ta-par"].forEach((id) => $(id).addEventListener("input", update));
+    $("ta-reset").addEventListener("click", () => { $("ta-ratio").value = 1.5; $("ta-gap").value = 4; $("ta-run").value = 2; $("ta-par").value = 1.5; update(); });
+    update();
   }
 
   fetch("data.json").then((r) => r.json()).then((d) => {

@@ -53,8 +53,41 @@
     });
   }
 
+  function whatif(d) {
+    const imp = d.comtrade.imports, fy = d.freight.years.filter((r) => r.months === 12);
+    // Pula per dollar implied by the two sources for each year both cover: Statistics Botswana's CIF total ÷ Comtrade's.
+    const implied = {};
+    imp.forEach((r) => { const f = fy.find((x) => x.year === r.year); if (f) implied[r.year] = (f.imports_cif * 1e6) / r.world_usd; });
+    $("wf-year").replaceChildren(...imp.map((r) => { const o = document.createElement("option"); o.value = r.year; o.textContent = r.year; return o; }));
+    $("wf-year").value = imp.at(-1).year;
+    const latest = fy.at(-1);
+    let touched = false;
+    const update = (fromYear) => {
+      const y = +$("wf-year").value, r = imp.find((x) => x.year === y);
+      if (fromYear || !touched) $("wf-fx").value = implied[y].toFixed(1);
+      const fx = +$("wf-fx").value, share = +$("wf-share").value;
+      $("wf-fx-out").textContent = `P${fx.toFixed(1)}`; $("wf-share-out").textContent = `${share.toFixed(1)}%`;
+      $("wf-za").textContent = `P${((r.south_africa_usd * fx) / 1e9).toFixed(1)} bn`;
+      $("wf-world").textContent = `P${((r.world_usd * fx) / 1e9).toFixed(1)} bn`;
+      const goods = latest.imports_fob + latest.insurance;              // everything except freight, pula millions
+      const billAtShare = (goods * share) / (100 - share);              // freight that would make up `share`% of the CIF bill
+      const diff = billAtShare - latest.freight;
+      $("wf-bill").textContent = pbn(billAtShare);
+      $("wf-diff").textContent = Math.abs(diff) < 5 ? "None" : `${diff >= 0 ? "+" : "−"}${pbn(Math.abs(diff))}`;
+      $("wf-finding").textContent = `At P${fx.toFixed(1)} per dollar, Botswana's imports from South Africa in ${y} were worth about P${((r.south_africa_usd * fx) / 1e9).toFixed(1)} bn` +
+        `${Math.abs(fx - implied[y]) < 0.05 ? " (the rate implied by the two sources)" : ""}. ` +
+        (Math.abs(diff) < 5 ? `${share.toFixed(1)}% is the actual freight share in ${latest.year}; move that slider to see what a higher or lower share would cost.`
+          : `If freight were ${share.toFixed(1)}% of the ${latest.year} import bill instead of ${latest.freight_share_pct.toFixed(1)}%, Botswana would have paid ${pbn(Math.abs(diff))} ${diff >= 0 ? "more" : "less"} for it.`);
+    };
+    $("wf-year").addEventListener("change", () => update(true));
+    $("wf-fx").addEventListener("input", () => { touched = true; update(false); });
+    $("wf-share").addEventListener("input", () => update(false));
+    $("wf-share").value = latest.freight_share_pct;
+    update(true);
+  }
+
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    partner(d); freight(d);
+    partner(d); freight(d); whatif(d);
   }).catch(() => { $("pa-finding").textContent = "The data could not be loaded."; });
 })();

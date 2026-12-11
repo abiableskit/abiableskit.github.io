@@ -120,6 +120,10 @@
               <label for="pl-cap">Francistown capacity: <output id="pl-cap-out" for="pl-cap">400</output> tonnes a week</label>
               <input type="range" id="pl-cap" min="100" max="600" step="50" value="400">
             </div>
+            <div class="slider-row">
+              <label for="pl-km">Truck running cost: <output id="pl-km-out">P11.00</output> per km</label>
+              <input type="range" id="pl-km" min="6" max="20" step="0.5" value="11">
+            </div>
             <dl class="readout" aria-live="polite">
               <div><dt>Optimised cost a week</dt><dd id="pl-opt">–</dd></div>
               <div><dt>Nearest-depot rule</dt><dd id="pl-rule">–</dd></div>
