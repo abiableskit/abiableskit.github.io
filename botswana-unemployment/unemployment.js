@@ -164,7 +164,7 @@
     svg.replaceChildren();
     const x0 = -16, x1 = 14, y0 = -3, y1 = 4;
     const X = (v) => M.left + (v - x0) / (x1 - x0) * (W - M.left - M.right), Y = (v) => M.top + (y1 - v) / (y1 - y0) * (H - M.top - M.bottom);
-    const gl = (v) => ({ stroke: v === 0 ? "#8b96a5" : "#e6eaef", "stroke-width": v === 0 ? 1.2 : 1 }), lab = { fill: "#667180", "font-size": 12 };
+    const gl = (v) => ({ stroke: v === 0 ? "#8b96a5" : "#e6eaef", "stroke-width": v === 0 ? 1.2 : 1 }), lab = { fill: "#5a6472", "font-size": 12 };
     for (let v = y0; v <= y1; v++) { mk("line", { x1: M.left, x2: W - M.right, y1: Y(v), y2: Y(v), ...gl(v) }); mk("text", { x: M.left - 8, y: Y(v) + 4, "text-anchor": "end", ...lab }, `${v > 0 ? "+" : ""}${v}`); }
     for (let v = -15; v <= 10; v += 5) { mk("line", { x1: X(v), x2: X(v), y1: M.top, y2: H - M.bottom, ...gl(v) }); mk("text", { x: X(v), y: H - M.bottom + 18, "text-anchor": "middle", ...lab }, `${v}%`); }
     mk("text", { x: (M.left + W - M.right) / 2, y: H - 6, "text-anchor": "middle", class: "axis-title" }, "GDP growth");

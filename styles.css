@@ -11,10 +11,11 @@
   --blue-dark: #004b80;
   --ink: #1a2433;
   --body: #39434f;
-  --muted: #667180;
-  --rule: #d8dde4;
-  --panel: #f3f5f8;
+  --muted: #5a6472;
+  --rule: #e3ded5;
+  --panel: #f2efe9;
   --white: #ffffff;
+  --paper: #fbf9f5;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --wrap: 1180px;
@@ -26,7 +27,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--paper);
   color: var(--body);
   font: 400 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -66,7 +67,7 @@ section[id] { scroll-margin-top: 76px; }
 .btn:hover { text-decoration: none; }
 .btn-primary { background: var(--navy); color: var(--white); }
 .btn-primary:hover { background: var(--blue); color: var(--white); }
-.btn-secondary { background: var(--white); color: var(--navy); border-color: var(--navy); }
+.btn-secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
 .btn-secondary:hover { background: var(--navy); color: var(--white); }
 .btn-light { background: var(--white); color: var(--navy); }
 .btn-light:hover { background: #e6ecf3; color: var(--navy); }
