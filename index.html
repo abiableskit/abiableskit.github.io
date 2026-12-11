@@ -50,21 +50,28 @@
           I turn official statistics and messy business data into evidence that governments, companies and communities can act
           on: checked against the source, explained in plain language, and honest about what it can't tell you.
         </p>
-        <figure class="fact-rotator" aria-labelledby="fact-label">
-          <p class="fact-label" id="fact-label">What the data says</p>
-          <ol class="facts-list" aria-live="polite">
-            <li><p>Botswana's import freight bill rose <strong>46.5%</strong> in four years. Goods trucked from South Africa rose only <strong>4%</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
-            <li><p>Botswana's youth unemployment rose more since 2019 than in any of seven neighbours. <strong>84%</strong> of that rise is more young people looking for work, not jobs lost.</p><a href="botswana-unemployment/#why">See how I know →</a></li>
-            <li><p>Statistics Botswana's own inflation contribution table doesn't add up in <strong>14 months</strong>. My checks caught it.</p><a href="botswana-open-stats/#checks">See how I know →</a></li>
-            <li><p>Diamonds fell from <strong>90.6%</strong> of Botswana's exports in 2017 to <strong>62.9%</strong> in 2026 so far.</p><a href="botswana-open-stats/">See how I know →</a></li>
-            <li><p>Trucks entering Botswana waited about <strong>10 hours</strong> at three of the four main border posts in a July 2026 week. Leaving, <strong>2 hours or less</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
-          </ol>
-          <div class="fact-controls">
-            <button type="button" class="fact-btn" id="fact-pause" aria-pressed="false">Pause</button>
-            <button type="button" class="fact-btn" id="fact-next">Next fact</button>
-            <span class="fact-count" id="fact-count" aria-hidden="true"></span>
+        <section class="fact-carousel" aria-roledescription="carousel" aria-labelledby="fact-label">
+          <div class="fact-top">
+            <p class="fact-label" id="fact-label">What the data says</p>
+            <p class="fact-count" id="fact-count" aria-hidden="true">1 / 5</p>
           </div>
-        </figure>
+          <div class="fact-viewport">
+            <ol class="fact-track" id="fact-track" aria-live="off">
+              <li class="fact-slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><p>Botswana's import freight bill rose <strong>46.5%</strong> in four years. Goods trucked from South Africa rose only <strong>4%</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
+              <li class="fact-slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><p>Botswana's youth unemployment rose more since 2019 than in any of seven neighbours. <strong>84%</strong> of that rise is more young people looking for work, not jobs lost.</p><a href="botswana-unemployment/#why">See how I know →</a></li>
+              <li class="fact-slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><p>Statistics Botswana's own inflation contribution table doesn't add up in <strong>14 months</strong>. My checks caught it.</p><a href="botswana-open-stats/#checks">See how I know →</a></li>
+              <li class="fact-slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><p>Diamonds fell from <strong>90.6%</strong> of Botswana's exports in 2017 to <strong>62.9%</strong> in 2026 so far.</p><a href="botswana-open-stats/">See how I know →</a></li>
+              <li class="fact-slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><p>Trucks entering Botswana waited about <strong>10 hours</strong> at three of the four main border posts in a July 2026 week. Leaving, <strong>2 hours or less</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
+            </ol>
+          </div>
+          <div class="fact-progress" aria-hidden="true"><span id="fact-bar"></span></div>
+          <div class="fact-controls">
+            <button type="button" class="fact-arrow" id="fact-prev" aria-label="Previous fact">‹</button>
+            <div class="fact-dots" id="fact-dots" role="tablist" aria-label="Choose a fact"></div>
+            <button type="button" class="fact-arrow" id="fact-next" aria-label="Next fact">›</button>
+            <button type="button" class="fact-pause" id="fact-pause" aria-pressed="false">Pause</button>
+          </div>
+        </section>
         <div class="actions">
           <a class="btn btn-primary" href="#featured">See the flagship projects</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
