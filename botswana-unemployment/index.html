@@ -207,6 +207,21 @@
             <figcaption id="wy-cap"><span class="lk amber"></span>Working or looking for work <span class="lk" style="margin-left:12px"></span>With a job. Per cent of the group's population.</figcaption>
           </figure>
         </div>
+        <div class="cross-check">
+          <h3 class="subhead-sm" style="margin-top:0">A second, independent source agrees</h3>
+          <p>Statistics Botswana's own household survey (different method, ages 15+, 2015/16 to 2024/25) shows the same thing.
+            Its labour force grew <strong data-fig="phase2.official_check.total.labour_force_growth_pct" data-fmt="dec1">–</strong>% while
+            employment grew <strong data-fig="phase2.official_check.total.employment_growth_pct" data-fmt="dec1">–</strong>%. The share of
+            adults with a job rose (<span data-fig="phase2.official_check.total.employment_ratio.0" data-fmt="dec1">–</span>% to
+            <span data-fig="phase2.official_check.total.employment_ratio.1" data-fmt="dec1">–</span>%), and with 2015/16 participation
+            unemployment would have been <strong data-fig="phase2.official_check.total.if_participation_unchanged" data-fmt="dec1">–</strong>%,
+            not 21.0%. Among 15 to 35 year-olds the population fell 1.1% but the labour force grew 9.4%, and the number with jobs
+            rose about 3.9%. The agency's own conclusion: employment creation has not matched the pace of labour force growth.</p>
+          <p class="note">Ratios computed from the published counts in
+            <a href="https://statsbots.org.bw/sites/default/files/Botswana%20Multitopic%20Household%20Survey%20Stats%20Brief%202025.pdf" target="_blank" rel="noopener">the
+            2024/25 labour force stats brief</a>, Table 1. The brief prints 2015/16 ratios slightly lower (61.5% and 50.7%); the
+            conclusion is the same with either.</p>
+        </div>
         <div class="honesty"><strong>Read with care.</strong> Most of the jump in people looking for work comes in a single year,
           2023 (participation 64.6% to 68.3%). That is when new survey results entered the ILO's model, so part of it may be a
           change in measurement rather than behaviour. I cannot confirm how much; Statistics Botswana's quarterly survey
@@ -343,7 +358,7 @@
                 intervals (<code>phase2.py</code>).</li>
               <li><strong>Check.</strong> Six automated tests: every year present, every rate a valid percentage, the total
                 always between the rates for women and men (it is their weighted average), youth always above the total, and every
-                quoted figure recomputed; and seven more for phase two, including that the decomposition adds up and that both
+                quoted figure recomputed; and nine more for phase two, including that the official survey counts add up and agree with the ILO split, that the decomposition adds up and that both
                 snapshots agree on Botswana's rates.</li>
             </ol>
             <p class="note">Snapshot retrieved <span data-fig="source.retrieved">–</span>; the World Bank last updated these series on <span data-fig="source.last_updated_by_source">–</span>.</p>

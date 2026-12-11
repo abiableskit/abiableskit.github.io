@@ -54,3 +54,6 @@
 .lesedi-fig { margin: 0; border: 1px solid var(--rule); background: #fff; padding: 8px; }
 .lesedi-fig img { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .lesedi-mod { grid-template-columns: 1fr; gap: 16px; } }
+.cross-check { margin-top: 28px; padding: 18px 20px; background: #fff; border: 1px solid var(--rule); border-left: 4px solid #2f7d4a; }
+.cross-check p { margin: 0 0 10px; }
+.cross-check .note a { color: var(--blue); }

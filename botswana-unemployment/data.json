@@ -967,6 +967,74 @@
    },
    "neet_2024": 38,
    "neet_2019": 32
+  },
+  "official_check": {
+   "source": "https://statsbots.org.bw/sites/default/files/Botswana%20Multitopic%20Household%20Survey%20Stats%20Brief%202025.pdf",
+   "years": [
+    "2015/16",
+    "2024/25"
+   ],
+   "counts": {
+    "2015/16": {
+     "pop15": 1349008,
+     "outside": 512274,
+     "labour_force": 836734,
+     "employed": 689528,
+     "unemployed": 147206,
+     "youth_pop": 747635,
+     "youth_labour_force": 427089,
+     "youth_rate": 25.1,
+     "rate": 17.6
+    },
+    "2024/25": {
+     "pop15": 1566657,
+     "outside": 548558,
+     "labour_force": 1018099,
+     "employed": 804663,
+     "unemployed": 213437,
+     "youth_pop": 739760,
+     "youth_labour_force": 467267,
+     "youth_rate": 28.9,
+     "rate": 21.0
+    }
+   },
+   "total": {
+    "participation": [
+     62.0,
+     65.0
+    ],
+    "employment_ratio": [
+     51.1,
+     51.4
+    ],
+    "rate": [
+     17.6,
+     21.0
+    ],
+    "if_participation_unchanged": 17.2,
+    "from_participation": 3.8,
+    "from_jobs": -0.4,
+    "labour_force_growth_pct": 21.7,
+    "employment_growth_pct": 16.7
+   },
+   "youth": {
+    "population_growth_pct": -1.1,
+    "labour_force_growth_pct": 9.4,
+    "participation": [
+     57.1,
+     63.2
+    ],
+    "employment_ratio": [
+     42.8,
+     44.9
+    ],
+    "rate": [
+     25.1,
+     28.9
+    ],
+    "if_participation_unchanged": 21.4,
+    "employed_growth_pct": 3.9
+   }
   }
  },
  "figures": {

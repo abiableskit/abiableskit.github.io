@@ -1,5 +1,6 @@
 """Checks for the unemployment page: the stored series are complete and consistent, and the quoted figures match."""
 import build_data as b
+import phase2  # noqa: F401  (b.phase2 below)
 
 SNAP, S = b.load()
 DATA = b.build(SNAP, S)
@@ -85,3 +86,18 @@ def test_sector_shares_are_whole():
 def test_manufacturing_lowest_among_peers():
     st = P2["structure"]
     assert st["manufacturing_gdp"] == min(v for k, v in st["manufacturing_peers"].items() if k not in ("name", "year"))
+
+
+def test_official_counts_add_up():
+    for y, c in b.phase2.BMTHS.items():
+        assert abs(c["employed"] + c["unemployed"] - c["labour_force"]) <= 2, y
+        assert abs(c["labour_force"] + c["outside"] - c["pop15"]) <= 2, y
+        assert abs(100 * c["unemployed"] / c["labour_force"] - c["rate"]) < 0.06, y
+
+
+def test_official_survey_agrees_with_ilo_split():
+    o = P2["official_check"]
+    # In both sources the share of adults with a job rose and participation rose; the rise is from participation.
+    assert o["total"]["employment_ratio"][1] > o["total"]["employment_ratio"][0]
+    assert o["total"]["from_participation"] > 0 >= o["total"]["from_jobs"]
+    assert P2["decomposition"]["total"]["from_participation"] > 0 >= P2["decomposition"]["total"]["from_jobs"]

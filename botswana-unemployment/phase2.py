@@ -161,10 +161,47 @@ def peers(snap: dict) -> dict:
             "series": {"years": yrs, "total": U, "youth": Y}}
 
 
+# Statistics Botswana, Botswana Multi-Topic Household Survey 2024/25, Labour Force Preliminary Stats Brief (March 2026),
+# Table 1. Counts as published; an independent check on the ILO-based decomposition.
+BMTHS_URL = "https://statsbots.org.bw/sites/default/files/Botswana%20Multitopic%20Household%20Survey%20Stats%20Brief%202025.pdf"
+BMTHS = {
+    "2015/16": {"pop15": 1_349_008, "outside": 512_274, "labour_force": 836_734, "employed": 689_528, "unemployed": 147_206,
+                "youth_pop": 747_635, "youth_labour_force": 427_089, "youth_rate": 25.1, "rate": 17.6},
+    "2024/25": {"pop15": 1_566_657, "outside": 548_558, "labour_force": 1_018_099, "employed": 804_663, "unemployed": 213_437,
+                "youth_pop": 739_760, "youth_labour_force": 467_267, "youth_rate": 28.9, "rate": 21.0},
+}
+
+
+def official_check() -> dict:
+    """The same split on Statistics Botswana's own survey counts (ages 15+; youth here is 15-35, Botswana's definition)."""
+    a, b = BMTHS["2015/16"], BMTHS["2024/25"]
+    r = lambda x, y: 100 * x / y
+    lf0, lf1 = r(a["labour_force"], a["pop15"]), r(b["labour_force"], b["pop15"])
+    ep0, ep1 = r(a["employed"], a["pop15"]), r(b["employed"], b["pop15"])
+    u0, u1 = r(a["unemployed"], a["labour_force"]), r(b["unemployed"], b["labour_force"])
+    cf = 100 * (1 - ep1 / lf0)
+    ylf0, ylf1 = r(a["youth_labour_force"], a["youth_pop"]), r(b["youth_labour_force"], b["youth_pop"])
+    yem0 = a["youth_labour_force"] * (1 - a["youth_rate"] / 100)
+    yem1 = b["youth_labour_force"] * (1 - b["youth_rate"] / 100)
+    yep0, yep1 = r(yem0, a["youth_pop"]), r(yem1, b["youth_pop"])
+    ycf = 100 * (1 - yep1 / ylf0)
+    rd = lambda v: round(v, 1)
+    return {"source": BMTHS_URL, "years": ["2015/16", "2024/25"], "counts": BMTHS,
+            "total": {"participation": [rd(lf0), rd(lf1)], "employment_ratio": [rd(ep0), rd(ep1)], "rate": [rd(u0), rd(u1)],
+                      "if_participation_unchanged": rd(cf), "from_participation": rd(u1 - cf), "from_jobs": rd(cf - u0),
+                      "labour_force_growth_pct": rd(100 * (b["labour_force"] / a["labour_force"] - 1)),
+                      "employment_growth_pct": rd(100 * (b["employed"] / a["employed"] - 1))},
+            "youth": {"population_growth_pct": rd(100 * (b["youth_pop"] / a["youth_pop"] - 1)),
+                      "labour_force_growth_pct": rd(100 * (b["youth_labour_force"] / a["youth_labour_force"] - 1)),
+                      "participation": [rd(ylf0), rd(ylf1)], "employment_ratio": [rd(yep0), rd(yep1)],
+                      "rate": [a["youth_rate"], b["youth_rate"]], "if_participation_unchanged": rd(ycf),
+                      "employed_growth_pct": rd(100 * (yem1 / yem0 - 1))}}
+
+
 def build() -> dict:
     snap = json.loads(SNAP.read_text())
     return {"source": snap["source"], "countries": snap["countries"], "peers": peers(snap), "decomposition": decompose(snap),
-            "okun": okun(snap), "structure": structure(snap)}
+            "okun": okun(snap), "structure": structure(snap), "official_check": official_check()}
 
 
 if __name__ == "__main__":
