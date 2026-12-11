@@ -18,13 +18,39 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../assets/projects.css">
   <style>
-    .map-town { fill: var(--white); stroke: var(--navy); stroke-width: 1.5; }
-    .map-depot { fill: var(--navy); }
-    .map-label { fill: var(--ink); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--white); stroke-width: 4px; }
-    .map-sub { fill: var(--muted); font-size: 11px; font-weight: 400; }
-    .flow-g { stroke: var(--navy); stroke-linecap: round; opacity: .75; }
-    .flow-f { stroke: #c47f17; stroke-linecap: round; opacity: .85; }
-    .map-border { fill: #f3f5f8; stroke: #d8dde4; }
+    /* Route map */
+    .rm-sea { fill: #eef2f6; }
+    .rm-country { fill: #e3e8ee; stroke: #ffffff; stroke-width: 1.2; }
+    .rm-bw { fill: #ffffff; stroke: var(--navy); stroke-width: 1.6; filter: url(#rm-shadow); }
+    .rm-cname { fill: #9aa5b4; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-anchor: middle; }
+    .rm-bwname { fill: #c3ccd7; font: 700 22px var(--serif); letter-spacing: .3em; text-anchor: middle; }
+    .rm-grid { stroke: #dfe5ec; stroke-width: .6; stroke-dasharray: 2 4; fill: none; }
+    .rm-flow { fill: none; stroke-linecap: round; opacity: .9; transition: opacity .15s, stroke-width .15s; }
+    .rm-flow.g { stroke: var(--navy); } .rm-flow.f { stroke: #c47f17; }
+    .rm-dash { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.6; stroke-dasharray: 2 10; stroke-linecap: round;
+      animation: rm-move 1.4s linear infinite; pointer-events: none; }
+    @keyframes rm-move { to { stroke-dashoffset: -12; } }
+    .rm-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+    .rm-dim .rm-flow:not(.on) { opacity: .15; }
+    .rm-dim .rm-town:not(.on) { opacity: .35; }
+    .rm-town { cursor: pointer; transition: opacity .15s; }
+    .rm-town circle.body { fill: #ffffff; stroke-width: 2.5; }
+    .rm-town .ring-g { stroke: var(--navy); } .rm-town .ring-f { stroke: #c47f17; }
+    .rm-label { fill: var(--ink); font-size: 11.5px; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rm-sub { fill: var(--muted); font-size: 10px; font-weight: 600; }
+    .rm-depot rect { stroke: #ffffff; stroke-width: 2; }
+    .rm-depot.g rect { fill: var(--navy); } .rm-depot.f rect { fill: #c47f17; }
+    .rm-pulse { fill: none; stroke-width: 2; animation: rm-pulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .rm-depot.g .rm-pulse { stroke: var(--navy); } .rm-depot.f .rm-pulse { stroke: #c47f17; }
+    @keyframes rm-pulse { from { transform: scale(.6); opacity: .7; } to { transform: scale(2.2); opacity: 0; } }
+    .rm-cap-bg { fill: #e6eaef; } .rm-cap-fill.g { fill: var(--navy); } .rm-cap-fill.f { fill: #c47f17; }
+    .rm-legend rect.bg { fill: rgba(255,255,255,.92); stroke: #d8dde4; }
+    .rm-legend text { fill: var(--body); font-size: 10.5px; }
+    .rm-legend .t { font-weight: 700; fill: var(--ink); font-size: 11px; }
+    .rm-tip rect { fill: var(--navy); }
+    .rm-tip text { fill: #ffffff; font-size: 11px; }
+    .rm-tip .h { font-weight: 700; font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) { .rm-dash, .rm-pulse { animation: none; } .rm-pulse { display: none; } }
   </style>
 </head>
 <body>
@@ -102,9 +128,10 @@
             <p class="demo-finding" id="pl-finding" aria-live="polite"></p>
           </div>
           <figure class="demo-chart">
-            <svg id="pl-map" viewBox="0 0 560 440" role="img" aria-labelledby="pl-cap-text"></svg>
+            <svg id="pl-map" viewBox="0 0 560 560" role="img" aria-labelledby="pl-cap-text"></svg>
             <figcaption id="pl-cap-text"><span class="lk"></span>From Gaborone <span class="lk amber" style="margin-left:12px"></span>From
-              Francistown. Schematic: town positions are approximate and lines are straight, not roads.</figcaption>
+              Francistown. Line width shows tonnes a week; towns are sized by demand. Hover or tap a town or a route. Routes are
+              drawn as arcs, not roads; borders from Natural Earth.</figcaption>
           </figure>
         </article>
 
