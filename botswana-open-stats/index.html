@@ -93,19 +93,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#inflation">Inflation</a>
-        <a href="#forecast">Forecast</a>
-        <a href="#trade">Trade</a>
-        <a href="#exports">Exports</a>
-        <a href="#gdp">GDP</a>
-        <a href="#revisions">Revisions</a>
-        <a href="#checks">Checks</a>
-        <a href="#errata">Errors</a>
-        <a href="#pipeline">How it's built</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#inflation">Inflation</a><a href="#forecast">Forecast</a><a href="#trade">Trade</a><a href="#exports">Exports</a><a href="#gdp">GDP</a><a href="#revisions">Revisions</a><a href="#checks">Checks</a><a href="#errata">Errors</a><a href="#pipeline">How it's built</a></nav></div>
   </header>
 
   <main id="main">
@@ -114,7 +104,6 @@
         <p class="overline">Data engineering · Real public data · Statistics Botswana</p>
         <h1 class="h1-wide">Botswana's inflation, rebuilt from every CPI release since 2012</h1>
         <p class="key-finding"><strong>Key finding.</strong> Botswana's 2026 inflation shock was mostly transport: transport prices jumped 21.1% in April 2026, which accounts for 5.6 of the 6.7% rise in all prices that month.</p>
-        <nav class="page-jump" aria-label="On this page"><a href="#inflation">Inflation</a> · <a href="#drivers">What drove it</a> · <a href="#forecast">Forecast</a> · <a href="#trade">Trade</a> · <a href="#gdp">GDP</a> · <a href="#checks">Checks</a> · <a href="#pipeline">How it's built</a></nav>
         <p class="lead">
           Statistics Botswana publishes its figures mainly as PDF reports. I built a pipeline that collects every release,
           keeps every revision, and turns the tables into open data. The first series it finishes end to end is the Consumer
@@ -124,6 +113,11 @@
           from every trade digest since 2016, checked the same way, with what is exported and to whom. The third is quarterly
           real GDP, with a nowcast from the trade figures that is tested on quarters it never saw.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Real · Statistics Botswana CPI, trade and GDP releases (PDF and Excel), 2009 to 2026</dd></div>
+          <div><dt>Tools</dt><dd>Python · pdfplumber · DuckDB · Parquet · scikit-learn · GitHub Actions</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">On GitHub →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#inflation">See the series</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Pipeline code</a>
@@ -1022,6 +1016,13 @@ duckdb.sql("""
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <span></span>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../bw-sa-corridor/"><span>Next →</span><strong>Trade Corridor</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -1035,5 +1036,6 @@ duckdb.sql("""
   <script src="trade.js" defer></script>
   <script src="../assets/runstatus.js" defer></script>
   <script src="more.js" defer></script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

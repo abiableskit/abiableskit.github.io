@@ -27,13 +27,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#platform">Platform</a>
-        <a href="#findings">Findings</a>
-        <a href="#limits">Limits</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#platform">Platform</a><a href="#findings">Findings</a><a href="#limits">Limits</a></nav></div>
   </header>
 
   <main id="main">
@@ -48,6 +44,11 @@
           combined in one tested warehouse, then each department's key question is answered, from a truck's engine vibration to
           the company's profit margin. This page is the fast summary; the live dashboard is one click away.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Simulated · a fictional copper mine, built to behave like a real one</dd></div>
+          <div><dt>Tools</dt><dd>Python · SQL · dbt · DuckDB · scikit-learn · statsmodels · Streamlit</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">On GitHub →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#findings">See the findings</a>
           <a class="btn btn-secondary" href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener">Open the live dashboard</a>
@@ -174,6 +175,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../botswana-food-imports/"><span>← Previous</span><strong>Food Imports</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../loan-book/"><span>Next →</span><strong>Microlender Loan Book</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -183,5 +191,6 @@
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

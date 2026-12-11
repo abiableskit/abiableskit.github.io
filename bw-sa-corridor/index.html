@@ -27,14 +27,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#partner">Partner</a>
-        <a href="#measure">Trucks</a>
-        <a href="#freight">Freight bill</a>
-        <a href="#sources">Sources</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#partner">Partner</a><a href="#measure">Trucks</a><a href="#freight">Freight bill</a><a href="#sources">Sources</a></nav></div>
   </header>
 
   <main id="main">
@@ -43,13 +38,17 @@
         <p class="overline">Logistics · Trade · Real public data · UN Comtrade and Statistics Botswana</p>
         <h1 class="h1-wide">The Botswana–South Africa corridor: most imports, and their freight bill</h1>
         <p class="key-finding"><strong>Key finding.</strong> South Africa supplies most of Botswana's imports, about 3.7 million tonnes a year. From 2020 to 2024 the freight bill rose 46.5% while those tonnes rose only 4%: moving each tonne got dearer; the corridor barely got busier.</p>
-        <nav class="page-jump" aria-label="On this page"><a href="#partner">Partner shares</a> · <a href="#measure">Tonnes, trucks and borders</a> · <a href="#freight">Freight bill and forecast</a> · <a href="#sources">Sources</a></nav>
         <p class="lead">
           For a logistics business, the most important trade route in Botswana is the one to South Africa. This page measures
           it in money, tonnes, trucks and border hours, explains why the freight bill rose, and tests whether it can be
           forecast. It combines UN Comtrade, SAAFF border counts and the trade series from my own
           <a href="../botswana-open-stats/">Botswana Open Stats</a> pipeline.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Real · UN Comtrade, SAAFF border reports and Statistics Botswana trade digests</dd></div>
+          <div><dt>Tools</dt><dd>Python · UN Comtrade API · mirror trade data · scikit-learn</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">On GitHub →</a></dd></div><div><dt>Read</dt><dd><a href="../insights/fuel-routes/">The 5-minute insight →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#partner">See the corridor</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">Code</a>
@@ -356,6 +355,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../botswana-open-stats/"><span>← Previous</span><strong>Botswana Open Stats</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../botswana-unemployment/"><span>Next →</span><strong>Unemployment</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -368,5 +374,6 @@
   <script src="../assets/minicharts.js"></script>
   <script src="corridor.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

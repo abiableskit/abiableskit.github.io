@@ -50,13 +50,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#brief">This month</a>
-        <a href="#indicators">Indicators</a>
-        <a href="#how">How it works</a>
-        <a href="../">Portfolio</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#brief">This month</a><a href="#indicators">Indicators</a><a href="#how">How it works</a></nav></div>
   </header>
 
   <main id="main">
@@ -68,6 +64,11 @@
           goods in, fuel supply and growth. Every figure comes from official releases, checked by my
           <a href="../botswana-open-stats/">Open Stats pipeline</a>, and the page rewrites its summary each time new data arrives.</p>
         <ul class="mon-head" id="freshness" data-prerender><!--pre:freshness--><li>Prices: <strong>October 2026</strong></li><li>Trade: <strong>September 2026</strong></li><li>Freight: <strong>September 2026</strong></li><li>GDP: <strong>Q2 2026</strong></li><!--/pre:freshness--></ul>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Real · the Open Stats series and UN Comtrade, refreshed weekly</dd></div>
+          <div><dt>Tools</dt><dd>Python · JavaScript · GitHub Actions</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/economy-monitor" target="_blank" rel="noopener">On GitHub →</a></dd></div>
+        </dl>
       </div>
     </section>
 
@@ -122,6 +123,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../botswana-unemployment/"><span>← Previous</span><strong>Unemployment</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../botswana-food-imports/"><span>Next →</span><strong>Food Imports</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -133,5 +141,6 @@
 
   <script src="monitor.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

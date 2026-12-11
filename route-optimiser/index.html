@@ -62,14 +62,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#plan">The plan</a>
-        <a href="#space">Depot space</a>
-        <a href="#trips">Try it</a>
-        <a href="#method">Method</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#plan">The plan</a><a href="#space">Depot space</a><a href="#trips">Try it</a><a href="#method">Method</a></nav></div>
   </header>
 
   <main id="main">
@@ -83,6 +78,11 @@
           overflow ends up on long, half-empty trips. This project solves the problem properly, as a mixed-integer linear
           programme, and shows how much the rule of thumb costs and what extra depot space is worth.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Simulated · weekly delivery demand for a fictional distributor</dd></div>
+          <div><dt>Tools</dt><dd>Python · NumPy · SciPy (mixed-integer programming)</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">On GitHub →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#plan">See the plan</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a>
@@ -237,6 +237,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../fleet-dashboard/"><span>← Previous</span><strong>Fleet Exceptions</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../try/"><span>Next →</span><strong>Try the analysis yourself</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -249,5 +256,6 @@
   <script src="../assets/minicharts.js"></script>
   <script src="routes.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

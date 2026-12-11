@@ -27,13 +27,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#numbers">Six numbers</a>
-        <a href="#exceptions">Exceptions</a>
-        <a href="#method">Method</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#numbers">Six numbers</a><a href="#exceptions">Exceptions</a><a href="#method">Method</a></nav></div>
   </header>
 
   <main id="main">
@@ -47,6 +43,11 @@
           page that shows which truck or route is leaking money, and how much. This dashboard computes the six numbers every
           fleet owner cares about for a fictional 24-truck firm, applies exception rules, and prices each problem in pula.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Simulated · a fictional fleet's trip records</dd></div>
+          <div><dt>Tools</dt><dd>Python · NumPy · scikit-learn (Isolation Forest)</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">On GitHub →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#numbers">Explore the fleet</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a>
@@ -259,6 +260,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../loan-book/"><span>← Previous</span><strong>Microlender Loan Book</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../route-optimiser/"><span>Next →</span><strong>Route Optimiser</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -271,5 +279,6 @@
   <script src="../assets/minicharts.js"></script>
   <script src="fleet.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>

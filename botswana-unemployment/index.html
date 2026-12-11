@@ -27,16 +27,9 @@
         <span class="brand-mark" aria-hidden="true">AB</span>
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
-      <nav class="primary-nav" aria-label="Page">
-        <a href="#trend">Trend</a>
-        <a href="#compare">Compare</a>
-        <a href="#why">Why it rose</a>
-        <a href="#growth">Growth</a>
-        <a href="#policy">Policy</a>
-        <a href="#sources">Sources</a>
-        <a href="../work/">All work</a>
-      </nav>
+      <nav class="primary-nav" aria-label="Main"><a href="../work/">Work</a><a href="../insights/">Insights</a><a href="../about/">About</a></nav>
     </div>
+    <div class="subnav-wrap"><nav class="wrap subnav" aria-label="On this page"><a href="#trend">Trend</a><a href="#compare">Compare</a><a href="#why">Why it rose</a><a href="#growth">Growth</a><a href="#policy">Policy</a><a href="#sources">Sources</a></nav></div>
   </header>
 
   <main id="main">
@@ -52,6 +45,11 @@
           people looking for work, the link between growth and jobs, and the structure of the economy. It ends with what that
           means for policy, and what would have to be measured to be sure.
         </p>
+        <dl class="proj-facts">
+          <div><dt>Data</dt><dd>Real · ILO modelled estimates via the World Bank, and Statistics Botswana's household survey</dd></div>
+          <div><dt>Tools</dt><dd>Python · decomposition · regression · bootstrap</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">On GitHub →</a></dd></div><div><dt>Read</dt><dd><a href="../insights/why-unemployment-rose/">The 5-minute insight →</a></dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#trend">See the trend</a>
           <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a>
@@ -381,6 +379,13 @@
         </div>
       </div>
     </section>
+    <nav class="proj-next" aria-label="More projects">
+      <div class="wrap proj-next-inner">
+        <a class="pn-prev" href="../bw-sa-corridor/"><span>← Previous</span><strong>Trade Corridor</strong></a>
+        <a class="pn-all" href="../work/">All work</a>
+        <a class="pn-next" href="../economy-monitor/"><span>Next →</span><strong>Economy Monitor</strong></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -393,5 +398,6 @@
   <script src="../assets/minicharts.js"></script>
   <script src="unemployment.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/worknav.js" defer></script>
 </body>
 </html>
