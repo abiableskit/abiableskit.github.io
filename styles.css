@@ -513,7 +513,7 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .fact-top, .fact-slide, .fact-controls { padding-left: 0; padding-right: 0; }
 .fact-top { padding-top: 16px; }
 .fact-progress { margin: 10px 0 0; height: 2px; background: var(--rule); }
-.fact-controls { padding-bottom: 16px; }
+.fact-controls { padding-bottom: 4px; }
 .fact-arrow, .fact-pause { background: transparent; }
 
 /* Desktop: headline on the left, the facts on the right, so the hero reads as one composed spread */
@@ -526,3 +526,29 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
   #top .hero-inner > .fact-carousel { grid-area: car; align-self: center; margin: 0; max-width: none; }
   #top .hero-inner > .actions { grid-area: act; margin-top: 36px; }
 }
+
+/* The story: one argument across the three chapters */
+.fact-sum { margin: 14px 0 0; padding-bottom: 16px; font-size: .98rem; color: var(--body); }
+.fact-sum a { font-weight: 600; white-space: nowrap; }
+.chapters { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--navy); }
+.chapters li { border-right: 1px solid var(--rule); }
+.chapters li:last-child { border-right: 0; }
+.chapters a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 24px 22px 0; color: var(--body); }
+.chapters li + li a { padding-left: 24px; }
+.chapters a:hover { text-decoration: none; }
+.chapters a:hover strong { color: var(--blue); }
+.ch-n { font: 700 2rem/1 var(--serif); color: var(--navy); }
+.chapters strong { font: 700 1.2rem/1.3 var(--serif); color: var(--ink); }
+.chapters em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 600; font-size: .9rem; color: var(--blue); }
+.thread { margin-top: 36px; padding: 26px 30px; max-width: 860px; background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--navy); }
+.thread p { margin: 0 0 12px; }
+.thread p:last-child { margin-bottom: 0; }
+.thread-label { font: 700 .78rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.software-line { margin: 22px 0 0; color: var(--body); }
+@media (max-width: 760px) {
+  .chapters { grid-template-columns: 1fr; }
+  .chapters li { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .chapters a, .chapters li + li a { padding: 18px 0; }
+  .thread { padding: 20px; }
+}
+#story .section-head { border-bottom: 0; padding-bottom: 0; }

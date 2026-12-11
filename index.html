@@ -29,7 +29,7 @@
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
       <nav class="primary-nav" aria-label="Main">
-        <a href="#featured">Flagship projects</a>
+        <a href="#story">The story</a>
         <a href="#demos">Try the analysis</a>
         <a href="#projects">More work</a>
         <a href="insights/">Insights</a>
@@ -71,9 +71,10 @@
             <button type="button" class="fact-arrow" id="fact-next" aria-label="Next fact">›</button>
             <button type="button" class="fact-pause" id="fact-pause" aria-pressed="false">Pause</button>
           </div>
+          <p class="fact-sum"><strong>Read together:</strong> diamonds no longer carry Botswana's exports, everything it imports costs more to bring in, and more people are looking for work than jobs are being added. <a href="#story">That is the story my main projects follow →</a></p>
         </section>
         <div class="actions">
-          <a class="btn btn-primary" href="#featured">See the flagship projects</a>
+          <a class="btn btn-primary" href="#story">Read the story</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
           <a class="btn btn-secondary" href="assets/Abia_Bleskit_CV_Data_Analyst.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn profile</a>
@@ -87,17 +88,49 @@
             <div><dd>5.6 of 6.7</dd><dt>points of April 2026's price jump came from transport alone (<a href="botswana-open-stats/#drivers">Open Stats</a>)</dt></div>
             <div><dd>11,170</dd><dt>inflation values matched to Statistics Botswana's own spreadsheets, with 0 mismatches (<a href="botswana-open-stats/#checks">checks</a>)</dt></div>
             <div><dd>3.7 million</dd><dt>tonnes trucked from South Africa in 2023, measured from its export records and matched to Botswana's imports within 0.4% (<a href="bw-sa-corridor/#measure">Trade Corridor</a>)</dt></div>
-            <div><dd>0.84</dd><dt>ROC AUC predicting which food imports rise, three months ahead, on months the model never saw (<a href="botswana-food-imports/">Food Imports</a>)</dt></div>
+            <div><dd>21.0% vs 17.2%</dd><dt>unemployment in 2024/25, and if the share of adults looking for work had stayed at its 2015/16 level (official survey; <a href="botswana-unemployment/#why">Unemployment</a>)</dt></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- ============ Featured project (real data) ============ -->
-    <section id="featured" class="section">
+
+    <!-- ============ The story ============ -->
+    <section id="story" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Flagship 1 of 3 · Real public data</p>
+          <p class="kicker">The argument</p>
+          <h2>Botswana after diamonds</h2>
+          <p class="section-intro">My three main projects are one investigation. Diamonds carried Botswana's economy for decades, but their share of
+            exports fell from 90.6% in 2017 to 62.9% in 2026 so far. I asked three questions about what comes next.</p>
+        </header>
+        <ol class="chapters">
+          <li><a href="#featured"><span class="ch-n">1</span><strong>Can we see the economy clearly?</strong>
+            <span>The official numbers sit in PDF reports, and some of them don't add up.</span><em>Botswana Open Stats</em></a></li>
+          <li><a href="#corridor"><span class="ch-n">2</span><strong>What does it depend on?</strong>
+            <span>One trade corridor supplies most imports, and every tonne on it got dearer.</span><em>Botswana–South Africa Trade Corridor</em></a></li>
+          <li><a href="#unemployment"><span class="ch-n">3</span><strong>Who is being left behind?</strong>
+            <span>Young people are arriving to look for work faster than jobs are being added.</span><em>Botswana Unemployment</em></a></li>
+        </ol>
+        <div class="thread">
+          <p class="thread-label">What the three show together</p>
+          <p><strong>The thread I didn't expect is transport.</strong> Transport prices drove 5.6 of the 6.7 points of April 2026's inflation jump.
+            Freight was 4.82% of Botswana's import bill in 2025, the highest share in 14 years of records. And each tonne from South Africa cost
+            about 45% more to move in 2024 than in 2020, while the tonnes rose 4%. For a landlocked country, the cost of moving goods shows up in
+            prices twice: in what people pay to travel and in the cost of everything that arrives by road.</p>
+          <p><strong>My view, not yet a tested result:</strong> part of both rises is likely fuel, but I cannot confirm how much yet. Splitting the
+            freight bill into fuel, border time and other costs is the analysis that would tell government where cutting costs helps prices most.</p>
+          <p><strong>Open question:</strong> fuel from South Africa fell 23% in 2024, from 1.16 to 0.89 million tonnes, while total tonnes
+            rose. I cannot confirm yet where the rest came from. It is the next thing I am checking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Chapter 1 ============ -->
+    <section id="featured" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Chapter 1 of 3 · Can we see the economy clearly? · Real public data</p>
           <h2>Botswana's official statistics, rebuilt and checked</h2>
         </header>
         <article class="feature">
@@ -134,10 +167,10 @@
 
     <!-- ============ Featured simulation ============ -->
     <!-- ============ Flagship 2 (real data) ============ -->
-    <section id="corridor" class="section section-alt">
+    <section id="corridor" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Flagship 2 of 3 · Real public data</p>
+          <p class="kicker">Chapter 2 of 3 · What does it depend on? · Real public data</p>
           <h2>Botswana's lifeline to South Africa, measured in tonnes, trucks and hours</h2>
         </header>
         <article class="feature">
@@ -172,11 +205,51 @@
       </div>
     </section>
 
+    <!-- ============ Chapter 3 ============ -->
+    <section id="unemployment" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Chapter 3 of 3 · Who is being left behind? · Real public data</p>
+          <h2>Botswana's unemployment rose because more people are looking, not because jobs fell</h2>
+        </header>
+        <article class="feature">
+          <div class="feature-text">
+            <p class="label">Economics · Public policy · Regression</p>
+            <h3>Botswana Unemployment</h3>
+            <p>
+              The usual reading is that jobs are disappearing. I split the rise into people losing work and people arriving to look for it,
+              compared Botswana with seven neighbours, tested whether growth lowers unemployment, and checked the result against Statistics
+              Botswana's own household survey.
+            </p>
+            <ul class="figures">
+              <li><strong>+11.4</strong><span>points of youth unemployment since 2019, the largest rise of eight Southern African countries</span></li>
+              <li><strong>84%</strong><span>of that rise is more young people looking for work; the share with a job barely moved</span></li>
+              <li><strong>17.2%</strong><span>unemployment in 2024/25 if participation had held at its 2015/16 level; the actual rate was 21.0% (official survey)</span></li>
+              <li><strong>≈ 0</strong><span>link between growth and unemployment in Botswana, while the eight-country panel shows a clear one</span></li>
+            </ul>
+            <p class="tools"><span>Tools</span> Python · World Bank and ILO data · decomposition · regression · bootstrap</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="botswana-unemployment/">Explore the results</a>
+              <a class="btn btn-secondary" href="insights/why-unemployment-rose/">Read the 5-minute insight</a>
+            </div>
+          </div>
+          <figure class="feature-media">
+            <a href="botswana-unemployment/" aria-label="Explore Botswana Unemployment">
+              <img src="assets/youth-participation.png" alt="Line chart, 2005 to 2025: the share of 15 to 24 year-olds working or looking for work rises from 35.6% in 2019 to 41.9% by 2025, while the share with a job stays between about 21% and 24%." loading="lazy">
+            </a>
+            <figcaption><span class="lk amber"></span>Working or looking for work <span class="lk"></span>With a job. Ages 15 to 24, per cent of the age group. ILO modelled estimates.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Applied to a business ============ -->
     <section id="industry" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Flagship 3 of 3 · Simulated data</p>
+          <p class="kicker">The same approach inside a company · Simulated data</p>
           <h2>One copper mine, every department in one warehouse</h2>
+          <p class="section-intro">The chapters above use public data. This shows how I would work inside a business: a mine on the same trade corridor, built on realistic simulated data so every answer can be checked.</p>
         </header>
 
         <article class="feature">
@@ -341,43 +414,34 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">More work</p>
-          <h2>Ten more projects, strongest first</h2>
+          <h2>Seven more data projects, strongest first</h2>
           <p class="section-intro">Each tag says where the data comes from: <span class="tag tag-real">Real data</span> is official and public;
             <span class="tag tag-sim">Simulated</span> is generated to behave like a real business, so the problems inside are known
-            and the methods can be checked; <span class="tag tag-soft">Software</span> is application work.</p>
+            and the methods can be checked.</p>
         </header>
         <ol class="work-list">
           <li class="work-row">
-            <a class="work-thumb" href="loan-book/" tabindex="-1" aria-hidden="true"><img src="assets/loan-book.png" alt="" loading="lazy"></a>
-            <div class="work-body">
-              <p class="work-meta"><span class="rank">04</span><span class="tag tag-sim">Simulated</span><span class="work-label">Finance · Credit risk · Machine learning</span></p>
-              <h3><a href="loan-book/">Microlender Loan Book</a></h3>
-              <p>A credit score tested on later loans ranks applicants at <strong>0.87 AUC</strong> (a simple affordability rule: 0.74), and first-instalment misses warned of a bad lending decision <strong>a month before</strong> PAR30.</p>
-              <p class="work-links"><a href="loan-book/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </li>
-          <li class="work-row">
             <a class="work-thumb" href="botswana-food-imports/" tabindex="-1" aria-hidden="true"><img src="assets/food-imports.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">05</span><span class="tag tag-real">Real data</span><span class="work-label">Machine learning · Statistics Botswana</span></p>
+              <p class="work-meta"><span class="rank">01</span><span class="tag tag-real">Real data</span><span class="work-label">Machine learning · Statistics Botswana</span></p>
               <h3><a href="botswana-food-imports/">Botswana Food Imports</a></h3>
               <p>Predicts which of 15 food import categories will rise three months ahead: <strong>0.84 ROC AUC</strong> on a year the model never saw, <strong>+0.20</strong> over the best rule of thumb.</p>
               <p class="work-links"><a href="botswana-food-imports/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-food-imports" target="_blank" rel="noopener">Code</a></p>
             </div>
           </li>
           <li class="work-row">
-            <a class="work-thumb" href="botswana-unemployment/" tabindex="-1" aria-hidden="true"><img src="assets/unemployment.png" alt="" loading="lazy"></a>
+            <a class="work-thumb" href="loan-book/" tabindex="-1" aria-hidden="true"><img src="assets/loan-book.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">06</span><span class="tag tag-real">Real data</span><span class="work-label">Economics · Public policy · Regression</span></p>
-              <h3><a href="botswana-unemployment/">Botswana Unemployment</a></h3>
-              <p>Youth unemployment rose <strong>+11.4 points</strong> since 2019, the most of eight Southern African countries, but <strong>84%</strong> of that rise is more young people looking for work, not jobs lost; growth barely moves the rate. Ends with what this means for policy.</p>
-              <p class="work-links"><a href="botswana-unemployment/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a></p>
+              <p class="work-meta"><span class="rank">02</span><span class="tag tag-sim">Simulated</span><span class="work-label">Finance · Credit risk · Machine learning</span></p>
+              <h3><a href="loan-book/">Microlender Loan Book</a></h3>
+              <p>A credit score tested on later loans ranks applicants at <strong>0.87 AUC</strong> (a simple affordability rule: 0.74), and first-instalment misses warned of a bad lending decision <strong>a month before</strong> PAR30.</p>
+              <p class="work-links"><a href="loan-book/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a></p>
             </div>
           </li>
           <li class="work-row">
             <a class="work-thumb" href="fleet-dashboard/" tabindex="-1" aria-hidden="true"><img src="assets/fleet-dashboard.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">07</span><span class="tag tag-sim">Simulated</span><span class="work-label">Logistics · Business intelligence · Anomaly detection</span></p>
+              <p class="work-meta"><span class="rank">03</span><span class="tag tag-sim">Simulated</span><span class="work-label">Logistics · Business intelligence · Anomaly detection</span></p>
               <h3><a href="fleet-dashboard/">Fleet Dashboard</a></h3>
               <p>Exception rules price four problems at <strong>P2.42 million</strong> a year; an anomaly detector given no rules ranks the <strong>same two problem trucks</strong> first.</p>
               <p class="work-links"><a href="fleet-dashboard/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/fleet-dashboard" target="_blank" rel="noopener">Code</a></p>
@@ -386,7 +450,7 @@
           <li class="work-row">
             <a class="work-thumb" href="route-optimiser/" tabindex="-1" aria-hidden="true"><img src="assets/route-optimiser.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">08</span><span class="tag tag-sim">Simulated</span><span class="work-label">Operations research · Linear programming</span></p>
+              <p class="work-meta"><span class="rank">04</span><span class="tag tag-sim">Simulated</span><span class="work-label">Operations research · Linear programming</span></p>
               <h3><a href="route-optimiser/">Route Optimiser</a></h3>
               <p>A mixed-integer programme cuts weekly delivery cost <strong>6.9%</strong> against the nearest-depot rule with the same trucks, and values 50 more tonnes of depot space at <strong>P2,948</strong> a week.</p>
               <p class="work-links"><a href="route-optimiser/">Explore</a> <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a></p>
@@ -395,7 +459,7 @@
           <li class="work-row">
             <a class="work-thumb" href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/analysis-channels.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">09</span><span class="tag tag-sim">Simulated</span><span class="work-label">SQL · Statistics · A/B testing</span></p>
+              <p class="work-meta"><span class="rank">05</span><span class="tag tag-sim">Simulated</span><span class="work-label">SQL · Statistics · A/B testing</span></p>
               <h3><a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Customer and Marketing Analysis</a></h3>
               <p>Referrals bring <strong>3.6×</strong> more revenue per customer than paid social; a 40,000-session A/B test shows free shipping lifts conversion <strong>23%</strong> (p &lt; 0.001).</p>
               <p class="work-links"><a href="https://github.com/abiableskit/customer-insights-analysis/blob/main/notebooks/customer_analysis.ipynb" target="_blank" rel="noopener">Read</a> <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Code</a></p>
@@ -404,7 +468,7 @@
           <li class="work-row">
             <a class="work-thumb" href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/retail-pipeline.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">10</span><span class="tag tag-sim">Simulated</span><span class="work-label">Data engineering · dbt · DuckDB</span></p>
+              <p class="work-meta"><span class="rank">06</span><span class="tag tag-sim">Simulated</span><span class="work-label">Data engineering · dbt · DuckDB</span></p>
               <h3><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Retail Data Pipeline</a></h3>
               <p>ELT from messy daily exports into a tested star schema: <strong>41K</strong> records loaded, <strong>374</strong> bad ones quarantined rather than dropped, ingestion <strong>30×</strong> faster.</p>
               <p class="work-links"><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Code</a></p>
@@ -413,31 +477,15 @@
           <li class="work-row">
             <a class="work-thumb" href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/dashboard.png" alt="" loading="lazy"></a>
             <div class="work-body">
-              <p class="work-meta"><span class="rank">11</span><span class="tag tag-sim">Demo data</span><span class="work-label">Business intelligence · Streamlit</span></p>
+              <p class="work-meta"><span class="rank">07</span><span class="tag tag-sim">Demo data</span><span class="work-label">Business intelligence · Streamlit</span></p>
               <h3><a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Sales Analytics Dashboard</a></h3>
               <p>Five KPIs against the previous period, filters, seasonality and insights written in plain English, on warehouse, demo or uploaded data.</p>
               <p class="work-links"><a href="https://abia-sales-analytics-dashboard.streamlit.app" target="_blank" rel="noopener">Live demo</a> <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Code</a></p>
             </div>
           </li>
-          <li class="work-row">
-            <a class="work-thumb" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/expense.png" alt="" loading="lazy"></a>
-            <div class="work-body">
-              <p class="work-meta"><span class="rank">12</span><span class="tag tag-soft">Software</span><span class="work-label">React · TypeScript · FastAPI · Docker</span></p>
-              <h3><a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Expense Tracker</a></h3>
-              <p>A personal finance app in pula with exact decimal money handling, validation on both sides and <strong>32</strong> tests; one command runs it all.</p>
-              <p class="work-links"><a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </li>
-          <li class="work-row">
-            <a class="work-thumb" href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/taskflow.png" alt="" loading="lazy"></a>
-            <div class="work-body">
-              <p class="work-meta"><span class="rank">13</span><span class="tag tag-soft">Software</span><span class="work-label">React · TypeScript · Accessibility</span></p>
-              <h3><a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Taskflow</a></h3>
-              <p>A Kanban board built without UI libraries: drag and drop, undo, import and export, <strong>100%</strong> usable by keyboard and screen reader, <strong>29</strong> tests.</p>
-              <p class="work-links"><a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Live demo</a> <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </li>
         </ol>
+        <p class="software-line"><span class="tag tag-soft">Software</span> I also build applications: <a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Expense Tracker</a> (React, FastAPI, Docker, 32 tests) and <a href="https://abiableskit.github.io/taskflow-kanban/" target="_blank" rel="noopener">Taskflow</a>, a Kanban board fully usable by keyboard and screen reader (29 tests).</p>
+
       </div>
     </section>
 
@@ -543,7 +591,7 @@
             <p>Designed and built responsive websites using HTML, CSS and JavaScript, focusing on usability and a consistent
               look across devices.</p>
             <p class="cv-title">Portfolio projects</p>
-            <p>Thirteen projects with code, tests and results: three <a href="#featured">flagships</a> and <a href="#projects">ten more</a> above.</p>
+            <p>Thirteen projects with code, tests and results: a <a href="#story">three-chapter study of Botswana's economy</a>, a mine data platform, seven more data projects and two applications.</p>
           </div>
           <div class="cv-item">
             <h3>Certifications</h3>
