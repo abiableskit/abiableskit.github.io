@@ -36,3 +36,52 @@ def test_every_official_figure_has_a_source():
     for row in b.OFFICIAL:
         assert row["source"].startswith("https://")
         assert 0 < row["value"] < 100
+
+
+# ---------- Phase two ----------
+P2 = DATA["phase2"]
+
+
+def test_phase2_snapshot_agrees_with_original_snapshot():
+    # Both downloads describe the same ILO series for Botswana.
+    snap = b.json.loads((b.HERE / "data" / "phase2_snapshot.json").read_text())
+    for key, code in (("total", "SL.UEM.TOTL.ZS"), ("youth", "SL.UEM.1524.ZS")):
+        for a, c in zip(S[key], snap["peers"][code]["BWA"]):
+            assert abs(a - c) < 0.06, (key, a, c)
+
+
+def test_decomposition_adds_up():
+    for g in ("total", "youth"):
+        d = P2["decomposition"][g]
+        assert abs(d["from_jobs"] + d["from_participation"] - (d["last"] - d["base"])) < 0.15, g
+
+
+def test_decomposition_matches_published_rates():
+    d = P2["decomposition"]["total"]
+    assert abs(d["base"] - S["total"][2019 - b.FIRST]) < 0.25
+    assert abs(d["last"] - S["total"][-1]) < 0.25
+
+
+def test_botswana_youth_rise_is_the_largest_among_peers():
+    rows = P2["peers"]["rows"]
+    bw = next(r for r in rows if r["iso"] == "BWA")
+    assert bw["youth_change"] == max(r["youth_change"] for r in rows)
+
+
+def test_okun_interval_contains_slope():
+    o = P2["okun"]
+    for k in ("botswana", "panel"):
+        lo, hi = o[k]["ci"]
+        assert lo <= o[k]["slope"] <= hi
+    assert o["botswana"]["n"] == b.LAST - b.FIRST
+
+
+def test_sector_shares_are_whole():
+    st = P2["structure"]
+    assert abs(sum(s["jobs"] for s in st["sectors"]) - 100) < 0.5        # jobs shares cover all employment
+    assert sum(s["gdp"] for s in st["sectors"]) < 100                    # GDP shares exclude taxes on products
+
+
+def test_manufacturing_lowest_among_peers():
+    st = P2["structure"]
+    assert st["manufacturing_gdp"] == min(v for k, v in st["manufacturing_peers"].items() if k not in ("name", "year"))

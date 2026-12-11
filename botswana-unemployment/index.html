@@ -29,8 +29,10 @@
       </a>
       <nav class="primary-nav" aria-label="Page">
         <a href="#trend">Trend</a>
-        <a href="#official">Official figures</a>
-        <a href="#next">Next</a>
+        <a href="#compare">Compare</a>
+        <a href="#why">Why it rose</a>
+        <a href="#growth">Growth</a>
+        <a href="#policy">Policy</a>
         <a href="#sources">Sources</a>
         <a href="../#projects">Portfolio</a>
       </nav>
@@ -41,13 +43,14 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <p class="overline">Economics · Real public data · ILO and Statistics Botswana</p>
-        <h1 class="h1-wide">Botswana's unemployment: twenty years, and who it hits hardest</h1>
-        <p class="key-finding"><strong>Key finding.</strong> Youth unemployment has risen almost three times as fast as the overall rate since 2019: +11.4 points against +4.4 (ILO estimates, 2025).</p>
+        <h1 class="h1-wide">Botswana's unemployment: who it hits, why it rose, and what would help</h1>
+        <p class="key-finding"><strong>Key finding.</strong> Botswana's youth unemployment rose more since 2019 than in any of seven neighbours (+11.4 points), but mostly because many more young people started looking for work, not because jobs disappeared. And when the economy grows, unemployment barely moves.</p>
         <p class="lead">
           Unemployment is the problem Botswana talks about most, but the numbers quoted vary from about one in five to more
           than one in four. This page puts the long-run trend, for all workers, young people, women and men, next to the
-          official survey figures, and explains why they differ. It is the first step of a project on what drives
-          unemployment and which policy choices could reduce it.
+          official survey figures, then tests what drove the rise: comparison with seven neighbours, a split between jobs and
+          people looking for work, the link between growth and jobs, and the structure of the economy. It ends with what that
+          means for policy, and what would have to be measured to be sure.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#trend">See the trend</a>
@@ -142,24 +145,181 @@
       </div>
     </section>
 
-    <section id="next" class="section">
-      <div class="wrap two-col">
-        <div class="prose">
-          <h2 class="subhead-sm" style="margin-top:0">Next: the causes, tested with data</h2>
-          <p>A chart of the trend cannot say why unemployment rose. The next phase tests specific questions, each against
-            public data, and reports what the data can and cannot settle:</p>
-          <ul class="sources">
-            <li>Does unemployment move with diamond exports? (Monthly trade from <a href="../botswana-open-stats/">Botswana Open Stats</a>.)</li>
-            <li>Which sectors added and lost formal jobs? (Statistics Botswana formal employment surveys.)</li>
-            <li>How do firms describe their hiring obstacles? (World Bank Enterprise Survey.)</li>
-            <li>What have comparable countries done that worked, and under what conditions?</li>
-          </ul>
+    <section id="compare" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Phase two · 1. Peers</p>
+          <h2>How Botswana compares with its neighbours</h2>
+          <p class="section-intro">Eight Southern African countries on the same ILO definitions. Read the last column before the
+            first: where most people work for themselves or on farms, open unemployment stays low because few can afford to
+            go without work, so a low rate is not always a strong labour market.</p>
+        </header>
+        <div class="control">
+          <span class="control-label" id="pc-label">Show</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="pc-label" id="pc-view"></div>
         </div>
-        <div class="honesty" style="margin-top:0">
-          <strong>What this page does not claim.</strong> It reports levels and changes from published sources. It does not
-          say what caused them or which policy would work; those are the questions for the next phase, and they need more
-          than a time series to answer.
+        <div class="peers-layout">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th scope="col">Country</th><th scope="col" id="pc-h-rate">Unemployment, <span data-fig="phase2.peers.year">–</span></th><th scope="col" class="num">Change since 2019</th><th scope="col" class="num">Workers with wage jobs</th></tr></thead>
+              <tbody id="pc-rows"></tbody>
+            </table>
+            <p class="demo-finding" id="pc-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="pc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="pc-cap"></svg>
+            <figcaption id="pc-cap"><span class="lk"></span>Botswana <span class="lk grey" style="margin-left:12px"></span>The other seven. Per cent of the labour force, ILO modelled estimates. Hover or tap for values.</figcaption>
+          </figure>
         </div>
+      </div>
+    </section>
+
+    <section id="why" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Phase two · 2. Decomposition</p>
+          <h2>Why it rose: more people looking for work, not fewer jobs</h2>
+          <p class="section-intro">Unemployment is the share of people in the labour force without a job. It can rise because
+            jobs disappear or because more people start looking. Splitting the two: the share of adults with a job, and the share
+            working or looking. Holding the second at its 2019 level shows what unemployment would have been if no extra people
+            had come looking.</p>
+        </header>
+        <div class="demo">
+          <div class="demo-text">
+            <div class="control">
+              <span class="control-label" id="wy-label">Group</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="wy-label" id="wy-view"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="wy-rise-l">Rise, 2019 to 2025</dt><dd id="wy-rise">–</dd></div>
+              <div><dt>From more people looking</dt><dd id="wy-part">–</dd></div>
+              <div><dt>From jobs per person</dt><dd id="wy-jobs">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="wy-finding" aria-live="polite"></p>
+            <p class="note">Recomputed from the ILO's participation and employment ratios, so the rates differ from the published
+              ones by up to 0.2 points.</p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="wy-chart" viewBox="0 0 560 330" role="img" aria-labelledby="wy-cap"></svg>
+            <figcaption id="wy-cap"><span class="lk amber"></span>Working or looking for work <span class="lk" style="margin-left:12px"></span>With a job. Per cent of the group's population.</figcaption>
+          </figure>
+        </div>
+        <div class="honesty"><strong>Read with care.</strong> Most of the jump in people looking for work comes in a single year,
+          2023 (participation 64.6% to 68.3%). That is when new survey results entered the ILO's model, so part of it may be a
+          change in measurement rather than behaviour. I cannot confirm how much; Statistics Botswana's quarterly survey
+          microdata would settle it.</div>
+      </div>
+    </section>
+
+    <section id="growth" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Phase two · 3. Growth and jobs</p>
+          <h2>When Botswana's economy grows, unemployment doesn't move</h2>
+          <p class="section-intro">In most economies, unemployment falls in years of strong growth (Okun's law). Each dot is one
+            year: GDP growth against the change in Botswana's unemployment rate.</p>
+        </header>
+        <div class="demo">
+          <div class="demo-text">
+            <dl class="readout" aria-live="polite">
+              <div><dt>Botswana: change in unemployment per 1% of growth</dt><dd id="gr-bw">–</dd></div>
+              <div><dt>95% range</dt><dd id="gr-ci">–</dd></div>
+              <div><dt>Eight countries together</dt><dd id="gr-panel">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="gr-finding" aria-live="polite"></p>
+            <p class="note">Botswana: 20 years, bootstrap interval from 4,000 resamples. Eight countries: 160 country-years with
+              each country compared with its own average, interval from resampling countries.</p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="gr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="gr-cap"></svg>
+            <figcaption id="gr-cap">GDP growth (%, across) against the change in unemployment (points, up). Hover or tap a dot.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Phase two · 4. Structure</p>
+          <h2>Where the output is, and where the jobs are</h2>
+          <p class="section-intro">Diamond mining, Botswana's biggest earner, is counted in industry, which produces far more of
+            the output than of the jobs. The tables show each sector's
+            share of output against its share of jobs, manufacturing against the neighbours, and unemployment by education.</p>
+        </header>
+        <div class="two-col">
+          <div>
+            <h3 class="subhead-sm">Share of GDP and of jobs, <span data-fig="phase2.structure.year">–</span></h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Sector</th><th scope="col">Share of GDP</th><th scope="col">Share of jobs</th></tr></thead>
+                <tbody id="st-sectors"></tbody>
+              </table>
+            </div>
+            <h3 class="subhead-sm" style="margin-top:28px">Unemployment by education</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Education</th><th scope="col" class="num">2019</th><th scope="col" class="num">2024</th><th scope="col" class="num">Change</th></tr></thead>
+                <tbody id="st-edu"></tbody>
+              </table>
+            </div>
+            <p class="note">Share of youth not in education, employment or training: <span data-fig="phase2.structure.neet_2019" data-fmt="dec1">–</span>% in 2019, <span data-fig="phase2.structure.neet_2024" data-fmt="dec1">–</span>% in 2024.</p>
+          </div>
+          <figure class="demo-chart" style="margin:0">
+            <h3 class="subhead-sm">Manufacturing, % of GDP</h3>
+            <svg id="st-manf" viewBox="0 0 560 330" role="img" aria-labelledby="st-manf-cap"></svg>
+            <figcaption id="st-manf-cap">Latest year (Lesotho 2024). Botswana highlighted. Hover or tap for values.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="policy" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Phase two · What it means</p>
+          <h2>What the evidence suggests for policy</h2>
+          <p class="section-intro">Each point follows from a result above, says what it implies, and says what would have to be
+            measured before anyone could be confident. These are directions for policy, not proven remedies.</p>
+        </header>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <p class="policy-n">1</p>
+            <h3>Absorb new entrants</h3>
+            <p><strong>Evidence:</strong> almost all of the rise since 2019 is more people looking for work, especially young people.</p>
+            <p><strong>Implies:</strong> the test of policy is whether first jobs keep pace with the people entering the labour
+              market: entry-level hiring, apprenticeships and first-job schemes, rather than only protecting existing jobs.</p>
+            <p class="policy-test"><strong>Would settle it:</strong> quarterly survey microdata on who entered the labour force, and evaluations of existing youth programmes.</p>
+          </article>
+          <article class="policy-card">
+            <p class="policy-n">2</p>
+            <h3>Growth needs jobs in it</h3>
+            <p><strong>Evidence:</strong> Botswana's unemployment does not move with GDP growth, and industry is 28% of output but 16% of jobs.</p>
+            <p><strong>Implies:</strong> growth led by diamonds is unlikely by itself to reduce unemployment. Sectors that employ more people
+              per pula of output matter more for jobs than headline growth.</p>
+            <p class="policy-test"><strong>Would settle it:</strong> formal employment by sector from Statistics Botswana, linked to output by sector.</p>
+          </article>
+          <article class="policy-card">
+            <p class="policy-n">3</p>
+            <h3>Manufacturing is the gap</h3>
+            <p><strong>Evidence:</strong> manufacturing is <span data-fig="phase2.structure.manufacturing_gdp" data-fmt="dec1">–</span>% of GDP, the lowest of the eight countries, and down from <span data-fig="phase2.structure.manufacturing_gdp_2005_peak" data-fmt="dec1">–</span>% at its peak.</p>
+            <p><strong>Implies:</strong> manufacturing has shrunk as a share of the economy since its peak, so diversification has
+              not yet built a large, labour-intensive industry. All seven
+              neighbours have manufacturing shares at least half as large again as Botswana's; Eswatini's is about five times as large.</p>
+            <p class="policy-test"><strong>Would settle it:</strong> firm-level data on costs and constraints, such as the World Bank Enterprise Survey.</p>
+          </article>
+          <article class="policy-card">
+            <p class="policy-n">4</p>
+            <h3>Education is not protecting people</h3>
+            <p><strong>Evidence:</strong> unemployment rose at every education level from 2019 to 2024, including among people with tertiary education.</p>
+            <p><strong>Implies:</strong> this suggests the shortage is of jobs more than of qualifications, though which skills employers lack
+              still matters for who gets the jobs that exist.</p>
+            <p class="policy-test"><strong>Would settle it:</strong> graduate tracer studies and employer surveys on hard-to-fill posts.</p>
+          </article>
+        </div>
+        <div class="honesty"><strong>What this page does not claim.</strong> All of this is association in modelled national
+          estimates. It does not prove what caused unemployment to rise, and it does not show that any particular programme
+          works in Botswana; each implication above names the data that would test it.</div>
       </div>
     </section>
 
@@ -172,9 +332,14 @@
               <li><strong>Download.</strong> Four ILO modelled series from the World Bank WDI API, stored as a dated snapshot so
                 the page can be rebuilt offline (<code>python build_data.py --refresh</code> downloads them again).</li>
               <li><strong>Type in.</strong> The Statistics Botswana figures, each with a link to the publication it comes from.</li>
+              <li><strong>Phase two.</strong> Twenty more World Bank and ILO series for Botswana and seven neighbours, stored in
+                <code>data/phase2_snapshot.json</code> and checked against the API by series totals. The decomposition uses
+                unemployment = 1 − employment ratio ÷ participation; the growth test is a least-squares slope with bootstrap
+                intervals (<code>phase2.py</code>).</li>
               <li><strong>Check.</strong> Six automated tests: every year present, every rate a valid percentage, the total
                 always between the rates for women and men (it is their weighted average), youth always above the total, and every
-                quoted figure recomputed.</li>
+                quoted figure recomputed; and seven more for phase two, including that the decomposition adds up and that both
+                snapshots agree on Botswana's rates.</li>
             </ol>
             <p class="note">Snapshot retrieved <span data-fig="source.retrieved">–</span>; the World Bank last updated these series on <span data-fig="source.last_updated_by_source">–</span>.</p>
           </div>
@@ -185,6 +350,12 @@
             <li><a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.MA.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment, male (modelled ILO estimate), Botswana</a></li>
             <li><a href="https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf" target="_blank" rel="noopener">Statistics Botswana: Multi-Topic Household Survey 2024/25, labour brief</a></li>
             <li><a href="https://www.statsbots.org.bw/latest-release?page=7" target="_blank" rel="noopener">Statistics Botswana: latest releases (Quarterly Multi-Topic Survey Q1 2024)</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Labour force participation rate (modelled ILO estimate)</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Employment to population ratio (modelled ILO estimate)</a></li>
+            <li><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BW" target="_blank" rel="noopener">World Bank: GDP growth</a></li>
+            <li><a href="https://data.worldbank.org/indicator/NV.IND.MANF.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Manufacturing, value added (% of GDP)</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.EMP.WORK.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Wage and salaried workers (modelled ILO estimate)</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.UEM.ADVN.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment by level of education</a></li>
           </ul>
         </div>
       </div>

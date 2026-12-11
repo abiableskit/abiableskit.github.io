@@ -18,6 +18,8 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+import phase2
+
 HERE = Path(__file__).parent
 SNAPSHOT = HERE / "data" / "worldbank_snapshot.json"
 FIRST, LAST = 2005, 2025
@@ -69,7 +71,7 @@ def build(snap: dict, s: dict) -> dict:
     return {
         "source": {k: snap[k] for k in ("source", "retrieved", "last_updated_by_source")},
         "urls": {k: snap["indicators"][c]["url"] for k, c in CODES.items()},
-        "series": s, "official": OFFICIAL,
+        "series": s, "official": OFFICIAL, "phase2": phase2.build(),
         "figures": {
             "latest_year": LAST, "total_latest": at("total", LAST), "youth_latest": at("youth", LAST),
             "female_latest": at("female", LAST), "male_latest": at("male", LAST),
