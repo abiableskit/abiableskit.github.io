@@ -216,9 +216,35 @@
     drawExceptions(); drawTruck();
   }
 
+  function ml(d) {
+    const a = d.anomaly, F = a.row_fields, iT = F.indexOf("truck"), iS = F.indexOf("designed_problem"), iF = F.indexOf("top_feature"), iM = F.indexOf("month");
+    const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    $("ml-rank").replaceChildren(...a.truck_ranking.slice(0, 6).map((r, i) => {
+      const tr = document.createElement("tr"), real = r.truck === "T07" || r.truck === "T15";
+      tr.innerHTML = `<td>${i + 1}</td><th scope="row">${r.truck}</th><td class="num">${r.mean_score.toFixed(3)}</td><td>${real ? "Yes" : "No"}</td>`;
+      return tr;
+    }));
+    const update = () => {
+      const top = +$("ml-top").value, k = Math.round(a.rows.length * top / 100), sel = a.rows.slice(0, k);
+      const hit = sel.filter((r) => r[iS]).length, fa = sel.filter((r) => !r[iS]);
+      $("ml-top-out").textContent = `${top}%`;
+      $("ml-n").textContent = `${k}`;
+      $("ml-prec").textContent = k ? `${Math.round(100 * hit / k)}%` : "–";
+      $("ml-rec").textContent = `${hit} of ${a.n_designed}`;
+      const reasons = {};
+      fa.forEach((r) => { const f = a.features[r[iF]]; reasons[f] = (reasons[f] || 0) + 1; });
+      const main = Object.entries(reasons).sort((x, y) => y[1] - x[1])[0];
+      const ex = fa[0] ? `${d.truck_ids[fa[0][iT]]} in ${MON[fa[0][iM]]}` : "";
+      $("ml-finding").textContent = `Flagging the top ${top}% catches ${hit} of the ${a.n_designed} problem truck-months, with ${fa.length} false alarm${fa.length === 1 ? "" : "s"}` +
+        (main ? `, mostly on "${main[0].toLowerCase()}" (e.g. ${ex}).` : ".") + ` Picking truck-months at random would be right ${a.base_rate_pct}% of the time.`;
+    };
+    $("ml-top").addEventListener("input", update);
+    update();
+  }
+
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    start(d);
+    start(d); ml(d);
   }).catch((e) => { $("fl-finding").textContent = "The data could not be loaded."; console.error(e); });
 
 })();

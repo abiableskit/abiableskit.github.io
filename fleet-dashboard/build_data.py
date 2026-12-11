@@ -10,7 +10,9 @@ behave like a real fleet, with three problems designed into it for the dashboard
 Everything else is ordinary random variation. The page must find the designed problems from the numbers alone,
 using the exception rules below, and must not flag trucks that are merely unlucky.
 
-Run:  python build_data.py     (writes data.json and fleet_monthly.csv; standard library only)
+An Isolation Forest (anomaly.py) then checks whether machine learning, with no hand-written rules, finds the same trucks.
+
+Run:  python build_data.py     (writes data.json and fleet_monthly.csv; needs numpy and scikit-learn for the anomaly section)
 """
 from __future__ import annotations
 
@@ -20,6 +22,8 @@ import random
 import statistics
 from calendar import monthrange
 from pathlib import Path
+
+import anomaly
 
 HERE = Path(__file__).parent
 SEED = 2026
@@ -194,6 +198,7 @@ def build(rows: list[dict]) -> dict:
         "rows": [[months.index(r["month"]), TRUCKS.index(r["truck"]), r["days_available"], r["days_worked"], r["km"], r["loaded_km"],
                   r["empty_km"], r["litres"], r["deliveries"], r["on_time"]] for r in rows],
         "truck_ids": TRUCKS, "route_of": ROUTE_OF,
+        "anomaly": anomaly.detect(rows, TRUCKS),
         "figures": {
             "n_trucks": len(TRUCKS), "n_trips": sum(r["trips"] for r in rows), "km": sum(r["km"] for r in rows),
             "n_exceptions": len(exc), "exceptions_cost": sum(e["cost_pula"] or 0 for e in exc),

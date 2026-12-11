@@ -149,6 +149,39 @@
     $("ms-load").addEventListener("input", update);
   }
 
+  function forecastPanel(d) {
+    const fc = d.freight.forecast, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const lab = (m) => `${MON[+m.slice(5) - 1]} ${m.slice(2, 4)}`;
+    const H = Object.keys(fc.horizons).map((h) => ({ value: h, label: `${h}` }));
+    const recent = fc.recent, path = fc.path, n = recent.length;
+    const labels = recent.map((r) => lab(r.month)).concat(path.map((p) => lab(p.month)));
+    const actual = recent.map((r) => r.freight).concat(path.map(() => null));
+    const pad = (k) => recent.map((r, i) => (i === n - 1 ? r.freight : null)).concat(path.map((p) => p[k]));
+    const show = (i) => {
+      const cap = $("fc-finding").dataset.base;
+      if (i < n) $("fc-finding").textContent = `${labels[i]}: freight P${recent[i].freight.toFixed(0)} m. ` + cap;
+      else { const p = path[i - n]; $("fc-finding").textContent = `${labels[i]}: forecast P${p.forecast.toFixed(0)} m (80% range P${p.lo.toFixed(0)}–${p.hi.toFixed(0)} m, ${p.method.toLowerCase()}). ` + cap; }
+    };
+    C.segmented($("fc-h"), H, "1", (h) => {
+      const r = fc.horizons[h];
+      $("fc-rows").replaceChildren(...Object.entries(r.methods).map(([k, m]) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<th scope="row"></th><td class="num">${m.selection_mae.toFixed(1)}</td><td class="num">${m.test_mae.toFixed(1)}</td>`;
+        tr.firstChild.textContent = k + (k === r.chosen ? " (chosen)" : "");
+        if (k === r.chosen) tr.style.fontWeight = "600";
+        return tr;
+      }));
+      const ml = r.chosen !== r.best_baseline;
+      const base = ml
+        ? `${h} month${h === "1" ? "" : "s"} ahead, ${r.chosen.toLowerCase()} was best when chosen, but on the test it was ${r.gain_vs_baseline >= 0 ? "better" : "worse"} than the ${r.best_baseline.toLowerCase()} by P${Math.abs(r.gain_vs_baseline).toFixed(1)} m a month on average (95% range ${r.gain_ci[0]} to +${r.gain_ci[1]}), so it has no proven edge.`
+        : `${h} months ahead, the simple ${r.chosen.toLowerCase()} was best when chosen, so no model was used.`;
+      $("fc-finding").dataset.base = base + " The monthly freight bill moves mostly at random around its level.";
+      $("fc-finding").textContent = $("fc-finding").dataset.base;
+    });
+    C.lines($("fc-chart"), [{ cls: "s-grey", values: pad("lo") }, { cls: "s-grey", values: pad("hi") }, { cls: "s-navy", values: actual }, { cls: "s-blue", values: pad("forecast") }],
+      { labels, fmt: (v) => v.toFixed(0), axisFmt: (v) => v.toFixed(0), tickEvery: 6, onHover: show, onLeave: () => ($("fc-finding").textContent = $("fc-finding").dataset.base) });
+  }
+
   function whatif(d) {
     const imp = d.comtrade.imports, fy = d.freight.years.filter((r) => r.months === 12);
     // Pula per dollar implied by the two sources for each year both cover: Statistics Botswana's CIF total ÷ Comtrade's.
@@ -184,6 +217,6 @@
 
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    partner(d); measure(d); borders(d); costPerTonne(d); freight(d); whatif(d);
+    partner(d); measure(d); borders(d); costPerTonne(d); freight(d); forecastPanel(d); whatif(d);
   }).catch(() => { $("pa-finding").textContent = "The data could not be loaded."; });
 })();

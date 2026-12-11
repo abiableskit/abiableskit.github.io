@@ -201,7 +201,301 @@
   ],
   "first_month": "2012-01",
   "last_month": "2026-09",
-  "max_cif_gap": 0.1
+  "max_cif_gap": 0.1,
+  "forecast": {
+   "horizons": {
+    "1": {
+     "methods": {
+      "Same month last year": {
+       "selection_mae": 40.5,
+       "test_mae": 42.9,
+       "n_test": 57
+      },
+      "Average of last 12 months": {
+       "selection_mae": 28.7,
+       "test_mae": 31.4,
+       "n_test": 57
+      },
+      "Ridge regression": {
+       "selection_mae": 24.7,
+       "test_mae": 32.3,
+       "n_test": 57
+      },
+      "Gradient boosting": {
+       "selection_mae": 27.8,
+       "test_mae": 32.9,
+       "n_test": 57
+      }
+     },
+     "chosen": "Ridge regression",
+     "best_baseline": "Average of last 12 months",
+     "gain_vs_baseline": -0.9,
+     "gain_ci": [
+      -5.3,
+      5.6
+     ],
+     "band80": 39.9
+    },
+    "3": {
+     "methods": {
+      "Same month last year": {
+       "selection_mae": 40.5,
+       "test_mae": 42.9,
+       "n_test": 57
+      },
+      "Average of last 12 months": {
+       "selection_mae": 32.1,
+       "test_mae": 33.9,
+       "n_test": 57
+      },
+      "Ridge regression": {
+       "selection_mae": 30.0,
+       "test_mae": 35.6,
+       "n_test": 57
+      },
+      "Gradient boosting": {
+       "selection_mae": 36.9,
+       "test_mae": 35.3,
+       "n_test": 57
+      }
+     },
+     "chosen": "Ridge regression",
+     "best_baseline": "Average of last 12 months",
+     "gain_vs_baseline": -1.7,
+     "gain_ci": [
+      -7.4,
+      3.8
+     ],
+     "band80": 49.5
+    },
+    "6": {
+     "methods": {
+      "Same month last year": {
+       "selection_mae": 40.5,
+       "test_mae": 42.9,
+       "n_test": 57
+      },
+      "Average of last 12 months": {
+       "selection_mae": 37.7,
+       "test_mae": 36.1,
+       "n_test": 57
+      },
+      "Ridge regression": {
+       "selection_mae": 38.6,
+       "test_mae": 46.2,
+       "n_test": 57
+      },
+      "Gradient boosting": {
+       "selection_mae": 44.3,
+       "test_mae": 39.4,
+       "n_test": 57
+      }
+     },
+     "chosen": "Average of last 12 months",
+     "best_baseline": "Average of last 12 months",
+     "gain_vs_baseline": 0.0,
+     "gain_ci": [
+      0.0,
+      0.0
+     ],
+     "band80": 52.3
+    }
+   },
+   "path": [
+    {
+     "month": "2026-10",
+     "forecast": 378.2,
+     "lo": 338.3,
+     "hi": 418.1,
+     "method": "Ridge regression"
+    },
+    {
+     "month": "2026-11",
+     "forecast": 373.6,
+     "lo": 333.7,
+     "hi": 413.5,
+     "method": "Ridge regression"
+    },
+    {
+     "month": "2026-12",
+     "forecast": 352.3,
+     "lo": 302.8,
+     "hi": 401.8,
+     "method": "Ridge regression"
+    },
+    {
+     "month": "2027-01",
+     "forecast": 337.2,
+     "lo": 287.7,
+     "hi": 386.7,
+     "method": "Ridge regression"
+    },
+    {
+     "month": "2027-02",
+     "forecast": 342.5,
+     "lo": 290.2,
+     "hi": 394.8,
+     "method": "Average of last 12 months"
+    },
+    {
+     "month": "2027-03",
+     "forecast": 342.5,
+     "lo": 290.2,
+     "hi": 394.8,
+     "method": "Average of last 12 months"
+    }
+   ],
+   "average_line": 342.5,
+   "recent": [
+    {
+     "month": "2023-10",
+     "freight": 354.8
+    },
+    {
+     "month": "2023-11",
+     "freight": 370.9
+    },
+    {
+     "month": "2023-12",
+     "freight": 295.4
+    },
+    {
+     "month": "2024-01",
+     "freight": 318.1
+    },
+    {
+     "month": "2024-02",
+     "freight": 331.5
+    },
+    {
+     "month": "2024-03",
+     "freight": 301.8
+    },
+    {
+     "month": "2024-04",
+     "freight": 382.9
+    },
+    {
+     "month": "2024-05",
+     "freight": 345.1
+    },
+    {
+     "month": "2024-06",
+     "freight": 337.1
+    },
+    {
+     "month": "2024-07",
+     "freight": 355.6
+    },
+    {
+     "month": "2024-08",
+     "freight": 381.4
+    },
+    {
+     "month": "2024-09",
+     "freight": 339.6
+    },
+    {
+     "month": "2024-10",
+     "freight": 401.4
+    },
+    {
+     "month": "2024-11",
+     "freight": 418.4
+    },
+    {
+     "month": "2024-12",
+     "freight": 358.4
+    },
+    {
+     "month": "2025-01",
+     "freight": 355.3
+    },
+    {
+     "month": "2025-02",
+     "freight": 349.7
+    },
+    {
+     "month": "2025-03",
+     "freight": 360.0
+    },
+    {
+     "month": "2025-04",
+     "freight": 360.3
+    },
+    {
+     "month": "2025-05",
+     "freight": 362.1
+    },
+    {
+     "month": "2025-06",
+     "freight": 329.0
+    },
+    {
+     "month": "2025-07",
+     "freight": 316.8
+    },
+    {
+     "month": "2025-08",
+     "freight": 352.4
+    },
+    {
+     "month": "2025-09",
+     "freight": 347.2
+    },
+    {
+     "month": "2025-10",
+     "freight": 381.9
+    },
+    {
+     "month": "2025-11",
+     "freight": 367.3
+    },
+    {
+     "month": "2025-12",
+     "freight": 319.4
+    },
+    {
+     "month": "2026-01",
+     "freight": 335.7
+    },
+    {
+     "month": "2026-02",
+     "freight": 285.8
+    },
+    {
+     "month": "2026-03",
+     "freight": 216.7
+    },
+    {
+     "month": "2026-04",
+     "freight": 404.6
+    },
+    {
+     "month": "2026-05",
+     "freight": 362.1
+    },
+    {
+     "month": "2026-06",
+     "freight": 366.0
+    },
+    {
+     "month": "2026-07",
+     "freight": 370.8
+    },
+    {
+     "month": "2026-08",
+     "freight": 358.5
+    },
+    {
+     "month": "2026-09",
+     "freight": 341.6
+    }
+   ],
+   "select_years": "2017-2021",
+   "test_from": "2022-01",
+   "last_month": "2026-09"
+  }
  },
  "corridor": {
   "year": 2023,

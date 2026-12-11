@@ -60,3 +60,15 @@ def test_consecutive_months():
     assert b.consecutive(["2026-01", "2026-02", "2026-04"]) == 2
     assert b.consecutive(["2026-12", "2027-01"]) == 2
     assert b.consecutive([]) == 0
+
+
+def test_anomaly_detector_never_sees_the_answers():
+    import inspect, anomaly
+    src = inspect.getsource(anomaly.IsolationForest.fit)  # unsupervised: fit takes no labels
+    assert "y=None" in src.replace(" ", "")
+
+
+def test_anomaly_ranking_beats_chance_and_finds_both_trucks_first():
+    a = b.build(b.simulate())["anomaly"]
+    assert a["average_precision"] > 3 * a["base_rate_pct"] / 100
+    assert {r["truck"] for r in a["truck_ranking"][:2]} == {"T07", "T15"}

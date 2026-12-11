@@ -17,7 +17,9 @@ Measuring the corridor itself uses two more sources:
   * SAAFF's weekly Cargo Movement Update (data/border_posts.json): heavy goods vehicles per day and border times at
     the four main Botswana–South Africa border posts.
 
-Run:  python build_data.py     (standard library only; reads ../botswana-open-stats/trade_monthly.csv)
+forecast.py tests whether machine-learning models forecast the monthly freight bill better than simple rules.
+
+Run:  python build_data.py     (reads ../botswana-open-stats/trade_monthly.csv; needs numpy and scikit-learn for the forecast)
 """
 from __future__ import annotations
 
@@ -26,6 +28,8 @@ import json
 from datetime import date
 from collections import defaultdict
 from pathlib import Path
+
+import forecast
 
 HERE = Path(__file__).parent
 TRADE_CSV = HERE.parent / "botswana-open-stats" / "trade_monthly.csv"
@@ -77,7 +81,9 @@ def freight() -> dict:
                      "freight_share_pct": round(100 * d["freight"] / d["imports_cif"], 2)})
     monthly_check = max(abs(latest[(m, "imports_cif")][1] - latest[(m, "imports_fob")][1] - latest[(m, "freight")][1]
                             - latest[(m, "insurance")][1]) for m in months)
-    return {"years": rows, "first_month": months[0], "last_month": months[-1], "max_cif_gap": round(monthly_check, 3)}
+    fc = forecast.run(months, [latest[(m, "freight")][1] for m in months], [latest[(m, "imports_fob")][1] for m in months])
+    return {"years": rows, "first_month": months[0], "last_month": months[-1], "max_cif_gap": round(monthly_check, 3),
+            "forecast": fc}
 
 
 SA_YEAR = 2023

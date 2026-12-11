@@ -266,6 +266,32 @@
           </div>
         </article>
 
+        <article class="demo" aria-labelledby="fc-title">
+          <div class="demo-text">
+            <h3 id="fc-title">Can machine learning forecast the freight bill?</h3>
+            <p>I tested ridge regression and gradient boosting (scikit-learn) against two simple rules: the same month last year, and the
+              average of the last 12 months. Every forecast uses only months published by then; the method for each horizon was chosen on
+              forecasts for 2017 to 2021, then scored once on January 2022 onward.</p>
+            <div class="control">
+              <span class="control-label" id="fc-label">Months ahead</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="fc-label" id="fc-h"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="rules">
+                <thead><tr><th scope="col">Method</th><th scope="col" class="num">Error, chosen on</th><th scope="col" class="num">Error, test</th></tr></thead>
+                <tbody id="fc-rows"></tbody>
+              </table>
+            </div>
+            <p class="note">Average error in pula millions a month (lower is better).</p>
+            <p class="demo-finding" id="fc-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fc-cap"></svg>
+            <figcaption id="fc-cap"><span class="lk"></span>Freight bill <span class="lk blue" style="margin-left:12px"></span>Forecast
+              <span class="lk grey" style="margin-left:12px"></span>80% range. Pula millions a month. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+
         <div class="skills recs">
           <div><h3>The size of the market</h3><ul><li>P<strong data-fig="figures.freight_total_bn" data-fmt="dec1">–</strong> bn paid in freight on imports over <span data-fig="figures.freight_years">–</span> full years</li></ul></div>
           <div><h3>A rising share</h3><ul><li>Freight took <span data-fig="figures.freight_share_latest" data-fmt="pct">–</span> of the import bill in <span data-fig="figures.freight_latest_year">–</span>, up from about <span data-fig="figures.freight_share_2019_2021" data-fmt="pct">–</span></li></ul></div>
@@ -296,9 +322,12 @@
                 assumption you set; the page does not claim a measured figure.</li>
               <li><strong>Freight.</strong> The monthly trade series from Botswana Open Stats, taking the latest revision of each
                 month, summed into years.</li>
-              <li><strong>Check.</strong> Thirteen automated tests, including that import value at the border equals goods plus
+              <li><strong>Forecast.</strong> Ridge regression and gradient boosting (scikit-learn) on lagged freight and import values
+                against two simple rules, refit every month on data published by then, chosen on 2017–2021 and scored once on 2022
+                onward; the gain gets a 95% interval from a moving-block bootstrap.</li>
+              <li><strong>Check.</strong> Fifteen automated tests, including that import value at the border equals goods plus
                 freight plus insurance in every month, and that Comtrade's dollar totals and Statistics Botswana's pula totals
-                roughly agree, and that South Africa's export records match Botswana's import records for the same trade.</li>
+                roughly agree, and that South Africa's export records match Botswana's import records for the same trade, and that forecasts never see future months.</li>
             </ol>
           </div>
           <ul class="sources">

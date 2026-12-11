@@ -10,7 +10,9 @@ One problem is designed in for the dashboard to find: from March 2026 the lender
 Cash loans, so more risky borrowers got through. The book still looks fine for months, because new loans have not had
 time to go bad. The vintage view and the early-warning rule should catch it long before PAR30 does.
 
-Run:  python build_data.py     (writes data.json and loans.csv; standard library only)
+A credit-scoring model (scoring.py) then asks whether the risky applicants could have been spotted at application.
+
+Run:  python build_data.py     (writes data.json and loans.csv; needs numpy and scikit-learn for the scoring section)
 """
 from __future__ import annotations
 
@@ -18,6 +20,8 @@ import csv
 import json
 import random
 from pathlib import Path
+
+import scoring
 
 HERE = Path(__file__).parent
 SEED = 7
@@ -210,6 +214,7 @@ def build(loans, events) -> dict:
         "assumptions": {"flat_rate_per_month_pct": FLAT_RATE_PER_MONTH * 100, "operating_cost_per_month": OPERATING_COST_PER_MONTH,
                         "write_off_after_missed": WRITE_OFF_AFTER_MISSED},
         "months": MONTHS,
+        "scoring": scoring.score(loans, MONTHS, RELAXED_FROM),
         "book": book, "products": prod, "vintages": vint, "fpd": fpd, "fpd_alarm": alarm, "early_warning": early_warning(loans, events),
         "figures": {
             "n_loans": len(loans), "issued_amount": issued_amount,

@@ -81,3 +81,20 @@ def test_freight_per_tonne_is_the_allocation_over_tonnes():
     for y in DATA["corridor"]["years"]:
         assert abs(y["freight_per_tonne_pula"] - y["za_freight_pula_m"] * 1e6 / y["tonnes"]) < 1
         assert 80 < y["mirror_match_pct"] < 115, y
+
+
+def test_forecast_features_never_see_the_future():
+    import numpy as np, forecast
+    fr, fob = np.arange(60, dtype=float), np.arange(60, dtype=float)
+    t = 40
+    for h in forecast.HORIZONS:
+        a = forecast._features(fr, fob, t, h)
+        fr2, fob2 = fr.copy(), fob.copy()
+        fr2[t + 1:] = -999; fob2[t + 1:] = -999
+        assert a == forecast._features(fr2, fob2, t, h)
+
+
+def test_forecast_method_chosen_before_the_test():
+    fc = DATA["freight"]["forecast"]
+    for h, r in fc["horizons"].items():
+        assert r["chosen"] == min(r["methods"], key=lambda k: r["methods"][k]["selection_mae"])

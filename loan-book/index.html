@@ -187,6 +187,66 @@
       </div>
     </section>
 
+    <section id="scoring" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Prediction · Machine learning credit score</p>
+          <h2>Could the risky applicants have been spotted at application?</h2>
+          <p class="section-intro">The alarm above finds a bad batch after the loans are made. A credit score tries to stop them
+            before. Each simulated loan has the details a microlender usually collects: income, existing debt repayments, months
+            with the current employer and earlier loans repaid. I trained on 2025 loans, chose the model on 2025 alone, then scored
+            it once on <span data-fig="scoring.n_test" data-fmt="int">–</span> loans issued in 2026, including the months after
+            the checks were relaxed.</p>
+        </header>
+
+        <article class="demo" aria-labelledby="sc-title">
+          <div class="demo-text">
+            <h3 id="sc-title">Set the approval cut-off</h3>
+            <p>Every 2026 applicant gets a score from 0 (riskiest) to 1000 (safest), by rank: a cut-off of 200 declines the riskiest fifth. Approve everyone above the cut-off and see
+              who you would have turned away. Profit counts the flat interest on each good loan and loses
+              <span id="sc-lgd">50%</span> of the amount on each bad one (an assumption).</p>
+            <div class="slider-row"><label for="sc-cut">Approve scores of at least: <output id="sc-cut-out">0</output></label>
+              <input type="range" id="sc-cut" min="0" max="900" step="10" value="0"></div>
+            <div class="control">
+              <span class="control-label" id="sc-label">Loans</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="sc-label" id="sc-set"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Approved</dt><dd id="sc-appr">–</dd></div>
+              <div><dt>Bad rate, approved</dt><dd id="sc-bad">–</dd></div>
+              <div><dt>Profit change</dt><dd id="sc-profit">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="sc-finding" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table class="rules">
+                <caption class="subhead-sm" style="text-align:left">How well each method ranks applicants (ROC AUC: 0.5 = guessing, 1 = perfect)</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col" class="num">Chosen on 2025</th><th scope="col" class="num">Tested on 2026</th><th scope="col" class="num">95% range</th></tr></thead>
+                <tbody id="sc-models"></tbody>
+              </table>
+            </div>
+            <h3 class="subhead-sm">What pushes the score (logistic regression)</h3>
+            <div class="table-wrap">
+              <table class="rules">
+                <thead><tr><th scope="col">Application detail</th><th scope="col">Effect on risk</th></tr></thead>
+                <tbody id="sc-drivers"></tbody>
+              </table>
+            </div>
+            <p class="note">Weights are on standardised inputs and overlap: amount, income and the instalment's share of income move
+              together, so read the direction of the larger ones, not the exact size.</p>
+          </div>
+        </article>
+
+        <div class="honesty">
+          <strong>Read with care.</strong> The application details were simulated from each borrower's hidden risk, so a high
+          score here proves the method (train on the past, choose before testing, test once on later loans), not that these
+          details predict default this well for a real lender. A real scorecard would be built on the lender's own history, checked
+          for fairness across groups, and must follow NBFIRA's rules.
+        </div>
+      </div>
+    </section>
+
     <section id="method" class="section">
       <div class="wrap two-col">
         <div class="method prose">
@@ -198,8 +258,10 @@
               missed instalments (about 120 days).</li>
             <li><strong>Measure.</strong> Month-end balance, PAR30, collections and write-offs for each product and the whole
               book; first-instalment misses and 60-day arrears by month of issue.</li>
-            <li><strong>Test.</strong> Nine automated checks: no payment before a loan starts or after it closes, repaid loans
-              are paid in full, both alarm rules find the designed change, and the rule stays quiet on Payroll loans.</li>
+            <li><strong>Score.</strong> Logistic regression and gradient boosting (scikit-learn) against an affordability rule,
+              trained on 2025 loans, chosen by 5-fold cross-validation on 2025, scored once on 2026 loans.</li>
+            <li><strong>Test.</strong> Twelve automated checks: no payment before a loan starts or after it closes, repaid loans
+              are paid in full, both alarm rules find the designed change, the rule stays quiet on Payroll loans, and the score is tested only on loans after its training period.</li>
           </ol>
         </div>
         <div>

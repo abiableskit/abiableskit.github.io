@@ -179,6 +179,47 @@
       </div>
     </section>
 
+    <section id="ml" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Machine learning · A second opinion</p>
+          <h2>Would an anomaly detector, with no rules, find the same trucks?</h2>
+          <p class="section-intro">The rules above were written by hand. An Isolation Forest (scikit-learn) gets no rules and no
+            answers: it sees each truck-month compared with the other trucks on its route that month, and scores how unusual it
+            is. Because the data is simulated, the real problems are known (T07 from July, T15 all year: <span data-fig="anomaly.n_designed">–</span>
+            of 288 truck-months), so the detector can be marked honestly.</p>
+        </header>
+        <article class="demo" aria-labelledby="ml-title">
+          <div class="demo-text">
+            <h3 id="ml-title">Flag the most unusual truck-months</h3>
+            <div class="slider-row"><label for="ml-top">Flag the top: <output id="ml-top-out">5%</output></label>
+              <input type="range" id="ml-top" min="1" max="25" step="1" value="5"></div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Truck-months flagged</dt><dd id="ml-n">–</dd></div>
+              <div><dt>Real problems among them</dt><dd id="ml-prec">–</dd></div>
+              <div><dt>Real problems found</dt><dd id="ml-rec">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="ml-finding" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table class="rules">
+                <caption class="subhead-sm" style="text-align:left">Trucks ranked by how unusual they were on average over the year</caption>
+                <thead><tr><th scope="col">Rank</th><th scope="col">Truck</th><th scope="col" class="num">Average score</th><th scope="col">Designed problem?</th></tr></thead>
+                <tbody id="ml-rank"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+        <div class="skills recs">
+          <div><h3>Month by month, noisy</h3><ul><li>Single truck-months raise many false alarms: a few loads more or less moves the empty-km share a lot</li></ul></div>
+          <div><h3>Over the year, right</h3><ul><li>Averaged per truck, the detector ranks T15 and T07 first, the same two trucks the rules flagged</li></ul></div>
+          <div><h3>Blind to routes</h3><ul><li>It compares trucks with their own route, so it cannot see that all of Route C runs empty; only a fleet-wide rule does</li></ul></div>
+          <div><h3>So use both</h3><ul><li>Rules for problems you know about; the detector as a net for odd behaviour nobody wrote a rule for</li></ul></div>
+        </div>
+      </div>
+    </section>
+
     <section id="method" class="section">
       <div class="wrap two-col">
         <div class="method prose">
@@ -192,8 +233,10 @@
               below 70%; empty running above 40%; on time below 85%.</li>
             <li><strong>Price it.</strong> Extra diesel against the truck's own earlier rate; revenue lost against the fleet's
               normal utilisation; extra margin if one in four empty returns found a load.</li>
-            <li><strong>Test.</strong> <span data-fig="figures.n_tests">10</span> automated checks confirm the numbers add up and
-              that the rules catch the designed problems and flag no other truck.</li>
+            <li><strong>Second opinion.</strong> An Isolation Forest (scikit-learn, unsupervised) scores every truck-month against
+              its route; the designed problems are used only to mark it, never to train it.</li>
+            <li><strong>Test.</strong> 12 automated checks confirm the numbers add up,
+              that the rules catch the designed problems and flag no other truck, and that the detector is never shown the answers.</li>
           </ol>
         </div>
         <div>

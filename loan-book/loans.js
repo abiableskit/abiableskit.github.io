@@ -93,9 +93,49 @@
     update();
   }
 
+  function scoring(d) {
+    const sc = d.scoring, F = sc.row_fields, idx = (k) => F.indexOf(k), lgd = sc.loss_given_bad, rate = sc.flat_rate_per_month;
+    const num = (v) => Math.round(v).toLocaleString("en-GB");
+    $("sc-lgd").textContent = `${Math.round(lgd * 100)}%`;
+    $("sc-models").replaceChildren(...Object.entries(sc.results).map(([k, r]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<th scope="row"></th><td class="num">${r.selection_auc.toFixed(2)}</td><td class="num">${r.test_auc.toFixed(2)}</td><td class="num">${r.test_auc_ci[0].toFixed(2)}–${r.test_auc_ci[1].toFixed(2)}</td>`;
+      tr.firstChild.textContent = k + (k === sc.chosen ? " (chosen)" : "");
+      if (k === sc.chosen) tr.style.fontWeight = "600";
+      return tr;
+    }));
+    $("sc-drivers").replaceChildren(...sc.drivers.map((x) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<th scope="row"></th><td>${x.weight > 0 ? "raises" : "lowers"} risk${Math.abs(x.weight) >= 0.5 ? " (strong)" : ""}</td>`;
+      tr.firstChild.textContent = x.feature; return tr;
+    }));
+    const SETS = [{ value: "all", label: "All 2026 loans" }, { value: "after", label: "After checks relaxed" }, { value: "cash", label: "Cash loans" }];
+    let set = "all";
+    const profit = (r) => (r[idx("bad")] ? -lgd * r[idx("amount")] : rate * r[idx("term")] * r[idx("amount")]);
+    const update = () => {
+      const cut = +$("sc-cut").value;
+      $("sc-cut-out").textContent = cut;
+      const rows = sc.rows.filter((r) => set === "all" || (set === "after" ? r[idx("after_relaxed")] : r[idx("cash")]));
+      const appr = rows.filter((r) => r[idx("score")] >= cut), declined = rows.filter((r) => r[idx("score")] < cut);
+      const bad = (g) => g.reduce((a, r) => a + r[idx("bad")], 0);
+      const p0 = rows.reduce((a, r) => a + profit(r), 0), p1 = appr.reduce((a, r) => a + profit(r), 0);
+      $("sc-appr").textContent = `${(100 * appr.length / rows.length).toFixed(0)}%`;
+      $("sc-bad").textContent = appr.length ? `${(100 * bad(appr) / appr.length).toFixed(1)}%` : "–";
+      $("sc-profit").textContent = `${p1 - p0 >= 0 ? "+" : "−"}P${num(Math.abs(p1 - p0))}`;
+      $("sc-finding").textContent = cut === 0
+        ? `Approving everyone: ${num(rows.length)} loans, ${bad(rows)} went bad (${(100 * bad(rows) / rows.length).toFixed(1)}%). Move the cut-off to see the trade-off.` +
+          (set === "all" ? ` Looking back, the most profitable cut-off on these loans was ${sc.best_cut.cut}: it declines ${sc.best_cut.declined} applicants, ${sc.best_cut.bad_declined} of the ${sc.best_cut.bad_total} bad ones, and adds about P${num(sc.best_cut.profit_gain)}. Push it higher and good customers lost cost more than bad loans saved.` : "")
+        : `A cut-off of ${cut} turns away ${num(declined.length)} applicants: ${bad(declined)} of the ${bad(rows)} bad loans and ${num(declined.length - bad(declined))} good ones. ` +
+          `Bad rate among approved loans: ${appr.length ? (100 * bad(appr) / appr.length).toFixed(1) : "–"}%, against ${(100 * bad(rows) / rows.length).toFixed(1)}% with no cut-off. ` +
+          `Estimated profit ${p1 >= p0 ? "rises" : "falls"} by P${num(Math.abs(p1 - p0))}.`;
+    };
+    $("sc-cut").addEventListener("input", update);
+    C.segmented($("sc-set"), SETS, "all", (v) => { set = v; update(); });
+  }
+
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
     document.querySelectorAll('[data-fig="figures.fpd_alarm_known"], [data-fig="figures.par30_alarm"]').forEach((n) => (n.textContent = long(n.textContent)));
-    book(d); warning(d);
+    book(d); warning(d); scoring(d);
   }).catch(() => { $("bk-finding").textContent = "The data could not be loaded."; });
 })();

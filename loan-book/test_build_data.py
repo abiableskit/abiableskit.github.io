@@ -58,3 +58,20 @@ def test_no_alarm_on_payroll():
 def test_missing_first_instalment_is_an_early_warning():
     ew = DATA["early_warning"]
     assert ew["write_off_if_missed_first"] > 5 * ew["write_off_if_paid_first"]
+
+
+def test_scoring_tested_only_on_later_loans():
+    sc = DATA["scoring"]
+    assert sc["n_train"] > 0 and sc["n_test"] > 0
+    assert "2026-01" in sc["method"]
+
+
+def test_chosen_model_was_picked_on_2025_alone():
+    sc = DATA["scoring"]
+    assert sc["chosen"] == max(sc["results"], key=lambda k: sc["results"][k]["selection_auc"])
+
+
+def test_score_ranks_better_than_guessing():
+    sc = DATA["scoring"]
+    lo, hi = sc["results"][sc["chosen"]]["test_auc_ci"]
+    assert lo > 0.5 and lo <= sc["results"][sc["chosen"]]["test_auc"] <= hi
