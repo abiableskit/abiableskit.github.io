@@ -14,3 +14,4 @@ tools/
 **/external/
 requirements.txt
 powerbi-loan-book/
+.github/

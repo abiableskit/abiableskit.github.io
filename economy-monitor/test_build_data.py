@@ -1,3 +1,5 @@
+import json
+
 import build_data as B
 
 D = B.build()
@@ -9,8 +11,10 @@ def test_ten_indicator_tiles():
 
 
 def test_matches_open_stats_figures():
-    assert I["inflation"]["latest"] == 7.6 and I["inflation"]["latest_period"] == "2026-10"
-    assert I["transport"]["latest"] == 3.9
+    d = json.loads((B.OS / "data.json").read_text())
+    assert I["inflation"]["latest"] == round(d["series"]["all_items"]["inflation"][-1], 1)
+    assert I["inflation"]["latest_period"] == d["months"][-1]
+    assert I["transport"]["latest"] == round(d["groups"]["bands"]["transport"][-1], 1)
 
 
 def test_rolling_needs_full_window():

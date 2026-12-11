@@ -1,0 +1,42 @@
+name: refresh-economy-monitor
+
+# Rebuilds the Open Stats page and the Economy Monitor from the series that the
+# botswana-open-stats pipeline publishes each week, then commits any change.
+on:
+  schedule:
+    - cron: "17 5 * * 2"   # Tuesdays 07:17 Gaborone time, the day after the pipeline's weekly run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: abiableskit/botswana-open-stats
+          path: _pipeline
+          sparse-checkout: published/series
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib numpy pytest
+      - name: Rebuild Open Stats page data
+        run: cd botswana-open-stats && python build_data.py ../_pipeline/published/series
+      - name: Rebuild the monitor and test it
+        run: |
+          cd economy-monitor
+          python build_data.py
+          python -m pytest -q
+      - name: Commit if anything changed
+        run: |
+          rm -rf _pipeline
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A botswana-open-stats economy-monitor assets/open-stats.png
+          git diff --cached --quiet || git commit -m "Refresh Open Stats and the Economy Monitor ($(date -u +%Y-%m-%d))"
+          git push
