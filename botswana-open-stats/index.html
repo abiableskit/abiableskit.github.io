@@ -134,10 +134,10 @@
         <div class="wrap">
           <h2 class="kf-title">At a glance</h2>
           <dl class="kf-grid">
-            <div><dd id="kf-releases">–</dd><dt>Monthly CPI releases parsed from PDF</dt></div>
-            <div><dd id="kf-span">–</dd><dt>Years covered, <span data-fig="p.first_month" data-fmt="month">–</span> to <span data-fig="p.last_month" data-fmt="month">–</span></dt></div>
-            <div><dd id="kf-cells">–</dd><dt>Values compared with the agency's own Excel tables</dt></div>
-            <div><dd id="kf-mismatch">–</dd><dt>Mismatches with those spreadsheets</dt></div>
+            <div><dd id="kf-releases" data-pre>171</dd><dt>Monthly CPI releases parsed from PDF</dt></div>
+            <div><dd id="kf-span" data-pre>2009–2026</dd><dt>Years covered, <span data-fig="p.first_month" data-fmt="month">January 2009</span> to <span data-fig="p.last_month" data-fmt="month">October 2026</span></dt></div>
+            <div><dd id="kf-cells" data-pre>11,170</dd><dt>Values compared with the agency's own Excel tables</dt></div>
+            <div><dd id="kf-mismatch" data-pre>0</dd><dt>Mismatches with those spreadsheets</dt></div>
           </dl>
         </div>
       </div>
@@ -161,9 +161,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="cpi-label" id="cpi-measure"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt data-fig="f.latest_month" data-fmt="month">Latest</dt><dd id="cpi-latest">–</dd></div>
-              <div><dt>A year earlier</dt><dd id="cpi-yago">–</dd></div>
-              <div><dt id="cpi-peak-l">Highest</dt><dd id="cpi-peak">–</dd></div>
+              <div><dt data-fig="f.latest_month" data-fmt="month">October 2026</dt><dd id="cpi-latest" data-pre>7.6%</dd></div>
+              <div><dt>A year earlier</dt><dd id="cpi-yago" data-pre>3.9%</dd></div>
+              <div><dt id="cpi-peak-l">Highest</dt><dd id="cpi-peak" data-pre>14.6%</dd></div>
             </dl>
             <p class="demo-finding" id="cpi-finding" aria-live="polite"></p>
           </div>
@@ -180,23 +180,23 @@
           <div>
             <h3>2026: a price shock</h3>
             <ul>
-              <li>The all-items index rose <strong><span data-fig="f.jump_pct">–</span>%</strong> in a single month,
-                <span data-fig="f.jump_month" data-fmt="month">–</span> (<span data-fig="f.jump_from">–</span> to <span data-fig="f.jump_to">–</span>), the largest monthly move in the series</li>
-              <li>Inflation peaked at <strong><span data-fig="f.peak_inflation" data-fmt="pct">–</span></strong> in <span data-fig="f.peak_month" data-fmt="month">–</span></li>
+              <li>The all-items index rose <strong><span data-fig="f.jump_pct">6.7</span>%</strong> in a single month,
+                <span data-fig="f.jump_month" data-fmt="month">April 2026</span> (<span data-fig="f.jump_from">141.4</span> to <span data-fig="f.jump_to">150.9</span>), the largest monthly move in the series</li>
+              <li>Inflation peaked at <strong><span data-fig="f.peak_inflation" data-fmt="pct">14.6%</span></strong> in <span data-fig="f.peak_month" data-fmt="month">August 2022</span></li>
             </ul>
           </div>
           <div>
             <h3>Imported prices rose most</h3>
             <ul>
-              <li>Imported tradeables peaked at <strong><span data-fig="f.imported_peak" data-fmt="pct">–</span></strong> (<span data-fig="f.imported_peak_month" data-fmt="month">–</span>)</li>
-              <li>In <span data-fig="f.latest_month" data-fmt="month">–</span>: imported <span data-fig="f.imported_latest" data-fmt="pct">–</span>, non-tradeables <span data-fig="f.non_tradeables_latest" data-fmt="pct">–</span></li>
+              <li>Imported tradeables peaked at <strong><span data-fig="f.imported_peak" data-fmt="pct">23.4%</span></strong> (<span data-fig="f.imported_peak_month" data-fmt="month">August 2022</span>)</li>
+              <li>In <span data-fig="f.latest_month" data-fmt="month">October 2026</span>: imported <span data-fig="f.imported_latest" data-fmt="pct">9.8%</span>, non-tradeables <span data-fig="f.non_tradeables_latest" data-fmt="pct">6.1%</span></li>
             </ul>
           </div>
           <div>
             <h3>Where it stands</h3>
             <ul>
-              <li>Headline inflation <strong><span data-fig="f.latest_inflation" data-fmt="pct">–</span></strong> in <span data-fig="f.latest_month" data-fmt="month">–</span>, against <span data-fig="f.year_ago_inflation" data-fmt="pct">–</span> a year earlier</li>
-              <li>Lowest in the series: <span data-fig="f.low_inflation" data-fmt="pct">–</span> (<span data-fig="f.low_month" data-fmt="month">–</span>)</li>
+              <li>Headline inflation <strong><span data-fig="f.latest_inflation" data-fmt="pct">7.6%</span></strong> in <span data-fig="f.latest_month" data-fmt="month">October 2026</span>, against <span data-fig="f.year_ago_inflation" data-fmt="pct">3.9%</span> a year earlier</li>
+              <li>Lowest in the series: <span data-fig="f.low_inflation" data-fmt="pct">0.9%</span> (<span data-fig="f.low_month" data-fmt="month">June 2020</span>)</li>
             </ul>
           </div>
           <div>
@@ -225,17 +225,17 @@
             <p>Each group's contribution is its weight in the basket times how much its prices moved over the year. The
               contributions add up exactly to the headline rate, so the bars show where inflation came from.</p>
             <dl class="readout" aria-live="polite">
-              <div><dt id="dr-month">Latest</dt><dd id="dr-total">–</dd></div>
-              <div><dt>From transport</dt><dd id="dr-transport">–</dd></div>
-              <div><dt>From food and drink</dt><dd id="dr-food">–</dd></div>
+              <div><dt id="dr-month">Latest</dt><dd id="dr-total" data-pre>7.6%</dd></div>
+              <div><dt>From transport</dt><dd id="dr-transport" data-pre>3.9 pts</dd></div>
+              <div><dt>From food and drink</dt><dd id="dr-food" data-pre>1.0 pts</dd></div>
             </dl>
-            <p class="demo-finding" id="dr-finding">In <span data-fig="f.jump_month" data-fmt="month">–</span> transport prices
-              rose <strong><span data-fig="f.jump_transport_pct">–</span>%</strong> in one month. Transport is
-              <span data-fig="f.transport_weight">–</span>% of the basket, so that alone added
-              <strong><span data-fig="f.jump_transport_points">–</span> of the <span data-fig="f.jump_total_points">–</span>
-              points</strong> the all-items index rose that month. In <span data-fig="f.latest_month" data-fmt="month">–</span>
-              transport still accounts for <span data-fig="f.latest_transport_points">–</span> of the
-              <span data-fig="f.latest_inflation" data-fmt="pct">–</span> annual rate.</p>
+            <p class="demo-finding" id="dr-finding">In <span data-fig="f.jump_month" data-fmt="month">April 2026</span> transport prices
+              rose <strong><span data-fig="f.jump_transport_pct">21.1</span>%</strong> in one month. Transport is
+              <span data-fig="f.transport_weight">23.4</span>% of the basket, so that alone added
+              <strong><span data-fig="f.jump_transport_points">5.6</span> of the <span data-fig="f.jump_total_points">6.7</span>
+              points</strong> the all-items index rose that month. In <span data-fig="f.latest_month" data-fmt="month">October 2026</span>
+              transport still accounts for <span data-fig="f.latest_transport_points">3.9</span> of the
+              <span data-fig="f.latest_inflation" data-fmt="pct">7.6%</span> annual rate.</p>
           </div>
           <figure class="demo-chart">
             <p class="exhibit"><span class="exhibit-n">Exhibit 2</span>Transport alone added 5.6 of the 6.7 points in April 2026's price jump</p>
@@ -247,7 +247,7 @@
             </div>
             <svg id="dr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="dr-cap"></svg>
             <figcaption id="dr-cap">Contribution to annual inflation, in percentage points, every month from
-              <span data-fig="f.contrib_from" data-fmt="month">–</span>. Recomputed from the agency's group indices and weights.
+              <span data-fig="f.contrib_from" data-fmt="month">January 2020</span>. Recomputed from the agency's group indices and weights.
               Hover or tap a month.</figcaption>
           </figure>
         </article>
@@ -269,9 +269,9 @@
               ahead, most of the months in that comparison are already published, so much of the forecast is arithmetic.
               Only the months still to come need a guess; here they follow each month's usual seasonal change.</p>
             <dl class="readout" aria-live="polite">
-              <div><dt id="fc-n1-l">Next month</dt><dd id="fc-n1">–</dd></div>
-              <div><dt id="fc-n3-l">In 3 months</dt><dd id="fc-n3">–</dd></div>
-              <div><dt id="fc-n6-l">In 6 months</dt><dd id="fc-n6">–</dd></div>
+              <div><dt id="fc-n1-l">Next month</dt><dd id="fc-n1" data-pre>7.5%</dd></div>
+              <div><dt id="fc-n3-l">In 3 months</dt><dd id="fc-n3" data-pre>7.3%</dd></div>
+              <div><dt id="fc-n6-l">In 6 months</dt><dd id="fc-n6" data-pre>3.0%</dd></div>
             </dl>
             <p class="demo-finding" id="fc-finding" aria-live="polite"></p>
           </div>
@@ -288,22 +288,22 @@
         <article class="demo" aria-labelledby="bt-title">
           <div class="demo-text">
             <h3 id="bt-title">Pick a horizon</h3>
-            <p>The method was chosen on <span data-fig="fc.selection.0">–</span> to <span data-fig="fc.selection.1">–</span>,
-              then scored once on every month from <span data-fig="fc.test_from" data-fmt="month">–</span>, including the 2022
+            <p>The method was chosen on <span data-fig="fc.selection.0">2017-01</span> to <span data-fig="fc.selection.1">2021-12</span>,
+              then scored once on every month from <span data-fig="fc.test_from" data-fmt="month">January 2022</span>, including the 2022
               and 2026 price shocks. Each forecast uses only data published at the time.</p>
             <div class="control">
               <span class="control-label" id="bt-label">Months ahead</span>
               <div class="segmented" role="radiogroup" aria-labelledby="bt-label" id="bt-h"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Average error, chosen method</dt><dd id="bt-mae">–</dd></div>
-              <div><dt>Average error, "no change"</dt><dd id="bt-naive">–</dd></div>
-              <div><dt>Gain (95% interval)</dt><dd id="bt-gain">–</dd></div>
+              <div><dt>Average error, chosen method</dt><dd id="bt-mae" data-pre>2.45 pts</dd></div>
+              <div><dt>Average error, "no change"</dt><dd id="bt-naive" data-pre>2.80 pts</dd></div>
+              <div><dt>Gain (95% interval)</dt><dd id="bt-gain" data-pre>+0.35 (−0.96 to +2.01)</dd></div>
             </dl>
             <dl class="readout" aria-live="polite">
-              <div><dt id="rt-l">Longer test, from 2015</dt><dd id="rt-mae">–</dd></div>
-              <div><dt>"No change", same months</dt><dd id="rt-naive">–</dd></div>
-              <div><dt>Gain (95% interval)</dt><dd id="rt-gain">–</dd></div>
+              <div><dt id="rt-l">Longer test, from 2015</dt><dd id="rt-mae" data-pre>2.03 pts</dd></div>
+              <div><dt>"No change", same months</dt><dd id="rt-naive" data-pre>1.85 pts</dd></div>
+              <div><dt>Gain (95% interval)</dt><dd id="rt-gain" data-pre>−0.19 (−0.66 to +0.08)</dd></div>
             </dl>
             <p class="demo-finding" id="bt-finding" aria-live="polite"></p>
           </div>
@@ -343,19 +343,19 @@
             <p>No model can foresee a fuel price decision, but the arithmetic of what it would do is exact. Choose how fast
               prices rise each month and whether transport prices jump next month; the line shows the annual rate that follows.</p>
             <div class="slider">
-              <label for="wi-rise">Prices rise each month by <output id="wi-rise-o" for="wi-rise">–</output></label>
+              <label for="wi-rise">Prices rise each month by <output id="wi-rise-o" for="wi-rise" data-pre>0.47%</output></label>
               <input type="range" id="wi-rise" min="-0.2" max="1.2" step="0.01">
-              <small>Average over the last five years: <span data-fig="f.typical_monthly_rise">–</span>% a month</small>
+              <small>Average over the last five years: <span data-fig="f.typical_monthly_rise">0.47</span>% a month</small>
             </div>
             <div class="slider">
-              <label for="wi-shock">Transport prices change next month by <output id="wi-shock-o" for="wi-shock">–</output></label>
+              <label for="wi-shock">Transport prices change next month by <output id="wi-shock-o" for="wi-shock" data-pre>0%</output></label>
               <input type="range" id="wi-shock" min="-20" max="30" step="1" value="0">
-              <small>April 2026 was +<span data-fig="f.jump_transport_pct">–</span>%</small>
+              <small>April 2026 was +<span data-fig="f.jump_transport_pct">21.1</span>%</small>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt id="wi-3-l">In 3 months</dt><dd id="wi-3">–</dd></div>
-              <div><dt id="wi-6-l">In 6 months</dt><dd id="wi-6">–</dd></div>
-              <div><dt id="wi-12-l">In 12 months</dt><dd id="wi-12">–</dd></div>
+              <div><dt id="wi-3-l">In 3 months</dt><dd id="wi-3" data-pre>8.2%</dd></div>
+              <div><dt id="wi-6-l">In 6 months</dt><dd id="wi-6" data-pre>2.2%</dd></div>
+              <div><dt id="wi-12-l">In 12 months</dt><dd id="wi-12" data-pre>5.8%</dd></div>
             </dl>
             <p class="demo-finding" id="wi-finding" aria-live="polite"></p>
           </div>
@@ -380,8 +380,8 @@
           <h2>Exports, imports and the diamond share</h2>
         </header>
         <p class="section-intro">Statistics Botswana's monthly trade digest prints exports, imports and the trade balance, and splits
-          exports into diamonds and everything else. The pipeline reads <span data-fig="t.p.releases_parsed">–</span> digests,
-          <span data-fig="t.p.first_month" data-fmt="month">–</span> to <span data-fig="t.p.last_month" data-fmt="month">–</span>,
+          exports into diamonds and everything else. The pipeline reads <span data-fig="t.p.releases_parsed">110</span> digests,
+          <span data-fig="t.p.first_month" data-fmt="month">January 2012</span> to <span data-fig="t.p.last_month" data-fmt="month">September 2026</span>,
           into one series, keeping every version a month was printed in.</p>
 
         <article class="demo" aria-labelledby="tr-title">
@@ -398,9 +398,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="tr-price-label" id="tr-prices"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt id="tr-period">Latest</dt><dd id="tr-exports">–</dd></div>
-              <div><dt>Imports</dt><dd id="tr-imports">–</dd></div>
-              <div><dt id="tr-balance-l">Balance</dt><dd id="tr-balance">–</dd></div>
+              <div><dt id="tr-period">Latest</dt><dd id="tr-exports" data-pre>P49.9 bn</dd></div>
+              <div><dt>Imports</dt><dd id="tr-imports" data-pre>P69.7 bn</dd></div>
+              <div><dt id="tr-balance-l">Balance</dt><dd id="tr-balance" data-pre>P19.8 bn</dd></div>
             </dl>
             <p class="demo-finding" id="tr-finding" aria-live="polite"></p>
           </div>
@@ -413,8 +413,8 @@
             </div>
             <svg id="tr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="tr-cap"></svg>
             <figcaption id="tr-cap"><span id="tr-unit">Billion pula, as published.</span> Exports free on board, imports including cost, insurance and freight, as the
-              agency publishes them. <span data-fig="t.f.cur_year">–</span> covers January to
-              <span data-fig="t.f.cur_to_month" data-fmt="month">–</span> only. Hover or tap for values.</figcaption>
+              agency publishes them. <span data-fig="t.f.cur_year">2026</span> covers January to
+              <span data-fig="t.f.cur_to_month" data-fmt="month">September 2026</span> only. Hover or tap for values.</figcaption>
           </figure>
         </article>
 
@@ -422,35 +422,35 @@
           <div>
             <h3>Diamonds: still most, less than before</h3>
             <ul>
-              <li>Diamonds were <strong><span data-fig="t.f.share_peak" data-fmt="pct">–</span></strong> of exports in
-                <span data-fig="t.f.share_peak_year">–</span>, <span data-fig="t.f.share_last_full" data-fmt="pct">–</span> in
-                <span data-fig="t.f.last_full_year">–</span>, and <span data-fig="t.f.share_cur" data-fmt="pct">–</span> so far in
-                <span data-fig="t.f.cur_year">–</span></li>
+              <li>Diamonds were <strong><span data-fig="t.f.share_peak" data-fmt="pct">90.6%</span></strong> of exports in
+                <span data-fig="t.f.share_peak_year">2017</span>, <span data-fig="t.f.share_last_full" data-fmt="pct">72.6%</span> in
+                <span data-fig="t.f.last_full_year">2025</span>, and <span data-fig="t.f.share_cur" data-fmt="pct">62.9%</span> so far in
+                <span data-fig="t.f.cur_year">2026</span></li>
             </ul>
           </div>
           <div>
             <h3>Other exports grew</h3>
             <ul>
-              <li>Non-diamond exports rose from <strong>P<span data-fig="t.f.nd_low_bn">–</span> billion</strong> in
-                <span data-fig="t.f.nd_low_year">–</span> to <strong>P<span data-fig="t.f.nd_last_full_bn">–</span> billion</strong> in
-                <span data-fig="t.f.last_full_year">–</span>, about <span data-fig="t.f.nd_growth_x">–</span> times as much</li>
+              <li>Non-diamond exports rose from <strong>P<span data-fig="t.f.nd_low_bn">5.4</span> billion</strong> in
+                <span data-fig="t.f.nd_low_year">2019</span> to <strong>P<span data-fig="t.f.nd_last_full_bn">20.4</span> billion</strong> in
+                <span data-fig="t.f.last_full_year">2025</span>, about <span data-fig="t.f.nd_growth_x">3.8</span> times as much</li>
             </ul>
           </div>
           <div>
-            <h3>A deficit every year since <span data-fig="t.f.deficit_from">–</span></h3>
+            <h3>A deficit every year since <span data-fig="t.f.deficit_from">2023</span></h3>
             <ul>
-              <li>Imports exceeded exports by P<span data-fig="t.f.deficit_last_full_bn">–</span> billion in
-                <span data-fig="t.f.last_full_year">–</span></li>
-              <li>In <span data-fig="t.f.latest_month" data-fmt="month">–</span>: exports P<span data-fig="t.f.latest_exports">–</span>
-                million, imports P<span data-fig="t.f.latest_imports">–</span> million</li>
+              <li>Imports exceeded exports by P<span data-fig="t.f.deficit_last_full_bn">12.6</span> billion in
+                <span data-fig="t.f.last_full_year">2025</span></li>
+              <li>In <span data-fig="t.f.latest_month" data-fmt="month">September 2026</span>: exports P<span data-fig="t.f.latest_exports">4,745.9</span>
+                million, imports P<span data-fig="t.f.latest_imports">7,234.7</span> million</li>
             </ul>
           </div>
           <div>
             <h3>Read with care</h3>
             <ul>
-              <li>First prints move: the typical revision is <span data-fig="t.c.agreement.imports_median" data-fmt="pct">–</span>
-                for imports and <span data-fig="t.c.agreement.exports_median" data-fmt="pct">–</span> for exports, and a month
-                usually settles after about <span data-fig="t.c.agreement.exports_settle">–</span>–<span data-fig="t.c.agreement.imports_settle">–</span> months</li>
+              <li>First prints move: the typical revision is <span data-fig="t.c.agreement.imports_median" data-fmt="pct">2.1%</span>
+                for imports and <span data-fig="t.c.agreement.exports_median" data-fmt="pct">1.1%</span> for exports, and a month
+                usually settles after about <span data-fig="t.c.agreement.exports_settle">20</span>–<span data-fig="t.c.agreement.imports_settle">24</span> months</li>
               <li>So the latest months on this chart will change</li>
             </ul>
           </div>
@@ -462,36 +462,34 @@
             <h3>1. Rows add up</h3>
             <ul>
               <li>Exports minus imports must equal the balance; diamond totals must equal their product codes</li>
-              <li><strong><span data-fig="t.c.identities.rows">–</span></strong> rows checked; <span data-fig="t.c.identities.failures">–</span> don't add up</li>
-              <li><strong><span data-fig="t.c.subtotals.checked">–</span></strong> quarter and year totals checked against their months; <span data-fig="t.c.subtotals.failures">–</span> don't</li>
+              <li><strong><span data-fig="t.c.identities.rows">9,422</span></strong> rows checked; <span data-fig="t.c.identities.failures">31</span> don't add up</li>
+              <li><strong><span data-fig="t.c.subtotals.checked">2,646</span></strong> quarter and year totals checked against their months; <span data-fig="t.c.subtotals.failures">14</span> don't</li>
             </ul>
           </div>
           <div>
             <h3>2. Agreement between digests</h3>
             <ul>
               <li>Each digest reprints earlier months, so revisions can be measured</li>
-              <li><strong><span data-fig="t.c.agreement.values_published_more_than_once">–</span></strong> values printed more than once; <span data-fig="t.c.agreement.revised">–</span> revised at some point</li>
+              <li><strong><span data-fig="t.c.agreement.values_published_more_than_once">1,936</span></strong> values printed more than once; <span data-fig="t.c.agreement.revised">1,430</span> revised at some point</li>
             </ul>
           </div>
           <div>
             <h3>3. The agency's revision table</h3>
             <ul>
               <li>Recent digests print the previous digest's figures beside the new ones</li>
-              <li><strong><span data-fig="t.c.table_a.compared">–</span></strong> values in <span data-fig="t.c.table_a.digests_with_table_a">–</span> digests checked against both; <span data-fig="t.c.table_a.mismatches">–</span> mismatches</li>
+              <li><strong><span data-fig="t.c.table_a.compared">84</span></strong> values in <span data-fig="t.c.table_a.digests_with_table_a">11</span> digests checked against both; <span data-fig="t.c.table_a.mismatches">2</span> mismatches</li>
             </ul>
           </div>
           <div>
             <h3>4. The agency's spreadsheets</h3>
             <ul>
-              <li><strong><span data-fig="t.c.excel_same_release.compared">–</span></strong> values in <span data-fig="t.c.excel_same_release.workbooks">–</span> digests checked against their own workbook; <span data-fig="t.c.excel_same_release.mismatches">–</span> mismatches</li>
-              <li><strong><span data-fig="t.c.excel_series.compared">–</span></strong> values in the final series checked against the newest workbook; <span data-fig="t.c.excel_series.mismatches">–</span> mismatches</li>
+              <li><strong><span data-fig="t.c.excel_same_release.compared">7,496</span></strong> values in <span data-fig="t.c.excel_same_release.workbooks">29</span> digests checked against their own workbook; <span data-fig="t.c.excel_same_release.mismatches">8</span> mismatches</li>
+              <li><strong><span data-fig="t.c.excel_series.compared">210</span></strong> values in the final series checked against the newest workbook; <span data-fig="t.c.excel_series.mismatches">0</span> mismatches</li>
             </ul>
           </div>
           <div class="wide">
             <h3>What the checks caught</h3>
-            <ul id="trade-caught">
-              <li>Filled in from the check report</li>
-            </ul>
+            <ul id="trade-caught" data-prerender><!--pre:trade-caught--><li>November 2025 exports were first printed as 3,861.3 million pula; later digests raised them to 8,828.1 million</li><li>May 2020 exports were first printed as 274.6 million pula; later digests raised them to 3,198.3 million</li><li>The February 2017 trade balance is printed as 2,488.9 in 2 digests, but exports minus imports is 2,472.6</li><li>The June 2026 digest's revision table prints the same balance, -2,307.9, for both April 2026 and May 2026</li><li>All 8 differences between a digest and its own workbook are in the diamond table of the January 2026 and February 2026 digests; the workbook figures match the digest's own HS-code detail</li><li>The February 2026 workbook gives its main table in pula rather than million pula; the parser detects the scale and converts it</li><li>29 blank cells were rebuilt from the table's own identities (imports, exports and balance must add up)</li><!--/pre:trade-caught--></ul>
           </div>
         </div>
         <p class="chart-note">Every failure left is in the agency's own tables, not the extraction; the series uses the latest printed value
@@ -514,14 +512,14 @@
           <div class="demo-text">
             <h3 id="ex-title">Exports by commodity group, by year</h3>
             <dl class="readout" aria-live="polite">
-              <div><dt id="ex-year">Year</dt><dd id="ex-total">–</dd></div>
-              <div><dt id="ex-diamonds-l">Diamonds</dt><dd id="ex-diamonds">–</dd></div>
-              <div><dt id="ex-copper-l">Copper</dt><dd id="ex-copper">–</dd></div>
+              <div><dt id="ex-year">Year</dt><dd id="ex-total" data-pre>P49.9 bn</dd></div>
+              <div><dt id="ex-diamonds-l">Diamonds</dt><dd id="ex-diamonds" data-pre>P31.4 bn</dd></div>
+              <div><dt id="ex-copper-l">Copper</dt><dd id="ex-copper" data-pre>P11.1 bn</dd></div>
             </dl>
-            <p class="demo-finding" id="ex-finding">Copper exports were nil from <span data-fig="x.f.copper_gap">–</span>, after the
-              copper-nickel mines closed, and came back with the new copper mines: P<span data-fig="x.f.copper_last_full_bn">–</span>
-              billion in <span data-fig="x.f.last_full_year">–</span> (<span data-fig="x.f.copper_share_last_full" data-fmt="pct">–</span> of
-              exports), and <span data-fig="x.f.copper_share_cur" data-fmt="pct">–</span> so far in <span data-fig="x.f.cur_year">–</span>.</p>
+            <p class="demo-finding" id="ex-finding">Copper exports were nil from <span data-fig="x.f.copper_gap">2017 to 2019</span>, after the
+              copper-nickel mines closed, and came back with the new copper mines: P<span data-fig="x.f.copper_last_full_bn">11.1</span>
+              billion in <span data-fig="x.f.last_full_year">2025</span> (<span data-fig="x.f.copper_share_last_full" data-fmt="pct">14.8%</span> of
+              exports), and <span data-fig="x.f.copper_share_cur" data-fmt="pct">22.3%</span> so far in <span data-fig="x.f.cur_year">2026</span>.</p>
             <h3 class="mini-head">Where exports went, the last year</h3>
             <ol class="barlist" id="ex-partners"></ol>
             <p class="chart-note" id="ex-partners-note"></p>
@@ -543,17 +541,17 @@
           <p class="kicker">Result · Third series, and a nowcast</p>
           <h2>Real GDP, and an estimate before it's published</h2>
         </header>
-        <p class="section-intro">The pipeline reads every quarterly GDP release (<span data-fig="g.p.releases_parsed">–</span> of them,
-          <span data-fig="g.p.first_quarter">–</span> to <span data-fig="g.p.last_quarter">–</span> as first printed) across two price bases.
+        <p class="section-intro">The pipeline reads every quarterly GDP release (<span data-fig="g.p.releases_parsed">46</span> of them,
+          <span data-fig="g.p.first_quarter">Q1 2004</span> to <span data-fig="g.p.last_quarter">Q2 2026</span> as first printed) across two price bases.
           Each quarter's trade digest comes out weeks before its GDP figure, so the digests can be used to estimate GDP growth
           early, using only what had been published at the time.</p>
         <article class="demo" aria-labelledby="gdp-title">
           <div class="demo-text">
             <h3 id="gdp-title">Real GDP growth, on the same quarter a year earlier</h3>
             <dl class="readout" aria-live="polite">
-              <div><dt id="gdp-q">Latest</dt><dd id="gdp-total">–</dd></div>
-              <div><dt>Mining</dt><dd id="gdp-mining">–</dd></div>
-              <div><dt>Everything else</dt><dd id="gdp-nonmining">–</dd></div>
+              <div><dt id="gdp-q">Latest</dt><dd id="gdp-total" data-pre>+8.7%</dd></div>
+              <div><dt>Mining</dt><dd id="gdp-mining" data-pre>+81.7%</dd></div>
+              <div><dt>Everything else</dt><dd id="gdp-nonmining" data-pre>−0.6%</dd></div>
             </dl>
             <p class="demo-finding" id="gdp-finding" aria-live="polite"></p>
           </div>
@@ -576,9 +574,9 @@
               all earlier quarters, then used to estimate growth before the GDP release. It is compared with "no change", the
               previous quarter's growth, which is what a reader would otherwise have had.</p>
             <dl class="readout" aria-live="polite">
-              <div><dt id="nc-live-l">Nowcast</dt><dd id="nc-live">–</dd></div>
-              <div><dt>Typical error, nowcast</dt><dd id="nc-mae">–</dd></div>
-              <div><dt>Typical error, "no change"</dt><dd id="nc-naive">–</dd></div>
+              <div><dt id="nc-live-l">Nowcast</dt><dd id="nc-live" data-pre>+3.0%</dd></div>
+              <div><dt>Typical error, nowcast</dt><dd id="nc-mae" data-pre>5.3 pts</dd></div>
+              <div><dt>Typical error, "no change"</dt><dd id="nc-naive" data-pre>8.1 pts</dd></div>
             </dl>
             <p class="demo-finding" id="nc-finding" aria-live="polite"></p>
           </div>
@@ -598,16 +596,16 @@
           <div>
             <h3>GDP checks</h3>
             <ul>
-              <li>Quarters must add up to the year printed in the same table: <strong><span data-fig="g.c.quarters.checked">–</span></strong>
-                checked, <span data-fig="g.c.quarters.failures">–</span> don't</li>
-              <li><strong><span data-fig="g.c.agreement.values_published_more_than_once">–</span></strong> values printed more than once;
-                <span data-fig="g.c.agreement.revised">–</span> revised (typical revision <span data-fig="g.c.agreement.gdp_median_abs_revision_pct" data-fmt="pct">–</span>)</li>
+              <li>Quarters must add up to the year printed in the same table: <strong><span data-fig="g.c.quarters.checked">1,866</span></strong>
+                checked, <span data-fig="g.c.quarters.failures">6</span> don't</li>
+              <li><strong><span data-fig="g.c.agreement.values_published_more_than_once">444</span></strong> values printed more than once;
+                <span data-fig="g.c.agreement.revised">300</span> revised (typical revision <span data-fig="g.c.agreement.gdp_median_abs_revision_pct" data-fmt="pct">0.2%</span>)</li>
             </ul>
           </div>
           <div>
             <h3>Read with care</h3>
             <ul>
-              <li>The nowcast has about <span data-fig="n.all_quarters.quarters">–</span> test quarters, including the 2020 lockdown, so its record is short</li>
+              <li>The nowcast has about <span data-fig="n.all_quarters.quarters">20</span> test quarters, including the 2020 lockdown, so its record is short</li>
               <li>It uses export and import values, not volumes; diamond prices move them too</li>
             </ul>
           </div>
@@ -629,14 +627,14 @@
           <div class="demo-text">
             <h3 id="rv-title">Share of months within 1% of their latest value</h3>
             <dl class="readout" aria-live="polite">
-              <div><dt id="rv-age">At first print</dt><dd id="rv-exp">–</dd></div>
-              <div><dt>Imports</dt><dd id="rv-imp">–</dd></div>
-              <div><dt>Non-diamond exports</dt><dd id="rv-nd">–</dd></div>
+              <div><dt id="rv-age">At first print</dt><dd id="rv-exp" data-pre>33.7%</dd></div>
+              <div><dt>Imports</dt><dd id="rv-imp" data-pre>22.5%</dd></div>
+              <div><dt>Non-diamond exports</dt><dd id="rv-nd" data-pre>8.0%</dd></div>
             </dl>
             <p class="demo-finding" id="rv-finding">Inflation rates are never revised after they're published. Trade figures are: a first print
-              of total exports is within 1% of its latest value only <span data-fig="r.trade.total_exports.first_print_within_1" data-fmt="share">–</span>
-              of the time, and it takes about <span data-fig="r.trade.total_exports.months_until_9_in_10_within_1">–</span> months before nine months in ten are.
-              Non-diamond exports take <span data-fig="r.trade.non_diamond_exports.months_until_9_in_10_within_1">–</span> months.</p>
+              of total exports is within 1% of its latest value only <span data-fig="r.trade.total_exports.first_print_within_1" data-fmt="share">33.7%</span>
+              of the time, and it takes about <span data-fig="r.trade.total_exports.months_until_9_in_10_within_1">9</span> months before nine months in ten are.
+              Non-diamond exports take <span data-fig="r.trade.non_diamond_exports.months_until_9_in_10_within_1">23</span> months.</p>
           </div>
           <figure class="demo-chart">
             <p class="exhibit"><span class="exhibit-n">Exhibit 10</span>Only a third of first-print export figures land within 1% of their final value</p>
@@ -663,43 +661,41 @@
             <h3>1. Arithmetic</h3>
             <ul>
               <li>Published inflation must match the published index against a year earlier</li>
-              <li><strong><span data-fig="c.arithmetic.checked">–</span></strong> rates checked; <span data-fig="c.arithmetic.failures">–</span> inconsistent</li>
+              <li><strong><span data-fig="c.arithmetic.checked">20,230</span></strong> rates checked; <span data-fig="c.arithmetic.failures">37</span> inconsistent</li>
             </ul>
           </div>
           <div>
             <h3>2. Agreement</h3>
             <ul>
               <li>Every release that restates a month must print the same number</li>
-              <li><strong><span data-fig="c.agreement.values_published_more_than_once">–</span></strong> values printed more than once; <span data-fig="c.agreement.revised">–</span> revised</li>
+              <li><strong><span data-fig="c.agreement.values_published_more_than_once">1,400</span></strong> values printed more than once; <span data-fig="c.agreement.revised">2</span> revised</li>
             </ul>
           </div>
           <div>
             <h3>3. The agency's spreadsheets</h3>
             <ul>
               <li>Since mid-2024 each release also has Excel tables, at full precision</li>
-              <li><strong><span data-fig="c.excel_same_release.compared">–</span></strong> values in <span data-fig="c.excel_same_release.workbooks">–</span> releases checked against their own workbook; <span data-fig="c.excel_same_release.mismatches">–</span> mismatches</li>
-              <li><strong><span data-fig="c.excel_series.compared">–</span></strong> values in the final series checked against the newest workbook; <span data-fig="c.excel_series.mismatches">–</span> mismatches</li>
+              <li><strong><span data-fig="c.excel_same_release.compared">9,870</span></strong> values in <span data-fig="c.excel_same_release.workbooks">29</span> releases checked against their own workbook; <span data-fig="c.excel_same_release.mismatches">0</span> mismatches</li>
+              <li><strong><span data-fig="c.excel_series.compared">1,300</span></strong> values in the final series checked against the newest workbook; <span data-fig="c.excel_series.mismatches">0</span> mismatches</li>
             </ul>
           </div>
           <div>
             <h3>4. Groups add up to the headline</h3>
             <ul>
               <li>The all-items index must be the weighted average of the twelve group indices</li>
-              <li><strong><span data-fig="c.groups.compared">–</span></strong> months recomputed since 2019; <span data-fig="c.groups.mismatches">–</span> mismatches (largest gap <span data-fig="c.groups.max_difference" data-fmt="tiny">–</span> index points)</li>
+              <li><strong><span data-fig="c.groups.compared">94</span></strong> months recomputed since 2019; <span data-fig="c.groups.mismatches">0</span> mismatches (largest gap <span data-fig="c.groups.max_difference" data-fmt="tiny">under 0.001</span> index points)</li>
             </ul>
           </div>
           <div>
             <h3>5. Contributions add up to inflation</h3>
             <ul>
               <li>Each group's contribution, recomputed, must sum to the inflation rate in the PDF</li>
-              <li><strong><span data-fig="c.contributions.months">–</span></strong> months; <span data-fig="c.contributions.recomputed_mismatches">–</span> mismatches. The agency's own contribution table is off in <span data-fig="c.contributions.agency_table_months_off">–</span> months</li>
+              <li><strong><span data-fig="c.contributions.months">82</span></strong> months; <span data-fig="c.contributions.recomputed_mismatches">0</span> mismatches. The agency's own contribution table is off in <span data-fig="c.contributions.agency_table_months_off">14</span> months</li>
             </ul>
           </div>
           <div id="caught">
             <h3>What the checks caught</h3>
-            <ul id="caught-list">
-              <li>Filled in from the check report</li>
-            </ul>
+            <ul id="caught-list" data-prerender><!--pre:caught-list--><li>A wrong all items index for November 2013 was printed in 20 releases, November 2013 to June 2015: it contradicts the published inflation rate. Later releases corrected it, and the series uses the corrected value</li><li>The Excel link beside the June 2025 release opens the tables for July 2025</li><li>The agency's table of what each group contributed to inflation doesn't add up to its own inflation rate in 14 months (October 2021 to July 2023), by up to 0.28 points. This page recomputes contributions from the group indices and weights, which do add up</li><li>Only 2 of 1,400 restated values were ever revised between releases</li><li>2 releases (April 2013, May 2013) print the table as an image, so it can't be read without OCR; every month they cover is restated in other releases</li><!--/pre:caught-list--></ul>
           </div>
         </div>
       </div>
@@ -710,7 +706,7 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Evidence · Errors in the agency's own tables</p>
-          <h2><span data-fig="e.count">–</span> places where a published table contradicts itself</h2>
+          <h2><span data-fig="e.count">142</span> places where a published table contradicts itself</h2>
         </header>
         <p class="section-intro">Every entry is a published figure that disagrees with the agency's own arithmetic or with another table it
           published: a balance that isn't exports minus imports, a quarter that isn't the sum of its months, an inflation rate the
@@ -937,7 +933,7 @@ ORDER BY fetches DESC;</code></pre>
           runner couldn't import the package. The status above shows whatever is true now.</p>
 
         <h3 class="subhead">Download the data, every version included</h3>
-        <ul class="downloads" id="downloads"></ul>
+        <ul class="downloads" id="downloads" data-prerender><!--pre:downloads--><li><a href="cpi_all_vintages.csv" download="">CPI: every value as each release printed it</a><small> cpi_all_vintages.csv, 1.7 MB</small></li><li><a href="trade_all_vintages.csv" download="">Trade: every value as each digest printed it</a><small> trade_all_vintages.csv, 1.5 MB</small></li><li><a href="trade_exports_by_group.csv" download="">Exports by commodity group, by month</a><small> trade_exports_by_group.csv, 84 KB</small></li><li><a href="trade_exports_by_partner.csv" download="">Exports by destination, by month</a><small> trade_exports_by_partner.csv, 72 KB</small></li><li><a href="gdp_quarterly.csv" download="">Real GDP, agriculture and mining, latest estimates</a><small> gdp_quarterly.csv, 14 KB</small></li><li><a href="gdp_all_vintages.csv" download="">GDP: every value as each release printed it</a><small> gdp_all_vintages.csv, 402 KB</small></li><li><a href="revisions_by_month.csv" download="">First print against latest value, every month</a><small> revisions_by_month.csv, 45 KB</small></li><li><a href="agency_errata.csv" download="">Errors found in the agency's tables</a><small> agency_errata.csv, 27 KB</small></li><!--/pre:downloads--></ul>
       </div>
     </section>
 

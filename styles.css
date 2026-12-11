@@ -568,3 +568,6 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .monitor-cta em { grid-column: 3; grid-row: 1 / span 2; font-style: normal; font-weight: 600; white-space: nowrap; }
 @media (max-width: 640px) { .monitor-cta { grid-template-columns: auto 1fr; } .monitor-cta span:not(.mc-label) { grid-column: 1 / -1; } .monitor-cta em { grid-column: 1 / -1; grid-row: auto; } }
 .eng-link { margin: 14px 0 0; max-width: 860px; font-size: .95rem; color: var(--body); }
+.fact-text p.fact-src { margin: 0 0 10px; font: 400 .82rem/1.45 var(--sans); color: var(--muted); }
+.fact-text p.fact-src strong { color: var(--ink); font-weight: 600; }
+.claim-type { font-weight: 600; color: var(--ink); }

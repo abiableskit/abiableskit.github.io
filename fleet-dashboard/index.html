@@ -57,10 +57,10 @@
         <div class="wrap">
           <h2 class="kf-title">At a glance</h2>
           <dl class="kf-grid">
-            <div><dd data-fig="figures.n_trucks">–</dd><dt>Trucks on three routes, one year</dt></div>
-            <div><dd data-fig="figures.n_trips">–</dd><dt>Trips simulated</dt></div>
-            <div><dd data-fig="figures.n_exceptions" data-live="n_exceptions">–</dd><dt>Exceptions raised by the rules</dt></div>
-            <div><dd data-fig="figures.exceptions_cost" data-fmt="pula" data-live="exceptions_cost">–</dd><dt>Money at stake in those exceptions</dt></div>
+            <div><dd data-fig="figures.n_trucks">24</dd><dt>Trucks on three routes, one year</dt></div>
+            <div><dd data-fig="figures.n_trips">5,735</dd><dt>Trips simulated</dt></div>
+            <div><dd data-fig="figures.n_exceptions" data-live="n_exceptions">4</dd><dt>Exceptions raised by the rules</dt></div>
+            <div><dd data-fig="figures.exceptions_cost" data-fmt="pula" data-live="exceptions_cost">P2,424,515</dd><dt>Money at stake in those exceptions</dt></div>
           </dl>
         </div>
       </div>
@@ -83,8 +83,8 @@
             </div>
             <dl class="readout" aria-live="polite">
               <div><dt id="fl-sel-l">Truck</dt><dd id="fl-sel">–</dd></div>
-              <div><dt>Whole fleet</dt><dd id="fl-fleet">–</dd></div>
-              <div><dt id="fl-range-l">Best to worst</dt><dd id="fl-range">–</dd></div>
+              <div><dt>Whole fleet</dt><dd id="fl-fleet" data-pre>36.7 L</dd></div>
+              <div><dt id="fl-range-l">Best to worst</dt><dd id="fl-range" data-pre>T03 · T07</dd></div>
             </dl>
             <p class="demo-finding" id="fl-finding" aria-live="polite"></p>
           </div>
@@ -140,9 +140,9 @@
             <div class="slider-row"><label for="wi-ontime">On-time alert: below <output id="wi-ontime-out">85%</output></label>
               <input type="range" id="wi-ontime" min="70" max="98" step="1" value="85"></div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Exceptions</dt><dd id="wi-count">–</dd></div>
-              <div><dt>Money at stake a year</dt><dd id="wi-total">–</dd></div>
-              <div><dt>Fleet cost per km</dt><dd id="wi-cpk">–</dd></div>
+              <div><dt>Exceptions</dt><dd id="wi-count" data-pre>4</dd></div>
+              <div><dt>Money at stake a year</dt><dd id="wi-total" data-pre>P2,424,515</dd></div>
+              <div><dt>Fleet cost per km</dt><dd id="wi-cpk" data-pre>P11.12</dd></div>
             </dl>
             <p class="demo-finding" id="wi-finding" aria-live="polite"></p>
           </div>
@@ -166,9 +166,9 @@
               trigger the rule; two months in a row does.</p>
             <div class="control"><label for="fu-truck">Truck</label><select id="fu-truck"></select></div>
             <dl class="readout" aria-live="polite">
-              <div><dt id="fu-m">Month</dt><dd id="fu-t07">–</dd></div>
-              <div><dt>Route median</dt><dd id="fu-rest">–</dd></div>
-              <div><dt>Gap</dt><dd id="fu-gap">–</dd></div>
+              <div><dt id="fu-m">Month</dt><dd id="fu-t07" data-pre>45.2 L</dd></div>
+              <div><dt>Route median</dt><dd id="fu-rest" data-pre>37.6 L</dd></div>
+              <div><dt>Gap</dt><dd id="fu-gap" data-pre>20%</dd></div>
             </dl>
           </div>
           <figure class="demo-chart">
@@ -187,7 +187,7 @@
           <h2>Would an anomaly detector, with no rules, find the same trucks?</h2>
           <p class="section-intro">The rules above were written by hand. An Isolation Forest (scikit-learn) gets no rules and no
             answers: it sees each truck-month compared with the other trucks on its route that month, and scores how unusual it
-            is. Because the data is simulated, the real problems are known (T07 from July, T15 all year: <span data-fig="anomaly.n_designed">–</span>
+            is. Because the data is simulated, the real problems are known (T07 from July, T15 all year: <span data-fig="anomaly.n_designed">18</span>
             of 288 truck-months), so the detector can be marked honestly.</p>
         </header>
         <article class="demo" aria-labelledby="ml-title">
@@ -196,9 +196,9 @@
             <div class="slider-row"><label for="ml-top">Flag the top: <output id="ml-top-out">5%</output></label>
               <input type="range" id="ml-top" min="1" max="25" step="1" value="5"></div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Truck-months flagged</dt><dd id="ml-n">–</dd></div>
-              <div><dt>Real problems among them</dt><dd id="ml-prec">–</dd></div>
-              <div><dt>Real problems found</dt><dd id="ml-rec">–</dd></div>
+              <div><dt>Truck-months flagged</dt><dd id="ml-n" data-pre>14</dd></div>
+              <div><dt>Real problems among them</dt><dd id="ml-prec" data-pre>50%</dd></div>
+              <div><dt>Real problems found</dt><dd id="ml-rec" data-pre>7 of 18</dd></div>
             </dl>
             <p class="demo-finding" id="ml-finding" aria-live="polite"></p>
           </div>
@@ -243,10 +243,10 @@
         <div>
           <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
           <ul class="sources">
-            <li>Diesel: <strong data-fig="assumptions.diesel_pula_per_litre" data-fmt="dec2">–</strong> pula per litre</li>
-            <li>Revenue: <strong data-fig="assumptions.revenue_pula_per_loaded_km" data-fmt="dec2">–</strong> pula per loaded km</li>
-            <li>Maintenance: <strong data-fig="assumptions.maintenance_pula_per_km" data-fmt="dec2">–</strong> pula per km</li>
-            <li>Driver, insurance and finance: <strong data-fig="assumptions.fixed_pula_per_truck_month" data-fmt="pula">–</strong> per truck per month</li>
+            <li>Diesel: <strong data-fig="assumptions.diesel_pula_per_litre" data-fmt="dec2">15.00</strong> pula per litre</li>
+            <li>Revenue: <strong data-fig="assumptions.revenue_pula_per_loaded_km" data-fmt="dec2">22.00</strong> pula per loaded km</li>
+            <li>Maintenance: <strong data-fig="assumptions.maintenance_pula_per_km" data-fmt="dec2">2.80</strong> pula per km</li>
+            <li>Driver, insurance and finance: <strong data-fig="assumptions.fixed_pula_per_truck_month" data-fmt="pula">P28,000</strong> per truck per month</li>
           </ul>
           <p class="note">These are modelling assumptions, not market prices. With a real client they come from the firm's own
             accounts.</p>

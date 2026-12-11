@@ -92,10 +92,10 @@
         <div class="wrap">
           <h2 class="kf-title">At a glance, Francistown at 400 tonnes a week</h2>
           <dl class="kf-grid">
-            <div><dd data-fig="figures.saving" data-fmt="pula">–</dd><dt>Saved every week against the nearest-depot rule</dt></div>
-            <div><dd data-fig="figures.saving_pct" data-fmt="pct">–</dd><dt>Lower delivery cost, same number of trucks</dt></div>
-            <div><dd data-fig="figures.saving_year" data-fmt="pula">–</dd><dt>A year, over 52 weeks</dt></div>
-            <div><dd data-fig="figures.value_of_50t" data-fmt="pula">–</dd><dt>Weekly value of 50 more tonnes of Francistown space</dt></div>
+            <div><dd data-fig="figures.saving" data-fmt="pula">P12,323</dd><dt>Saved every week against the nearest-depot rule</dt></div>
+            <div><dd data-fig="figures.saving_pct" data-fmt="pct">6.9%</dd><dt>Lower delivery cost, same number of trucks</dt></div>
+            <div><dd data-fig="figures.saving_year" data-fmt="pula">P640,796</dd><dt>A year, over 52 weeks</dt></div>
+            <div><dd data-fig="figures.value_of_50t" data-fmt="pula">P2,948</dd><dt>Weekly value of 50 more tonnes of Francistown space</dt></div>
           </dl>
         </div>
       </div>
@@ -126,9 +126,9 @@
               <input type="range" id="pl-km" min="6" max="20" step="0.5" value="11">
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Optimised cost a week</dt><dd id="pl-opt">–</dd></div>
-              <div><dt>Nearest-depot rule</dt><dd id="pl-rule">–</dd></div>
-              <div><dt>Difference</dt><dd id="pl-diff">–</dd></div>
+              <div><dt>Optimised cost a week</dt><dd id="pl-opt" data-pre>P166,716</dd></div>
+              <div><dt>Nearest-depot rule</dt><dd id="pl-rule" data-pre>P179,039</dd></div>
+              <div><dt>Difference</dt><dd id="pl-diff" data-pre>P12,323 (6.9%)</dd></div>
             </dl>
             <p class="demo-finding" id="pl-finding" aria-live="polite"></p>
           </div>
@@ -162,12 +162,12 @@
               is closest to. The rule of thumb does not even get cheaper every time: at 450 tonnes it costs more than at 400,
               because the overflow lands on worse trips.</p>
             <dl class="readout" aria-live="polite">
-              <div><dt id="sp-cap">Capacity</dt><dd id="sp-opt">–</dd></div>
-              <div><dt>Rule of thumb</dt><dd id="sp-rule">–</dd></div>
-              <div><dt>Saved by 50 t more</dt><dd id="sp-marg">–</dd></div>
+              <div><dt id="sp-cap">Capacity</dt><dd id="sp-opt" data-pre>P166,716</dd></div>
+              <div><dt>Rule of thumb</dt><dd id="sp-rule" data-pre>P179,039</dd></div>
+              <div><dt>Saved by 50 t more</dt><dd id="sp-marg" data-pre>P2,948</dd></div>
             </dl>
             <p class="demo-finding">A manager can compare the saving from 50 more tonnes of space with what that space would cost
-              to rent or build. Below <span data-fig="figures.min_francistown_feasible">–</span> tonnes the two depots together cannot meet demand.</p>
+              to rent or build. Below <span data-fig="figures.min_francistown_feasible">100</span> tonnes the two depots together cannot meet demand.</p>
           </div>
           <figure class="demo-chart">
             <svg id="sp-chart" viewBox="0 0 560 330" role="img" aria-labelledby="sp-cap-text"></svg>
@@ -196,9 +196,9 @@
           </div>
           <div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Best plan</dt><dd id="tm-best">–</dd></div>
-              <div><dt>Profit</dt><dd id="tm-profit">–</dd></div>
-              <div><dt id="tm-alt-l">Cement first</dt><dd id="tm-alt">–</dd></div>
+              <div><dt>Best plan</dt><dd id="tm-best" data-pre>3 cement, 14 food</dd></div>
+              <div><dt>Profit</dt><dd id="tm-profit" data-pre>P5,400</dd></div>
+              <div><dt id="tm-alt-l">Cement first</dt><dd id="tm-alt" data-pre>P4,400</dd></div>
             </dl>
             <p class="demo-finding" id="tm-finding" aria-live="polite"></p>
           </div>
@@ -213,7 +213,7 @@
           <ol>
             <li><strong>Model.</strong> For every depot and town: tonnes sent (any amount) and trucks sent (whole numbers).
               Every town gets its demand, no depot ships more than its capacity, and the tonnes must fit in the trucks.</li>
-            <li><strong>Objective.</strong> Minimise the cost of all round trips: 2 × distance × <span data-fig="assumptions.pula_per_km" data-fmt="dec2">–</span> pula per km for each truck.</li>
+            <li><strong>Objective.</strong> Minimise the cost of all round trips: 2 × distance × <span data-fig="assumptions.pula_per_km" data-fmt="dec2">11.00</span> pula per km for each truck.</li>
             <li><strong>Solve.</strong> SciPy's mixed-integer solver (HiGHS), once for each Francistown capacity from 0 to 600 tonnes.</li>
             <li><strong>Compare.</strong> The nearest-depot rule: closest towns first, each from its nearest depot, overflow
               from the other.</li>
@@ -224,9 +224,9 @@
         <div>
           <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
           <ul class="sources">
-            <li>Trucks carry <strong data-fig="assumptions.truck_tonnes">–</strong> tonnes</li>
-            <li>Distances: straight line between approximate town coordinates × <strong data-fig="assumptions.road_factor" data-fmt="dec2">–</strong> for roads</li>
-            <li>Weekly demand per town: simulated, <span data-fig="figures.demand">–</span> tonnes in total</li>
+            <li>Trucks carry <strong data-fig="assumptions.truck_tonnes">30</strong> tonnes</li>
+            <li>Distances: straight line between approximate town coordinates × <strong data-fig="assumptions.road_factor" data-fmt="dec2">1.25</strong> for roads</li>
+            <li>Weekly demand per town: simulated, <span data-fig="figures.demand">1,000</span> tonnes in total</li>
           </ul>
           <p class="note">With a client, real road distances, delivery windows and truck types would replace these.</p>
         </div>

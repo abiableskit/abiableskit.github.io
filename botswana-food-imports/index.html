@@ -87,9 +87,9 @@
               <select id="fi-select"></select>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>August 2026</dt><dd id="fi-latest">–</dd></div>
-              <div><dt>Versus August 2025</dt><dd id="fi-yoy">–</dd></div>
-              <div><dt>Share of food imports</dt><dd id="fi-share">–</dd></div>
+              <div><dt>August 2026</dt><dd id="fi-latest" data-pre>P221.3m</dd></div>
+              <div><dt>Versus August 2025</dt><dd id="fi-yoy" data-pre>+13%</dd></div>
+              <div><dt>Share of food imports</dt><dd id="fi-share" data-pre>19%</dd></div>
             </dl>
             <p class="demo-finding" id="fi-finding" aria-live="polite"></p>
           </div>
@@ -155,9 +155,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="sc-label" id="sc-crop"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Grown locally, 2021</dt><dd id="sc-first">–</dd></div>
-              <div><dt>Grown locally, 2023</dt><dd id="sc-last">–</dd></div>
-              <div><dt>Imported, 2024</dt><dd id="sc-imp">–</dd></div>
+              <div><dt>Grown locally, 2021</dt><dd id="sc-first" data-pre>20%</dd></div>
+              <div><dt>Grown locally, 2023</dt><dd id="sc-last" data-pre>11%</dd></div>
+              <div><dt>Imported, 2024</dt><dd id="sc-imp" data-pre>327,000 t</dd></div>
             </dl>
             <p class="demo-finding" id="sc-finding" aria-live="polite"></p>
           </div>
@@ -251,7 +251,7 @@
             <p>Pick a month and a method. Each category is ranked by the method's score, using only data available at the time; the
               last column shows what actually happened.</p>
             <div class="control">
-              <label for="fa-range">Outcome month: <output id="fa-out" for="fa-range">–</output></label>
+              <label for="fa-range">Outcome month: <output id="fa-out" for="fa-range" data-pre>August 2026</output></label>
               <input type="range" id="fa-range" min="0" max="11" step="1" value="11">
             </div>
             <div class="control">
@@ -263,9 +263,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="fa-label" id="fa-methods"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Rises correctly flagged</dt><dd id="fa-recall">–</dd></div>
-              <div><dt>Flags that were right</dt><dd id="fa-precision">–</dd></div>
-              <div><dt>Categories called correctly</dt><dd id="fa-accuracy">–</dd></div>
+              <div><dt>Rises correctly flagged</dt><dd id="fa-recall" data-pre>7 of 10</dd></div>
+              <div><dt>Flags that were right</dt><dd id="fa-precision" data-pre>7 of 8</dd></div>
+              <div><dt>Categories called correctly</dt><dd id="fa-accuracy" data-pre>11 of 15</dd></div>
             </dl>
             <p class="demo-finding" id="fa-finding" aria-live="polite"></p>
           </div>

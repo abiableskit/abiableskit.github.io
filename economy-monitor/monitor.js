@@ -68,6 +68,7 @@
   }
 
   function render(d) {
+    ["freshness", "changed", "readings", "tiles"].forEach((id) => $(id).replaceChildren());
     const f = $("freshness");
     [["Prices", d.updated.cpi], ["Trade", d.updated.trade], ["Freight", d.updated.freight], ["GDP", d.updated.gdp]]
       .forEach(([k, v]) => { const li = el("li"); li.innerHTML = `${k}: <strong>${v}</strong>`; f.appendChild(li); });

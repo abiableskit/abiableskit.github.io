@@ -57,10 +57,10 @@
         <div class="wrap">
           <h2 class="kf-title">At a glance</h2>
           <dl class="kf-grid">
-            <div><dd data-fig="figures.n_loans">–</dd><dt>Loans simulated, January 2025 to December 2026</dt></div>
-            <div><dd data-fig="figures.par30_latest" data-fmt="pct">–</dd><dt>Whole book at risk (PAR30), December 2026</dt></div>
-            <div><dd data-fig="figures.cash_par30_latest" data-fmt="pct">–</dd><dt>Cash loans at risk, against <span data-fig="figures.payroll_par30_latest" data-fmt="pct">–</span> for payroll loans</dt></div>
-            <div><dd><span data-fig="early_warning.times_more_likely" data-fmt="dec1">–</span>×</dd><dt>more write-offs when the first instalment is missed</dt></div>
+            <div><dd data-fig="figures.n_loans">2,831</dd><dt>Loans simulated, January 2025 to December 2026</dt></div>
+            <div><dd data-fig="figures.par30_latest" data-fmt="pct">3.4%</dd><dt>Whole book at risk (PAR30), December 2026</dt></div>
+            <div><dd data-fig="figures.cash_par30_latest" data-fmt="pct">14.7%</dd><dt>Cash loans at risk, against <span data-fig="figures.payroll_par30_latest" data-fmt="pct">1.5%</span> for payroll loans</dt></div>
+            <div><dd><span data-fig="early_warning.times_more_likely" data-fmt="dec1">43.2</span>×</dd><dt>more write-offs when the first instalment is missed</dt></div>
           </dl>
         </div>
       </div>
@@ -82,9 +82,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="bk-label" id="bk-measure"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt id="bk-month">Month</dt><dd id="bk-cash">–</dd></div>
-              <div><dt>Payroll loans</dt><dd id="bk-pay">–</dd></div>
-              <div><dt>Whole book</dt><dd id="bk-all">–</dd></div>
+              <div><dt id="bk-month">Month</dt><dd id="bk-cash" data-pre>14.7%</dd></div>
+              <div><dt>Payroll loans</dt><dd id="bk-pay" data-pre>1.5%</dd></div>
+              <div><dt>Whole book</dt><dd id="bk-all" data-pre>3.4%</dd></div>
             </dl>
             <p class="demo-finding" id="bk-finding" aria-live="polite"></p>
           </div>
@@ -99,11 +99,11 @@
           <table class="data-table">
             <thead><tr><th scope="col">Number</th><th scope="col">Formula</th><th scope="col" class="num">This book</th></tr></thead>
             <tbody>
-              <tr><th scope="row">PAR30 (portfolio at risk)</th><td>balance of loans more than 30 days late ÷ total balance</td><td class="num" data-fig="figures.par30_latest" data-fmt="pct">–</td></tr>
-              <tr><th scope="row">Collection rate, 2026</th><td>money collected ÷ money due</td><td class="num" data-fig="figures.collection_rate_2026" data-fmt="pct">–</td></tr>
-              <tr><th scope="row">Write-off rate, per year</th><td>loans written off ÷ average balance</td><td class="num" data-fig="figures.write_off_rate_pct" data-fmt="pct">–</td></tr>
-              <tr><th scope="row">Yield, per year</th><td>interest earned ÷ average balance</td><td class="num" data-fig="figures.yield_pct_per_year" data-fmt="pct">–</td></tr>
-              <tr><th scope="row">Cost per loan</th><td>operating costs ÷ loans issued</td><td class="num" data-fig="figures.cost_per_loan" data-fmt="pula">–</td></tr>
+              <tr><th scope="row">PAR30 (portfolio at risk)</th><td>balance of loans more than 30 days late ÷ total balance</td><td class="num" data-fig="figures.par30_latest" data-fmt="pct">3.4%</td></tr>
+              <tr><th scope="row">Collection rate, 2026</th><td>money collected ÷ money due</td><td class="num" data-fig="figures.collection_rate_2026" data-fmt="pct">86.8%</td></tr>
+              <tr><th scope="row">Write-off rate, per year</th><td>loans written off ÷ average balance</td><td class="num" data-fig="figures.write_off_rate_pct" data-fmt="pct">4.3%</td></tr>
+              <tr><th scope="row">Yield, per year</th><td>interest earned ÷ average balance</td><td class="num" data-fig="figures.yield_pct_per_year" data-fmt="pct">56.8%</td></tr>
+              <tr><th scope="row">Cost per loan</th><td>operating costs ÷ loans issued</td><td class="num" data-fig="figures.cost_per_loan" data-fmt="pula">P805</td></tr>
             </tbody>
           </table>
         </div>
@@ -126,9 +126,9 @@
             <p>Each bar is the loans issued in one month. The rule: alarm when two months of loans in a row miss their first
               instalment well above the usual rate (1.5 times the past year's average and at least 4 points above it).</p>
             <dl class="readout" aria-live="polite">
-              <div><dt id="fp-m">Loans issued</dt><dd id="fp-v">–</dd></div>
-              <div><dt>Usual rate before the alarm</dt><dd id="fp-base">–</dd></div>
-              <div><dt>Alarm threshold</dt><dd id="fp-bar">–</dd></div>
+              <div><dt id="fp-m">Loans issued</dt><dd id="fp-v" data-pre>12.0%</dd></div>
+              <div><dt>Usual rate before the alarm</dt><dd id="fp-base" data-pre>7.2%</dd></div>
+              <div><dt>Alarm threshold</dt><dd id="fp-bar" data-pre>11.2%</dd></div>
             </dl>
             <p class="demo-finding" id="fp-finding" aria-live="polite"></p>
           </div>
@@ -157,9 +157,9 @@
           </div>
           <div>
             <dl class="readout" aria-live="polite">
-              <div><dt>First-instalment alarm</dt><dd id="ta-fpd">–</dd></div>
-              <div><dt>PAR30 alarm</dt><dd id="ta-parm">–</dd></div>
-              <div><dt>Warning gained</dt><dd id="ta-lead">–</dd></div>
+              <div><dt>First-instalment alarm</dt><dd id="ta-fpd" data-pre>May 2026</dd></div>
+              <div><dt>PAR30 alarm</dt><dd id="ta-parm" data-pre>Jun 2026</dd></div>
+              <div><dt>Warning gained</dt><dd id="ta-lead" data-pre>1 month earlier</dd></div>
             </dl>
             <p class="demo-finding" id="ta-finding" aria-live="polite"></p>
           </div>
@@ -168,17 +168,17 @@
         <div class="skills recs">
           <div>
             <h3>The alarm</h3>
-            <ul><li>First-instalment rule: alarm at the end of <strong data-fig="figures.fpd_alarm_known">–</strong></li>
-              <li>PAR30 rule (1.5 times its 2025 level): alarm at the end of <strong data-fig="figures.par30_alarm">–</strong></li></ul>
+            <ul><li>First-instalment rule: alarm at the end of <strong data-fig="figures.fpd_alarm_known">May 2026</strong></li>
+              <li>PAR30 rule (1.5 times its 2025 level): alarm at the end of <strong data-fig="figures.par30_alarm">Jun 2026</strong></li></ul>
           </div>
           <div>
             <h3>Why it matters</h3>
-            <ul><li><strong data-fig="figures.cash_loans_between_alarms">–</strong> more Cash loans were issued under the relaxed checks in the month between the two alarms</li></ul>
+            <ul><li><strong data-fig="figures.cash_loans_between_alarms">54</strong> more Cash loans were issued under the relaxed checks in the month between the two alarms</li></ul>
           </div>
           <div>
             <h3>Per borrower</h3>
-            <ul><li>Missed the first instalment: <strong data-fig="early_warning.write_off_if_missed_first" data-fmt="pct">–</strong> later written off</li>
-              <li>Paid it: <span data-fig="early_warning.write_off_if_paid_first" data-fmt="pct">–</span> written off</li></ul>
+            <ul><li>Missed the first instalment: <strong data-fig="early_warning.write_off_if_missed_first" data-fmt="pct">43.3%</strong> later written off</li>
+              <li>Paid it: <span data-fig="early_warning.write_off_if_paid_first" data-fmt="pct">1.0%</span> written off</li></ul>
           </div>
           <div>
             <h3>What a lender does</h3>
@@ -196,7 +196,7 @@
           <p class="section-intro">The alarm above finds a bad batch after the loans are made. A credit score tries to stop them
             before. Each simulated loan has the details a microlender usually collects: income, existing debt repayments, months
             with the current employer and earlier loans repaid. I trained on 2025 loans, chose the model on 2025 alone, then scored
-            it once on <span data-fig="scoring.n_test" data-fmt="int">–</span> loans issued in 2026, including the months after
+            it once on <span data-fig="scoring.n_test" data-fmt="int">954</span> loans issued in 2026, including the months after
             the checks were relaxed.</p>
         </header>
 
@@ -213,9 +213,9 @@
               <div class="segmented" role="radiogroup" aria-labelledby="sc-label" id="sc-set"></div>
             </div>
             <dl class="readout" aria-live="polite">
-              <div><dt>Approved</dt><dd id="sc-appr">–</dd></div>
-              <div><dt>Bad rate, approved</dt><dd id="sc-bad">–</dd></div>
-              <div><dt>Profit change</dt><dd id="sc-profit">–</dd></div>
+              <div><dt>Approved</dt><dd id="sc-appr" data-pre>100%</dd></div>
+              <div><dt>Bad rate, approved</dt><dd id="sc-bad" data-pre>7.5%</dd></div>
+              <div><dt>Profit change</dt><dd id="sc-profit" data-pre>+P0</dd></div>
             </dl>
             <p class="demo-finding" id="sc-finding" aria-live="polite"></p>
           </div>
@@ -268,9 +268,9 @@
         <div>
           <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
           <ul class="sources">
-            <li>Interest: <strong data-fig="assumptions.flat_rate_per_month_pct" data-fmt="dec1">–</strong>% a month, flat on the amount borrowed</li>
-            <li>Operating costs: <strong data-fig="assumptions.operating_cost_per_month" data-fmt="pula">–</strong> a month</li>
-            <li>Write-off after <strong data-fig="assumptions.write_off_after_missed">–</strong> missed instalments</li>
+            <li>Interest: <strong data-fig="assumptions.flat_rate_per_month_pct" data-fmt="dec1">3.0</strong>% a month, flat on the amount borrowed</li>
+            <li>Operating costs: <strong data-fig="assumptions.operating_cost_per_month" data-fmt="pula">P95,000</strong> a month</li>
+            <li>Write-off after <strong data-fig="assumptions.write_off_after_missed">4</strong> missed instalments</li>
           </ul>
           <p class="note">Modelling assumptions, not market rates. Lenders in Botswana are licensed by NBFIRA, whose rules
             cover disclosure to borrowers; a real dashboard would follow the lender's own policies and reporting.</p>
