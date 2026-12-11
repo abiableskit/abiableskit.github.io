@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botswana Unemployment · Abia Bleskit</title>
+  <meta name="description" content="Botswana's unemployment from 2005 to 2025: the trend, who it hits hardest, and why Statistics Botswana's and the ILO's figures differ. Real public data.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botswana Unemployment: the trend and who it hits">
+  <meta property="og:description" content="Twenty years of unemployment for all workers, young people, women and men, with the official survey figures side by side.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/botswana-unemployment/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/botswana-unemployment/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#trend">Trend</a>
+        <a href="#official">Official figures</a>
+        <a href="#next">Next</a>
+        <a href="#sources">Sources</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Economics · Real public data · ILO and Statistics Botswana</p>
+        <h1 class="h1-wide">Botswana's unemployment: twenty years, and who it hits hardest</h1>
+        <p class="lead">
+          Unemployment is the problem Botswana talks about most, but the numbers quoted vary from about one in five to more
+          than one in four. This page puts the long-run trend, for all workers, young people, women and men, next to the
+          official survey figures, and explains why they differ. It is the first step of a project on what drives
+          unemployment and which policy choices could reduce it.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#trend">See the trend</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance, ILO estimates for <span data-fig="figures.latest_year">–</span></h2>
+          <dl class="kf-grid">
+            <div><dd data-fig="figures.total_latest" data-fmt="pct">–</dd><dt>of the labour force unemployed</dt></div>
+            <div><dd data-fig="figures.youth_latest" data-fmt="pct">–</dd><dt>of 15 to 24 year-olds in the labour force unemployed</dt></div>
+            <div><dd>+<span data-fig="figures.youth_change_since_2019" data-fmt="dec1">–</span></dd><dt>points for young people since 2019, against +<span data-fig="figures.total_change_since_2019" data-fmt="dec1">–</span> overall</dt></div>
+            <div><dd><span data-fig="figures.gender_gap_latest" data-fmt="dec1">–</span></dd><dt>points higher for women than for men</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="trend" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · Twenty years</p>
+          <h2>The trend, by group</h2>
+        </header>
+        <article class="demo" aria-labelledby="tr-title">
+          <div class="demo-text">
+            <h3 id="tr-title">Pick a comparison</h3>
+            <p id="tr-explain"></p>
+            <div class="control">
+              <span class="control-label" id="tr-label">Compare</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="tr-label" id="tr-view"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="tr-a-l">–</dt><dd id="tr-a">–</dd></div>
+              <div><dt id="tr-b-l">–</dt><dd id="tr-b">–</dd></div>
+              <div><dt>Gap</dt><dd id="tr-gap">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="tr-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="tr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="tr-cap"></svg>
+            <figcaption id="tr-cap"></figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs">
+          <div><h3>Lowest point</h3><ul><li><strong data-fig="figures.total_low" data-fmt="pct">–</strong> in <span data-fig="figures.total_low_year">–</span>, the lowest since 2005</li></ul></div>
+          <div><h3>2020</h3><ul><li>Youth unemployment rose <strong><span data-fig="figures.youth_jump_2019_2020" data-fmt="dec1">–</span> points</strong> in one year and has not come back down</li></ul></div>
+          <div><h3>Young people</h3><ul><li>About <strong><span data-fig="figures.youth_ratio_latest" data-fmt="dec1">–</span>×</strong> the overall rate in <span data-fig="figures.latest_year">–</span></li></ul></div>
+          <div><h3>Read with care</h3><ul><li>These are modelled estimates; the latest year is the least certain. They show direction, not causes.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="official" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Context · Why the numbers differ</p>
+          <h2>Statistics Botswana's own figures</h2>
+          <p class="section-intro">The national surveys use Botswana's definitions: youth means ages 15 to 35, not 15 to 24.
+            Different surveys also measure different periods and samples, so a quarterly figure and a household-survey figure
+            should not be compared directly. Both kinds agree on direction: unemployment is higher than a decade ago.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Survey</th><th scope="col">Measure</th><th scope="col" class="num">Rate</th><th scope="col">Source</th></tr></thead>
+            <tbody id="of-rows"></tbody>
+          </table>
+        </div>
+        <p class="chart-note">The 2024/25 household survey reports unemployment up <span data-fig="figures.bmths_change" data-fmt="dec1">–</span> points since 2015/16. The ILO's
+          modelled series puts the rise from 2015 to 2024 at 4.9 points; the methods differ, so treat each as its own series.</p>
+      </div>
+    </section>
+
+    <section id="next" class="section">
+      <div class="wrap two-col">
+        <div class="prose">
+          <h2 class="subhead-sm" style="margin-top:0">Next: the causes, tested with data</h2>
+          <p>A chart of the trend cannot say why unemployment rose. The next phase tests specific questions, each against
+            public data, and reports what the data can and cannot settle:</p>
+          <ul class="sources">
+            <li>Does unemployment move with diamond exports? (Monthly trade from <a href="../botswana-open-stats/">Botswana Open Stats</a>.)</li>
+            <li>Which sectors added and lost formal jobs? (Statistics Botswana formal employment surveys.)</li>
+            <li>How do firms describe their hiring obstacles? (World Bank Enterprise Survey.)</li>
+            <li>What have comparable countries done that worked, and under what conditions?</li>
+          </ul>
+        </div>
+        <div class="honesty" style="margin-top:0">
+          <strong>What this page does not claim.</strong> It reports levels and changes from published sources. It does not
+          say what caused them or which policy would work; those are the questions for the next phase, and they need more
+          than a time series to answer.
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head"><p class="kicker">Sources and method</p><h2>Where every number comes from</h2></header>
+        <div class="two-col">
+          <div class="method prose">
+            <ol>
+              <li><strong>Download.</strong> Four ILO modelled series from the World Bank WDI API, stored as a dated snapshot so
+                the page can be rebuilt offline (<code>python build_data.py --refresh</code> downloads them again).</li>
+              <li><strong>Type in.</strong> The Statistics Botswana figures, each with a link to the publication it comes from.</li>
+              <li><strong>Check.</strong> Six automated tests: every year present, every rate a valid percentage, the total
+                always between the rates for women and men (it is their weighted average), youth always above the total, and every
+                quoted figure recomputed.</li>
+            </ol>
+            <p class="note">Snapshot retrieved <span data-fig="source.retrieved">–</span>; the World Bank last updated these series on <span data-fig="source.last_updated_by_source">–</span>.</p>
+          </div>
+          <ul class="sources" id="src-list">
+            <li><a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment, total (modelled ILO estimate), Botswana</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment, youth 15–24 (modelled ILO estimate), Botswana</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.FE.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment, female (modelled ILO estimate), Botswana</a></li>
+            <li><a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.MA.ZS?locations=BW" target="_blank" rel="noopener">World Bank: Unemployment, male (modelled ILO estimate), Botswana</a></li>
+            <li><a href="https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf" target="_blank" rel="noopener">Statistics Botswana: Multi-Topic Household Survey 2024/25, labour brief</a></li>
+            <li><a href="https://www.statsbots.org.bw/latest-release?page=7" target="_blank" rel="noopener">Statistics Botswana: latest releases (Quarterly Multi-Topic Survey Q1 2024)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/minicharts.js"></script>
+  <script src="unemployment.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

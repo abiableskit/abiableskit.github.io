@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microlender Loan Book · Abia Bleskit</title>
+  <meta name="description" content="A loan book dashboard for a microlender: PAR30, collections and write-offs, plus an early-warning rule that spots a bad lending decision a month before PAR30 does. Simulated data.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Microlender Loan Book: see bad loans coming">
+  <meta property="og:description" content="PAR30, collections, write-offs and an early-warning rule on a simulated two-year loan book.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/loan-book/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/loan-book/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#book">The book</a>
+        <a href="#warning">Early warning</a>
+        <a href="#method">Method</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Finance · Credit risk · Simulated data</p>
+        <h1 class="h1-wide">A microlender's loan book, and how to see bad loans coming</h1>
+        <p class="lead">
+          A small lender's profit depends on one thing more than any other: how many loans go bad. This dashboard tracks the
+          five numbers that matter for a fictional lender with two products over two years. It also tests a question a lender
+          should ask: when a lending decision goes wrong, which number shows it first?
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book">See the book</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/loan-book" target="_blank" rel="noopener">Code</a>
+          <a class="btn btn-secondary" href="loans.csv" download>Loans (CSV)</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance</h2>
+          <dl class="kf-grid">
+            <div><dd data-fig="figures.n_loans">–</dd><dt>Loans simulated, January 2025 to December 2026</dt></div>
+            <div><dd data-fig="figures.par30_latest" data-fmt="pct">–</dd><dt>Whole book at risk (PAR30), December 2026</dt></div>
+            <div><dd data-fig="figures.cash_par30_latest" data-fmt="pct">–</dd><dt>Cash loans at risk, against <span data-fig="figures.payroll_par30_latest" data-fmt="pct">–</span> for payroll loans</dt></div>
+            <div><dd><span data-fig="early_warning.times_more_likely" data-fmt="dec1">–</span>×</dd><dt>more write-offs when the first instalment is missed</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Dashboard · Month by month</p>
+          <h2>The book, product by product</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="bk-title">
+          <div class="demo-text">
+            <h3 id="bk-title">Pick a number</h3>
+            <p id="bk-explain"></p>
+            <div class="control">
+              <span class="control-label" id="bk-label">Measure</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="bk-label" id="bk-measure"></div>
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="bk-month">Month</dt><dd id="bk-cash">–</dd></div>
+              <div><dt>Payroll loans</dt><dd id="bk-pay">–</dd></div>
+              <div><dt>Whole book</dt><dd id="bk-all">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="bk-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="bk-chart" viewBox="0 0 560 330" role="img" aria-labelledby="bk-cap"></svg>
+            <figcaption id="bk-cap"><span class="lk amber"></span>Cash loans <span class="lk" style="margin-left:12px"></span>Payroll loans
+              <span class="lk grey" style="margin-left:12px"></span>Whole book. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Number</th><th scope="col">Formula</th><th scope="col" class="num">This book</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PAR30 (portfolio at risk)</th><td>balance of loans more than 30 days late ÷ total balance</td><td class="num" data-fig="figures.par30_latest" data-fmt="pct">–</td></tr>
+              <tr><th scope="row">Collection rate, 2026</th><td>money collected ÷ money due</td><td class="num" data-fig="figures.collection_rate_2026" data-fmt="pct">–</td></tr>
+              <tr><th scope="row">Write-off rate, per year</th><td>loans written off ÷ average balance</td><td class="num" data-fig="figures.write_off_rate_pct" data-fmt="pct">–</td></tr>
+              <tr><th scope="row">Yield, per year</th><td>interest earned ÷ average balance</td><td class="num" data-fig="figures.yield_pct_per_year" data-fmt="pct">–</td></tr>
+              <tr><th scope="row">Cost per loan</th><td>operating costs ÷ loans issued</td><td class="num" data-fig="figures.cost_per_loan" data-fmt="pula">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="warning" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Diagnostic · Which number warns first</p>
+          <h2>A relaxed credit check, caught a month before PAR30</h2>
+          <p class="section-intro">In March 2026 the simulated lender relaxed its affordability checks on Cash loans. PAR30 can't
+            show that straight away, because a new loan needs at least two missed instalments to count as at risk. One
+            instalment is enough to show whether new borrowers are paying.</p>
+        </header>
+
+        <article class="demo" aria-labelledby="fp-title">
+          <div class="demo-text">
+            <h3 id="fp-title">Cash loans that missed their first instalment</h3>
+            <p>Each bar is the loans issued in one month. The rule: alarm when two months of loans in a row miss their first
+              instalment well above the usual rate (1.5 times the past year's average and at least 4 points above it).</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="fp-m">Loans issued</dt><dd id="fp-v">–</dd></div>
+              <div><dt>Usual rate before the alarm</dt><dd data-fig="fpd_alarm.baseline_pct" data-fmt="pct">–</dd></div>
+              <div><dt>Alarm threshold</dt><dd data-fig="fpd_alarm.threshold_pct" data-fmt="pct">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="fp-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="fp-chart" viewBox="0 0 560 330" role="img" aria-labelledby="fp-cap"></svg>
+            <figcaption id="fp-cap"><span class="sw"></span>Before the change <span class="sw flag" style="margin-left:12px"></span>Issued
+              after checks were relaxed <span class="lk grey" style="margin-left:12px"></span>Alarm threshold. Month of issue.</figcaption>
+          </figure>
+        </article>
+
+        <div class="skills recs">
+          <div>
+            <h3>The alarm</h3>
+            <ul><li>First-instalment rule: alarm at the end of <strong data-fig="figures.fpd_alarm_known">–</strong></li>
+              <li>PAR30 rule (1.5 times its 2025 level): alarm at the end of <strong data-fig="figures.par30_alarm">–</strong></li></ul>
+          </div>
+          <div>
+            <h3>Why it matters</h3>
+            <ul><li><strong data-fig="figures.cash_loans_between_alarms">–</strong> more Cash loans were issued under the relaxed checks in the month between the two alarms</li></ul>
+          </div>
+          <div>
+            <h3>Per borrower</h3>
+            <ul><li>Missed the first instalment: <strong data-fig="early_warning.write_off_if_missed_first" data-fmt="pct">–</strong> later written off</li>
+              <li>Paid it: <span data-fig="early_warning.write_off_if_paid_first" data-fmt="pct">–</span> written off</li></ul>
+          </div>
+          <div>
+            <h3>What a lender does</h3>
+            <ul><li>Call every borrower who misses a first instalment within a week</li><li>Review any change to credit checks against the next two months of first instalments</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="wrap two-col">
+        <div class="method prose">
+          <h2 class="subhead-sm" style="margin-top:0">How it works</h2>
+          <ol>
+            <li><strong>Simulate.</strong> Each month about 70 Payroll and 50 Cash loans are issued. Most borrowers pay almost
+              every month; a smaller risky group misses often. Borrowers who fall behind sometimes catch up in full.</li>
+            <li><strong>Close loans.</strong> A loan is repaid when every instalment is paid, and written off after four
+              missed instalments (about 120 days).</li>
+            <li><strong>Measure.</strong> Month-end balance, PAR30, collections and write-offs for each product and the whole
+              book; first-instalment misses and 60-day arrears by month of issue.</li>
+            <li><strong>Test.</strong> Nine automated checks: no payment before a loan starts or after it closes, repaid loans
+              are paid in full, both alarm rules find the designed change, and the rule stays quiet on Payroll loans.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
+          <ul class="sources">
+            <li>Interest: <strong data-fig="assumptions.flat_rate_per_month_pct" data-fmt="dec1">–</strong>% a month, flat on the amount borrowed</li>
+            <li>Operating costs: <strong data-fig="assumptions.operating_cost_per_month" data-fmt="pula">–</strong> a month</li>
+            <li>Write-off after <strong data-fig="assumptions.write_off_after_missed">–</strong> missed instalments</li>
+          </ul>
+          <p class="note">Modelling assumptions, not market rates. Lenders in Botswana are licensed by NBFIRA, whose rules
+            cover disclosure to borrowers; a real dashboard would follow the lender's own policies and reporting.</p>
+        </div>
+        <div class="honesty" style="grid-column: 1 / -1">
+          <strong>About the data.</strong> Tshwaragano Cash Loans is fictional and every loan is simulated, because real loan
+          books are confidential. The relaxed credit check was designed into the simulator, so finding it proves the rules
+          work on a known problem. The one-month lead is specific to this simulation; on a real book the lead depends on loan
+          terms and how quickly a bad decision changes who borrows.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/minicharts.js"></script>
+  <script src="loans.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

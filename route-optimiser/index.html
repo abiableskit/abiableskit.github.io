@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route Optimiser · Abia Bleskit</title>
+  <meta name="description" content="Operations research for a distributor: which depot should serve which town, solved as a mixed-integer linear programme and compared with the nearest-depot rule. Simulated demand.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Route Optimiser: two depots, ten towns, the cheapest plan">
+  <meta property="og:description" content="A mixed-integer linear programme beats the nearest-depot rule of thumb, and prices extra depot space.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/route-optimiser/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/route-optimiser/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+  <style>
+    .map-town { fill: var(--white); stroke: var(--navy); stroke-width: 1.5; }
+    .map-depot { fill: var(--navy); }
+    .map-label { fill: var(--ink); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--white); stroke-width: 4px; }
+    .map-sub { fill: var(--muted); font-size: 11px; font-weight: 400; }
+    .flow-g { stroke: var(--navy); stroke-linecap: round; opacity: .75; }
+    .flow-f { stroke: #c47f17; stroke-linecap: round; opacity: .85; }
+    .map-border { fill: #f3f5f8; stroke: #d8dde4; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#plan">The plan</a>
+        <a href="#space">Depot space</a>
+        <a href="#trips">Try it</a>
+        <a href="#method">Method</a>
+        <a href="../#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Operations research · Logistics · Simulated demand</p>
+        <h1 class="h1-wide">Two depots, ten towns: the cheapest way to deliver</h1>
+        <p class="lead">
+          Most distributors serve each town from its nearest depot. It sounds sensible, but when a depot runs short the
+          overflow ends up on long, half-empty trips. This project solves the problem properly, as a mixed-integer linear
+          programme, and shows how much the rule of thumb costs and what extra depot space is worth.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#plan">See the plan</a>
+          <a class="btn btn-secondary" href="https://github.com/abiableskit/abiableskit.github.io/tree/main/route-optimiser" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">At a glance, Francistown at 400 tonnes a week</h2>
+          <dl class="kf-grid">
+            <div><dd data-fig="figures.saving" data-fmt="pula">–</dd><dt>Saved every week against the nearest-depot rule</dt></div>
+            <div><dd data-fig="figures.saving_pct" data-fmt="pct">–</dd><dt>Lower delivery cost, same number of trucks</dt></div>
+            <div><dd data-fig="figures.saving_year" data-fmt="pula">–</dd><dt>A year, over 52 weeks</dt></div>
+            <div><dd data-fig="figures.value_of_50t" data-fmt="pula">–</dd><dt>Weekly value of 50 more tonnes of Francistown space</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · Who serves whom</p>
+          <h2>The weekly delivery plan</h2>
+        </header>
+
+        <article class="demo" aria-labelledby="pl-title">
+          <div class="demo-text">
+            <h3 id="pl-title">Compare the two plans</h3>
+            <p>Lines run from each depot to the towns it serves; thicker lines carry more tonnes. Change Francistown's weekly
+              capacity to see how both plans respond.</p>
+            <div class="control">
+              <span class="control-label" id="pl-label">Plan</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="pl-label" id="pl-plan"></div>
+            </div>
+            <div class="slider-row">
+              <label for="pl-cap">Francistown capacity: <output id="pl-cap-out" for="pl-cap">400</output> tonnes a week</label>
+              <input type="range" id="pl-cap" min="100" max="600" step="50" value="400">
+            </div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Optimised cost a week</dt><dd id="pl-opt">–</dd></div>
+              <div><dt>Nearest-depot rule</dt><dd id="pl-rule">–</dd></div>
+              <div><dt>Difference</dt><dd id="pl-diff">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="pl-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="pl-map" viewBox="0 0 560 440" role="img" aria-labelledby="pl-cap-text"></svg>
+            <figcaption id="pl-cap-text"><span class="lk"></span>From Gaborone <span class="lk amber" style="margin-left:12px"></span>From
+              Francistown. Schematic: town positions are approximate and lines are straight, not roads.</figcaption>
+          </figure>
+        </article>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Town</th><th scope="col" class="num">Demand (t)</th><th scope="col">Served from</th><th scope="col" class="num">Trucks</th><th scope="col" class="num">Est. km one way</th><th scope="col" class="num">Cost a week</th></tr></thead>
+            <tbody id="pl-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="space" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Decision · Is a bigger depot worth it?</p>
+          <h2>Weekly cost against Francistown's capacity</h2>
+        </header>
+        <article class="demo" aria-labelledby="sp-title">
+          <div class="demo-text">
+            <h3 id="sp-title">What each extra 50 tonnes saves</h3>
+            <p>The optimised cost falls steadily as Francistown takes on more of the north, until it can serve every town it
+              is closest to. The rule of thumb does not even get cheaper every time: at 450 tonnes it costs more than at 400,
+              because the overflow lands on worse trips.</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="sp-cap">Capacity</dt><dd id="sp-opt">–</dd></div>
+              <div><dt>Rule of thumb</dt><dd id="sp-rule">–</dd></div>
+              <div><dt>Saved by 50 t more</dt><dd id="sp-marg">–</dd></div>
+            </dl>
+            <p class="demo-finding">A manager can compare the saving from 50 more tonnes of space with what that space would cost
+              to rent or build. Below <span data-fig="figures.min_francistown_feasible">–</span> tonnes the two depots together cannot meet demand.</p>
+          </div>
+          <figure class="demo-chart">
+            <svg id="sp-chart" viewBox="0 0 560 330" role="img" aria-labelledby="sp-cap-text"></svg>
+            <figcaption id="sp-cap-text"><span class="lk"></span>Optimised <span class="lk amber" style="margin-left:12px"></span>Nearest-depot
+              rule. Pula a week; Francistown capacity in tonnes a week.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="trips" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Try it · The same idea, small enough to solve by hand</p>
+          <h2>Which loads should a truck carry this week?</h2>
+        </header>
+        <article class="demo" aria-labelledby="tm-title">
+          <div class="demo-text">
+            <h3 id="tm-title">Cement or food?</h3>
+            <p>A cement trip earns more per trip but takes twice as long. With limited truck-hours, the best mix is not the one
+              that earns most per trip. The page checks every whole-number combination and picks the best.</p>
+            <div class="slider-row"><label for="tm-hours">Truck-hours this week: <output id="tm-hours-out">40</output></label><input type="range" id="tm-hours" min="10" max="80" step="2" value="40"></div>
+            <div class="slider-row"><label for="tm-cp">Profit per cement trip (4 h): <output id="tm-cp-out">P400</output></label><input type="range" id="tm-cp" min="100" max="900" step="50" value="400"></div>
+            <div class="slider-row"><label for="tm-fp">Profit per food trip (2 h): <output id="tm-fp-out">P300</output></label><input type="range" id="tm-fp" min="100" max="600" step="25" value="300"></div>
+            <p class="note">Demand allows at most 8 cement trips and 15 food trips a week.</p>
+          </div>
+          <div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Best plan</dt><dd id="tm-best">–</dd></div>
+              <div><dt>Profit</dt><dd id="tm-profit">–</dd></div>
+              <div><dt id="tm-alt-l">Cement first</dt><dd id="tm-alt">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="tm-finding" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="method" class="section section-alt">
+      <div class="wrap two-col">
+        <div class="method prose">
+          <h2 class="subhead-sm" style="margin-top:0">How it works</h2>
+          <ol>
+            <li><strong>Model.</strong> For every depot and town: tonnes sent (any amount) and trucks sent (whole numbers).
+              Every town gets its demand, no depot ships more than its capacity, and the tonnes must fit in the trucks.</li>
+            <li><strong>Objective.</strong> Minimise the cost of all round trips: 2 × distance × <span data-fig="assumptions.pula_per_km" data-fmt="dec2">–</span> pula per km for each truck.</li>
+            <li><strong>Solve.</strong> SciPy's mixed-integer solver (HiGHS), once for each Francistown capacity from 0 to 600 tonnes.</li>
+            <li><strong>Compare.</strong> The nearest-depot rule: closest towns first, each from its nearest depot, overflow
+              from the other.</li>
+            <li><strong>Test.</strong> 15 automated checks: every plan meets demand within capacity, the optimiser never loses to
+              the rule, and on a small case it matches a brute-force search of every possible split.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="subhead-sm" style="margin-top:0">Assumptions</h2>
+          <ul class="sources">
+            <li>Trucks carry <strong data-fig="assumptions.truck_tonnes">–</strong> tonnes</li>
+            <li>Distances: straight line between approximate town coordinates × <strong data-fig="assumptions.road_factor" data-fmt="dec2">–</strong> for roads</li>
+            <li>Weekly demand per town: simulated, <span data-fig="figures.demand">–</span> tonnes in total</li>
+          </ul>
+          <p class="note">With a client, real road distances, delivery windows and truck types would replace these.</p>
+        </div>
+        <div class="honesty" style="grid-column: 1 / -1">
+          <strong>About the data.</strong> The distributor and its demand are invented, and distances are estimates, so the pula
+          figures show the method, not real costs. The comparison is fair: both plans use the same trucks, costs and capacities.
+          Real routing adds multi-stop trips and time windows, which turn this into a vehicle routing problem.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/minicharts.js"></script>
+  <script src="routes.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

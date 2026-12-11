@@ -1,0 +1,2199 @@
+{
+ "simulated": true,
+ "assumptions": {
+  "truck_tonnes": 30,
+  "pula_per_km": 11.0,
+  "road_factor": 1.25
+ },
+ "towns": [
+  {
+   "name": "Gaborone",
+   "lat": -24.654,
+   "lon": 25.908,
+   "demand": 220
+  },
+  {
+   "name": "Molepolole",
+   "lat": -24.406,
+   "lon": 25.495,
+   "demand": 90
+  },
+  {
+   "name": "Lobatse",
+   "lat": -25.224,
+   "lon": 25.674,
+   "demand": 70
+  },
+  {
+   "name": "Mahalapye",
+   "lat": -23.105,
+   "lon": 26.814,
+   "demand": 80
+  },
+  {
+   "name": "Palapye",
+   "lat": -22.546,
+   "lon": 27.125,
+   "demand": 85
+  },
+  {
+   "name": "Serowe",
+   "lat": -22.387,
+   "lon": 26.711,
+   "demand": 75
+  },
+  {
+   "name": "Francistown",
+   "lat": -21.17,
+   "lon": 27.508,
+   "demand": 160
+  },
+  {
+   "name": "Maun",
+   "lat": -19.983,
+   "lon": 23.425,
+   "demand": 110
+  },
+  {
+   "name": "Kasane",
+   "lat": -17.798,
+   "lon": 25.152,
+   "demand": 60
+  },
+  {
+   "name": "Ghanzi",
+   "lat": -21.697,
+   "lon": 21.646,
+   "demand": 50
+  }
+ ],
+ "depots": {
+  "Gaborone": 900,
+  "Francistown": 400
+ },
+ "demand": 1000,
+ "scenarios": [
+  {
+   "francistown_capacity": 0,
+   "optimal": {
+    "feasible": false
+   },
+   "rule": {
+    "feasible": false
+   }
+  },
+  {
+   "francistown_capacity": 50,
+   "optimal": {
+    "feasible": false
+   },
+   "rule": {
+    "feasible": false
+   }
+  },
+  {
+   "francistown_capacity": 100,
+   "optimal": {
+    "feasible": true,
+    "cost": 230514,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Francistown",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 525.8,
+      "cost": 23135
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 100.0,
+      "trucks": 4,
+      "km_one_way": 7.5,
+      "cost": 660
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 230514,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 100,
+      "trucks": 4,
+      "km_one_way": 7.5,
+      "cost": 660
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Francistown",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 525.8,
+      "cost": 23135
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 150,
+   "optimal": {
+    "feasible": true,
+    "cost": 215435,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Francistown",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 525.8,
+      "cost": 11568
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 723.4,
+      "cost": 47744
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 130.0,
+      "trucks": 5,
+      "km_one_way": 7.5,
+      "cost": 825
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 20.0,
+      "trucks": 1,
+      "km_one_way": 556.3,
+      "cost": 12239
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 219112,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 150,
+      "trucks": 5,
+      "km_one_way": 7.5,
+      "cost": 825
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Francistown",
+      "tonnes": 10,
+      "trucks": 1,
+      "km_one_way": 525.8,
+      "cost": 11568
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 200,
+   "optimal": {
+    "feasible": true,
+    "cost": 198979,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 958.0,
+      "cost": 21076
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 561.2,
+      "cost": 12346
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 209106,
+    "trucks": 38,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 40,
+      "trucks": 2,
+      "km_one_way": 197.5,
+      "cost": 8690
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 45,
+      "trucks": 2,
+      "km_one_way": 331.5,
+      "cost": 14586
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 250,
+   "optimal": {
+    "feasible": true,
+    "cost": 186573,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 723.4,
+      "cost": 47744
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 556.3,
+      "cost": 12239
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 203221,
+    "trucks": 38,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 5,
+      "trucks": 1,
+      "km_one_way": 198.0,
+      "cost": 4356
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 300,
+   "optimal": {
+    "feasible": true,
+    "cost": 179221,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 331.3,
+      "cost": 21866
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 723.4,
+      "cost": 15915
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 556.3,
+      "cost": 36716
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 193000,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 55,
+      "trucks": 2,
+      "km_one_way": 198.0,
+      "cost": 8712
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 20,
+      "trucks": 1,
+      "km_one_way": 331.3,
+      "cost": 7289
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 723.4,
+      "cost": 63659
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 350,
+   "optimal": {
+    "feasible": true,
+    "cost": 172612,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 331.5,
+      "cost": 21879
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 55.0,
+      "trucks": 2,
+      "km_one_way": 331.3,
+      "cost": 14577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 20.0,
+      "trucks": 1,
+      "km_one_way": 198.0,
+      "cost": 4356
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 186391,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 30,
+      "trucks": 1,
+      "km_one_way": 556.3,
+      "cost": 12239
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 723.4,
+      "cost": 47744
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 400,
+   "optimal": {
+    "feasible": true,
+    "cost": 166716,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Palapye",
+      "tonnes": 30.0,
+      "trucks": 1,
+      "km_one_way": 331.5,
+      "cost": 7293
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 331.3,
+      "cost": 14577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 55.0,
+      "trucks": 2,
+      "km_one_way": 197.5,
+      "cost": 8690
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 15.0,
+      "trucks": 1,
+      "km_one_way": 198.0,
+      "cost": 4356
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 179039,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 556.3,
+      "cost": 36716
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Maun",
+      "tonnes": 30,
+      "trucks": 1,
+      "km_one_way": 723.4,
+      "cost": 15915
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 450,
+   "optimal": {
+    "feasible": true,
+    "cost": 163768,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Serowe",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 331.3,
+      "cost": 14577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 15.0,
+      "trucks": 1,
+      "km_one_way": 198.0,
+      "cost": 4356
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 187708,
+    "trucks": 38,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 20,
+      "trucks": 1,
+      "km_one_way": 561.2,
+      "cost": 12346
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Kasane",
+      "tonnes": 40,
+      "trucks": 2,
+      "km_one_way": 958.0,
+      "cost": 42152
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 500,
+   "optimal": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 550,
+   "optimal": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  },
+  {
+   "francistown_capacity": 600,
+   "optimal": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220.0,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90.0,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70.0,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80.0,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50.0,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85.0,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75.0,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160.0,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110.0,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60.0,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     }
+    ]
+   },
+   "rule": {
+    "feasible": true,
+    "cost": 157903,
+    "trucks": 37,
+    "flows": [
+     {
+      "depot": "Gaborone",
+      "town": "Gaborone",
+      "tonnes": 220,
+      "trucks": 8,
+      "km_one_way": 7.5,
+      "cost": 1320
+     },
+     {
+      "depot": "Francistown",
+      "town": "Francistown",
+      "tonnes": 160,
+      "trucks": 6,
+      "km_one_way": 7.5,
+      "cost": 990
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Molepolole",
+      "tonnes": 90,
+      "trucks": 3,
+      "km_one_way": 62.6,
+      "cost": 4132
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Lobatse",
+      "tonnes": 70,
+      "trucks": 3,
+      "km_one_way": 84.5,
+      "cost": 5577
+     },
+     {
+      "depot": "Francistown",
+      "town": "Palapye",
+      "tonnes": 85,
+      "trucks": 3,
+      "km_one_way": 197.5,
+      "cost": 13035
+     },
+     {
+      "depot": "Francistown",
+      "town": "Serowe",
+      "tonnes": 75,
+      "trucks": 3,
+      "km_one_way": 198.0,
+      "cost": 13068
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Mahalapye",
+      "tonnes": 80,
+      "trucks": 3,
+      "km_one_way": 244.2,
+      "cost": 16117
+     },
+     {
+      "depot": "Francistown",
+      "town": "Maun",
+      "tonnes": 110,
+      "trucks": 4,
+      "km_one_way": 556.3,
+      "cost": 48954
+     },
+     {
+      "depot": "Francistown",
+      "town": "Kasane",
+      "tonnes": 60,
+      "trucks": 2,
+      "km_one_way": 561.2,
+      "cost": 24693
+     },
+     {
+      "depot": "Gaborone",
+      "town": "Ghanzi",
+      "tonnes": 50,
+      "trucks": 2,
+      "km_one_way": 682.2,
+      "cost": 30017
+     }
+    ]
+   }
+  }
+ ],
+ "figures": {
+  "demand": 1000,
+  "towns": 10,
+  "optimal_cost": 166716,
+  "rule_cost": 179039,
+  "saving": 12323,
+  "saving_pct": 6.9,
+  "saving_year": 640796,
+  "optimal_trucks": 37,
+  "rule_trucks": 37,
+  "min_francistown_feasible": 100,
+  "value_of_50t": 2948
+ }
+}

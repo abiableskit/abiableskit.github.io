@@ -1,0 +1,372 @@
+{
+ "company": "Kgosi Haulage (fictional)",
+ "year": 2026,
+ "simulated": true,
+ "seed": 2026,
+ "assumptions": {
+  "diesel_pula_per_litre": 15.0,
+  "revenue_pula_per_loaded_km": 22.0,
+  "maintenance_pula_per_km": 2.8,
+  "fixed_pula_per_truck_month": 28000
+ },
+ "rules": {
+  "fuel_vs_fleet": 1.1,
+  "utilisation_min": 70.0,
+  "empty_running_max": 40.0,
+  "on_time_min": 85.0
+ },
+ "routes": {
+  "A": "Route A \u00b7 long haul north",
+  "B": "Route B \u00b7 Gaborone regional",
+  "C": "Route C \u00b7 cross-border"
+ },
+ "fleet": {
+  "cost_per_km": 11.12,
+  "fuel_l_per_100km": 36.72,
+  "empty_running_pct": 33.0,
+  "utilisation_pct": 88.41,
+  "on_time_pct": 91.51,
+  "revenue_per_truck": 1762108.33
+ },
+ "trucks": [
+  {
+   "truck": "T01",
+   "route": "A",
+   "cost_per_km": 11.47,
+   "fuel_l_per_100km": 38.78,
+   "empty_running_pct": 22.63,
+   "utilisation_pct": 86.44,
+   "on_time_pct": 94.81,
+   "revenue_per_truck": 2005520.0
+  },
+  {
+   "truck": "T02",
+   "route": "B",
+   "cost_per_km": 11.05,
+   "fuel_l_per_100km": 37.17,
+   "empty_running_pct": 37.11,
+   "utilisation_pct": 88.01,
+   "on_time_pct": 94.69,
+   "revenue_per_truck": 1739100.0
+  },
+  {
+   "truck": "T03",
+   "route": "C",
+   "cost_per_km": 10.84,
+   "fuel_l_per_100km": 33.66,
+   "empty_running_pct": 44.23,
+   "utilisation_pct": 88.64,
+   "on_time_pct": 81.03,
+   "revenue_per_truck": 1378080.0
+  },
+  {
+   "truck": "T04",
+   "route": "A",
+   "cost_per_km": 11.18,
+   "fuel_l_per_100km": 37.42,
+   "empty_running_pct": 24.47,
+   "utilisation_pct": 89.91,
+   "on_time_pct": 92.96,
+   "revenue_per_truck": 2014980.0
+  },
+  {
+   "truck": "T05",
+   "route": "B",
+   "cost_per_km": 11.1,
+   "fuel_l_per_100km": 37.09,
+   "empty_running_pct": 34.76,
+   "utilisation_pct": 86.44,
+   "on_time_pct": 95.14,
+   "revenue_per_truck": 1765500.0
+  },
+  {
+   "truck": "T06",
+   "route": "C",
+   "cost_per_km": 11.26,
+   "fuel_l_per_100km": 36.48,
+   "empty_running_pct": 40.38,
+   "utilisation_pct": 88.33,
+   "on_time_pct": 84.41,
+   "revenue_per_truck": 1473120.0
+  },
+  {
+   "truck": "T07",
+   "route": "A",
+   "cost_per_km": 11.56,
+   "fuel_l_per_100km": 40.67,
+   "empty_running_pct": 22.45,
+   "utilisation_pct": 92.43,
+   "on_time_pct": 90.35,
+   "revenue_per_truck": 2156880.0
+  },
+  {
+   "truck": "T08",
+   "route": "B",
+   "cost_per_km": 10.74,
+   "fuel_l_per_100km": 35.6,
+   "empty_running_pct": 33.64,
+   "utilisation_pct": 90.22,
+   "on_time_pct": 94.76,
+   "revenue_per_truck": 1887600.0
+  },
+  {
+   "truck": "T09",
+   "route": "C",
+   "cost_per_km": 11.2,
+   "fuel_l_per_100km": 36.18,
+   "empty_running_pct": 41.4,
+   "utilisation_pct": 88.96,
+   "on_time_pct": 80.43,
+   "revenue_per_truck": 1457280.0
+  },
+  {
+   "truck": "T10",
+   "route": "A",
+   "cost_per_km": 11.02,
+   "fuel_l_per_100km": 36.23,
+   "empty_running_pct": 22.86,
+   "utilisation_pct": 88.33,
+   "on_time_pct": 92.13,
+   "revenue_per_truck": 2043360.0
+  },
+  {
+   "truck": "T11",
+   "route": "B",
+   "cost_per_km": 10.88,
+   "fuel_l_per_100km": 36.01,
+   "empty_running_pct": 36.28,
+   "utilisation_pct": 88.64,
+   "on_time_pct": 94.19,
+   "revenue_per_truck": 1762200.0
+  },
+  {
+   "truck": "T12",
+   "route": "C",
+   "cost_per_km": 10.73,
+   "fuel_l_per_100km": 34.03,
+   "empty_running_pct": 44.85,
+   "utilisation_pct": 94.01,
+   "on_time_pct": 79.67,
+   "revenue_per_truck": 1441440.0
+  },
+  {
+   "truck": "T13",
+   "route": "A",
+   "cost_per_km": 11.11,
+   "fuel_l_per_100km": 37.55,
+   "empty_running_pct": 24.66,
+   "utilisation_pct": 92.43,
+   "on_time_pct": 93.18,
+   "revenue_per_truck": 2081200.0
+  },
+  {
+   "truck": "T14",
+   "route": "B",
+   "cost_per_km": 10.64,
+   "fuel_l_per_100km": 34.78,
+   "empty_running_pct": 35.01,
+   "utilisation_pct": 89.59,
+   "on_time_pct": 95.5,
+   "revenue_per_truck": 1831500.0
+  },
+  {
+   "truck": "T15",
+   "route": "C",
+   "cost_per_km": 12.54,
+   "fuel_l_per_100km": 35.85,
+   "empty_running_pct": 40.19,
+   "utilisation_pct": 61.51,
+   "on_time_pct": 88.28,
+   "revenue_per_truck": 1013760.0
+  },
+  {
+   "truck": "T16",
+   "route": "A",
+   "cost_per_km": 11.45,
+   "fuel_l_per_100km": 39.82,
+   "empty_running_pct": 20.55,
+   "utilisation_pct": 91.17,
+   "on_time_pct": 91.81,
+   "revenue_per_truck": 2194720.0
+  },
+  {
+   "truck": "T17",
+   "route": "B",
+   "cost_per_km": 11.19,
+   "fuel_l_per_100km": 38.13,
+   "empty_running_pct": 34.88,
+   "utilisation_pct": 88.01,
+   "on_time_pct": 94.88,
+   "revenue_per_truck": 1805100.0
+  },
+  {
+   "truck": "T18",
+   "route": "C",
+   "cost_per_km": 11.36,
+   "fuel_l_per_100km": 36.75,
+   "empty_running_pct": 43.46,
+   "utilisation_pct": 89.27,
+   "on_time_pct": 80.92,
+   "revenue_per_truck": 1370160.0
+  },
+  {
+   "truck": "T19",
+   "route": "A",
+   "cost_per_km": 10.89,
+   "fuel_l_per_100km": 35.85,
+   "empty_running_pct": 24.65,
+   "utilisation_pct": 90.54,
+   "on_time_pct": 94.47,
+   "revenue_per_truck": 2052820.0
+  },
+  {
+   "truck": "T20",
+   "route": "B",
+   "cost_per_km": 11.0,
+   "fuel_l_per_100km": 37.28,
+   "empty_running_pct": 34.88,
+   "utilisation_pct": 90.22,
+   "on_time_pct": 91.79,
+   "revenue_per_truck": 1848000.0
+  },
+  {
+   "truck": "T21",
+   "route": "C",
+   "cost_per_km": 11.01,
+   "fuel_l_per_100km": 35.15,
+   "empty_running_pct": 41.19,
+   "utilisation_pct": 90.54,
+   "on_time_pct": 81.28,
+   "revenue_per_truck": 1481040.0
+  },
+  {
+   "truck": "T22",
+   "route": "A",
+   "cost_per_km": 11.03,
+   "fuel_l_per_100km": 36.38,
+   "empty_running_pct": 21.28,
+   "utilisation_pct": 89.59,
+   "on_time_pct": 93.69,
+   "revenue_per_truck": 2100120.0
+  },
+  {
+   "truck": "T23",
+   "route": "B",
+   "cost_per_km": 10.95,
+   "fuel_l_per_100km": 36.77,
+   "empty_running_pct": 33.18,
+   "utilisation_pct": 89.27,
+   "on_time_pct": 91.9,
+   "revenue_per_truck": 1874400.0
+  },
+  {
+   "truck": "T24",
+   "route": "C",
+   "cost_per_km": 11.27,
+   "fuel_l_per_100km": 36.88,
+   "empty_running_pct": 39.94,
+   "utilisation_pct": 89.27,
+   "on_time_pct": 79.58,
+   "revenue_per_truck": 1512720.0
+  }
+ ],
+ "monthly": {
+  "months": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "fleet_fuel": [
+   36.48,
+   36.6,
+   36.6,
+   36.48,
+   36.39,
+   36.66,
+   36.71,
+   37.12,
+   37.11,
+   36.59,
+   37.08,
+   36.89
+  ],
+  "t07_fuel": [
+   36.27,
+   36.8,
+   37.48,
+   36.23,
+   34.94,
+   36.36,
+   44.87,
+   46.1,
+   43.13,
+   45.11,
+   45.11,
+   45.21
+  ],
+  "route_a_fuel": [
+   37.99,
+   37.44,
+   37.29,
+   37.18,
+   37.17,
+   37.83,
+   37.04,
+   37.48,
+   37.74,
+   36.72,
+   37.84,
+   37.53
+  ]
+ },
+ "exceptions": [
+  {
+   "truck": "T07",
+   "route": "A",
+   "rule": "Fuel use",
+   "kind": "Extra diesel bought",
+   "detail": "above its route median by more than 10% in 6 months from 2026-07",
+   "cost_pula": 81996
+  },
+  {
+   "truck": "T15",
+   "route": "C",
+   "rule": "Utilisation",
+   "kind": "Revenue lost to days off the road",
+   "detail": "worked 62% of available days (rule: at least 70%)",
+   "cost_pula": 462464
+  },
+  {
+   "truck": "All on route",
+   "route": "C",
+   "rule": "Empty running",
+   "kind": "Extra margin if 1 in 4 empty returns found a load",
+   "detail": "42% of km driven empty (rule: at most 40%)",
+   "cost_pula": 1880055
+  },
+  {
+   "truck": "All on route",
+   "route": "C",
+   "rule": "On-time delivery",
+   "kind": "Customer risk (not priced)",
+   "detail": "82% on time (rule: at least 85%)",
+   "cost_pula": null
+  }
+ ],
+ "figures": {
+  "n_trucks": 24,
+  "n_trips": 5735,
+  "km": 2869060,
+  "n_exceptions": 4,
+  "exceptions_cost": 2424515
+ }
+}

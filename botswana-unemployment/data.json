@@ -1,0 +1,191 @@
+{
+ "source": {
+  "source": "World Bank World Development Indicators API (ILO modelled estimates, source id 2)",
+  "retrieved": "2026-12-10",
+  "last_updated_by_source": "2026-11-11"
+ },
+ "urls": {
+  "total": "https://api.worldbank.org/v2/country/BWA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=40&date=2005:2025",
+  "youth": "https://api.worldbank.org/v2/country/BWA/indicator/SL.UEM.1524.ZS?format=json&per_page=40&date=2005:2025",
+  "female": "https://api.worldbank.org/v2/country/BWA/indicator/SL.UEM.TOTL.FE.ZS?format=json&per_page=40&date=2005:2025",
+  "male": "https://api.worldbank.org/v2/country/BWA/indicator/SL.UEM.TOTL.MA.ZS?format=json&per_page=40&date=2005:2025"
+ },
+ "series": {
+  "years": [
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "total": [
+   19.852,
+   17.782,
+   16.976,
+   16.293,
+   16.169,
+   17.86,
+   18.049,
+   17.916,
+   18.167,
+   18.484,
+   18.915,
+   19.328,
+   19.671,
+   19.665,
+   20.094,
+   21.017,
+   23.106,
+   23.615,
+   23.381,
+   23.81,
+   24.477
+  ],
+  "youth": [
+   36.817,
+   31.91,
+   31.605,
+   31.491,
+   32.34,
+   35.093,
+   35.196,
+   34.652,
+   34.602,
+   34.6,
+   34.743,
+   34.851,
+   34.872,
+   34.404,
+   34.588,
+   40.436,
+   43.355,
+   42.611,
+   44.361,
+   45.296,
+   46.004
+  ],
+  "female": [
+   22.357,
+   20.162,
+   19.719,
+   19.415,
+   19.78,
+   21.613,
+   21.575,
+   21.171,
+   21.224,
+   21.353,
+   21.608,
+   21.84,
+   21.992,
+   21.766,
+   22.01,
+   22.673,
+   26.227,
+   26.056,
+   27.069,
+   27.565,
+   27.884
+  ],
+  "male": [
+   17.772,
+   15.775,
+   14.666,
+   13.665,
+   13.124,
+   14.715,
+   15.077,
+   15.16,
+   15.575,
+   16.05,
+   16.628,
+   17.193,
+   17.696,
+   17.875,
+   18.457,
+   19.601,
+   20.416,
+   21.483,
+   20.139,
+   20.527,
+   21.491
+  ]
+ },
+ "official": [
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2015/16",
+   "measure": "Unemployment rate",
+   "value": 17.6,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2024/25",
+   "measure": "Unemployment rate",
+   "value": 21.0,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2015/16",
+   "measure": "Youth unemployment rate (ages 15-35)",
+   "value": 25.1,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2024/25",
+   "measure": "Youth unemployment rate (ages 15-35)",
+   "value": 28.9,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2024/25",
+   "measure": "Young women unemployed (15-35)",
+   "value": 30.7,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Botswana Multi-Topic Household Survey 2024/25",
+   "measure": "Young men unemployed (15-35)",
+   "value": 27.2,
+   "source": "https://statsbots.org.bw/sites/default/files/documents/Botswana%20Multi-Topic%20Household%20Survey%202024_25.pdf"
+  },
+  {
+   "survey": "Quarterly Multi-Topic Survey, Q1 2024",
+   "measure": "Unemployment rate",
+   "value": 27.6,
+   "source": "https://www.statsbots.org.bw/latest-release?page=7"
+  }
+ ],
+ "figures": {
+  "latest_year": 2025,
+  "total_latest": 24.477,
+  "youth_latest": 46.004,
+  "female_latest": 27.884,
+  "male_latest": 21.491,
+  "total_2019": 20.094,
+  "youth_2019": 34.588,
+  "total_change_since_2019": 4.4,
+  "youth_change_since_2019": 11.4,
+  "youth_jump_2019_2020": 5.8,
+  "gender_gap_latest": 6.4,
+  "youth_ratio_latest": 1.9,
+  "total_low": 16.169,
+  "total_low_year": 2009,
+  "bmths_change": 3.4
+ }
+}
