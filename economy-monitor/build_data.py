@@ -222,7 +222,7 @@ def build() -> dict:
 
     readings.append(
         "Freight's share of the import bill has been rising since 2021 and stayed high after fuel imports shifted to Namibia "
-        "and Mozambique in 2024: the new routes bought security of supply, with no sign yet of lower freight costs (see the fuel-routes analysis)."
+        "and Mozambique in 2024: the new routes diversified supply, with no sign yet of lower freight costs (see the fuel-routes analysis)."
         if by["freight"]["latest"] >= 4.3 else
         "Freight's share of the import bill has eased back towards its long-run level of about 4%.")
 
