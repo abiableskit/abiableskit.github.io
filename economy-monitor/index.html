@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botswana Economy Monitor · Abia Bleskit</title>
+  <meta name="description" content="Inflation, trade, freight, diamonds, fuel routes and growth in Botswana, updated from official releases, with what changed and what it means.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Botswana Economy Monitor">
+  <meta property="og:description" content="Inflation, trade, freight, diamonds, fuel routes and growth in Botswana, updated from official releases, with what changed and what it means.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/economy-monitor/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/economy-monitor/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+  <style>
+    .mon-head { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
+    .mon-head strong { color: var(--ink); font-weight: 600; }
+    .brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+    .brief h3 { font: 700 .8rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
+    .brief ul { margin: 0; padding: 0; list-style: none; }
+    .brief li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.55; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--navy); }
+    .tile { padding: 22px 24px 24px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+    .tile:not(:nth-child(3n+1)) { padding-left: 24px; border-left: 1px solid var(--rule); }
+    .tile h3 { font: 600 .98rem/1.35 var(--sans); color: var(--ink); margin: 0; min-height: 2.6em; }
+    .tile .val { font: 700 2.1rem/1 var(--serif); color: var(--navy); }
+    .tile .chg { font-size: .9rem; color: var(--muted); }
+    .tile .chg .up, .tile .chg .down { font-weight: 600; color: var(--ink); }
+    .tile svg { width: 100%; height: 64px; margin: 6px 0 2px; overflow: visible; }
+    .tile .why { font-size: .92rem; color: var(--body); margin: 0; }
+    .tile .src { margin-top: auto; padding-top: 6px; font-size: .85rem; }
+    .flag { display: inline-block; margin-left: 6px; padding: 1px 7px; font: 700 .7rem var(--sans); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--navy); vertical-align: 3px; }
+    .how { columns: 2; column-gap: 36px; }
+    .how p { margin: 0 0 12px; break-inside: avoid; }
+    @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; } .tile:nth-child(2n) { padding-left: 20px; border-left: 1px solid var(--rule); } .brief { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .tile:nth-child(2n) { padding-left: 0; border-left: 0; } .how { columns: 1; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#brief">This month</a>
+        <a href="#indicators">Indicators</a>
+        <a href="#how">How it works</a>
+        <a href="../#story">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Live · Real public data · Statistics Botswana and UN Comtrade</p>
+        <h1 class="h1-wide">Botswana Economy Monitor</h1>
+        <p class="lead">The numbers that say where Botswana's economy is heading after diamonds: prices, trade, the cost of bringing
+          goods in, fuel supply and growth. Every figure comes from official releases, checked by my
+          <a href="../botswana-open-stats/">Open Stats pipeline</a>, and the page rewrites its summary each time new data arrives.</p>
+        <ul class="mon-head" id="freshness"></ul>
+      </div>
+    </section>
+
+    <section id="brief" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">The brief</p>
+          <h2>What changed, and what it means</h2>
+        </header>
+        <div class="brief">
+          <div><h3>Biggest moves in the latest data</h3><ul id="changed"></ul></div>
+          <div><h3>Reading the numbers</h3><ul id="readings"></ul></div>
+        </div>
+        <p class="chart-note">Both lists are written by rules from the data, not by hand: each indicator's latest move is compared
+          with how much it usually moves, and the readings fire only when their condition holds. See <a href="#how">how it works</a>.</p>
+      </div>
+    </section>
+
+    <section id="indicators" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Indicators</p>
+          <h2>Twelve numbers to watch</h2>
+        </header>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>From a PDF release to this page</h2>
+        </header>
+        <div class="how">
+          <p><strong>Source.</strong> Statistics Botswana publishes prices, trade and GDP mostly as PDF reports. My
+            <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Open Stats pipeline</a> collects every
+            release, keeps every revision and checks each series against the agency's own figures before it is used here.</p>
+          <p><strong>Refresh.</strong> The pipeline runs every week. When it finds a new release, this page is rebuilt from the new
+            series and its summary is rewritten. The dates at the top show the latest month or quarter for each source.</p>
+          <p><strong>What changed.</strong> For each indicator, the latest move is divided by its typical move (the median
+            month-to-month or quarter-to-quarter change in its history). The four largest are listed. An indicator at its highest
+            since the series began is always listed.</p>
+          <p><strong>Readings.</strong> Each reading is a rule with a condition, for example: if growth is at least 3 points
+            higher than growth outside mining, growth came from mining. If the condition stops holding, the reading disappears.</p>
+          <p><strong>Limits.</strong> Fuel imports by origin come from UN Comtrade and are annual, so they lag by about a year.
+            Twelve-month sums smooth out single months. The GDP nowcast is a rough guide: 80% of its back-test errors fell within
+            the range shown.</p>
+          <p><strong>Code.</strong> The build script, its tests and the data are
+            <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/economy-monitor" target="_blank" rel="noopener">on GitHub</a>.
+            Mining's share of jobs (about 1%) is Statistics Botswana's figure for early 2024.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="monitor.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

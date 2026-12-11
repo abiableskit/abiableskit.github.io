@@ -560,3 +560,10 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .about-lead p:last-child { font: 400 1.02rem/1.6 var(--sans); color: var(--body); }
 .article-fig .lk.blue { border-color: var(--blue); } .article-fig .lk.grey { border-color: #b7c0cc; }
 .insight-teaser + .insight-teaser { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.monitor-cta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 18px; margin-top: 22px; max-width: 860px; padding: 18px 22px; background: var(--navy); color: #fff; }
+.monitor-cta:hover { text-decoration: none; background: var(--navy-2); color: #fff; }
+.monitor-cta .mc-label { padding: 2px 8px; font: 700 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--blue); }
+.monitor-cta strong { font: 700 1.15rem var(--serif); }
+.monitor-cta span:not(.mc-label) { grid-column: 2; color: #d6deea; font-size: .95rem; }
+.monitor-cta em { grid-column: 3; grid-row: 1 / span 2; font-style: normal; font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) { .monitor-cta { grid-template-columns: auto 1fr; } .monitor-cta span:not(.mc-label) { grid-column: 1 / -1; } .monitor-cta em { grid-column: 1 / -1; grid-row: auto; } }
