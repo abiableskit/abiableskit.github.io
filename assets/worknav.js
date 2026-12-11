@@ -77,11 +77,12 @@
   trigger.setAttribute("aria-controls", "worknav");
   trigger.classList.add("has-panel");
 
-  function open() {
+  function open(byKeyboard) {
     panel.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
     document.body.classList.add("worknav-open");
-    panel.querySelector(".wn-main").focus({ preventScroll: true });
+    // move focus into the list only for keyboard users; a tap shouldn't leave a highlight on the first project
+    if (byKeyboard) panel.querySelector(".wn-main").focus({ preventScroll: true });
   }
   function close(focusBack) {
     panel.hidden = true;
@@ -91,7 +92,7 @@
   }
   trigger.addEventListener("click", (e) => {
     e.preventDefault();
-    panel.hidden ? open() : close(false);
+    panel.hidden ? open(e.detail === 0) : close(false);
   });
   panel.querySelector(".worknav-close").addEventListener("click", () => close(true));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(true); });

@@ -713,3 +713,18 @@ details.thread[open] summary::after { content: "−"; }
   .subnav a { padding: 7px 10px; font-size: .82rem; }
 }
 @media (max-width: 360px) { .masthead .brand-text { display: none; } }
+
+/* ============ One footer on every page: a short sitemap ============ */
+.footer-map { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 28px; padding: 40px 0 28px; }
+.footer-map p { margin: 0 0 6px; }
+.fm-name strong { font: 700 1.1rem var(--serif); color: #fff; }
+.fm-links { margin-top: 10px !important; }
+.fm-h { font: 700 .74rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 10px !important; }
+.footer-map nav { display: flex; flex-direction: column; gap: 6px; }
+.site-footer a { color: #cfe3f5; }
+.site-footer .rights { margin: 0; padding: 18px 0 28px; border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; color: rgba(255,255,255,.55); }
+@media (max-width: 900px) { .footer-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fm-me { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .footer-map { grid-template-columns: 1fr 1fr; gap: 22px 16px; padding-top: 32px; } .footer-map nav[aria-label="Site"] { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; } }
+@media (max-width: 640px) { .footer-map nav[aria-label="Site"] .fm-h { flex-basis: 100%; margin-bottom: 4px !important; } }
+/* while the Work panel is open, only Work is underlined */
+body.worknav-open .primary-nav a[aria-current="page"]:not(.has-panel) { border-bottom-color: transparent; }
