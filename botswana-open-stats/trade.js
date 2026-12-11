@@ -51,9 +51,9 @@
   }
 
   /* Periods for each view: label, exports split, imports, balance, and whether the period is incomplete. */
-  function periods(t, view) {
+  function periods(t, view, real) {
     if (view === "year") {
-      const y = t.yearly;
+      const y = real && t.real ? { ...t.yearly, ...t.real } : t.yearly;
       return y.years.map((yr, i) => {
         const partial = y.months_in_year[i] < 12;
         return {
@@ -64,22 +64,24 @@
         };
       });
     }
-    const m = t.monthly;
+    const m = t.monthly, f = (i) => (real && t.real && t.real.factor[i] ? t.real.factor[i] : 1);
     return t.months.map((ym, i) => ({
       tick: ym.endsWith("-01") && +ym.slice(0, 4) % 2 === 0 ? ym.slice(0, 4) : null, partial: false, name: label(ym), ym,
-      diamond: m.diamond_exports[i], other: m.non_diamond_exports[i], exports: m.total_exports[i],
-      imports: m.imports_cif[i], balance: m.trade_balance[i],
+      diamond: m.diamond_exports[i] * f(i), other: m.non_diamond_exports[i] * f(i), exports: m.total_exports[i] * f(i),
+      imports: m.imports_cif[i] * f(i), balance: m.trade_balance[i] * f(i),
     }));
   }
 
   function chart(t) {
     const W = 560, H = 330, M = { top: 18, right: 16, bottom: 52, left: 40 };
     const PW = W - M.left - M.right, PH = H - M.top - M.bottom, svg = $("tr-chart");
-    let rows = [], view = "year", x, bw, y;
+    let rows = [], view = "year", real = false, x, bw, y;
 
     function draw(v) {
       view = v;
-      rows = periods(t, v);
+      rows = periods(t, v, real);
+      $("tr-unit").textContent = real && t.real ? `Billion pula at ${longLabel(t.real.prices_of)} prices (adjusted with the consumer price index).`
+        : "Billion pula, as published.";
       svg.replaceChildren();
       const n = rows.length;
       const hi = Math.max(...rows.map((r) => Math.max(r.exports, r.imports))) / 1000;
@@ -133,6 +135,12 @@
     svg.addEventListener("pointerleave", () => { if (hover) hover.style.display = "none"; show(rows.length - 1); });
 
     segmented($("tr-view"), [{ value: "year", label: "By year" }, { value: "month", label: "By month" }], "year", draw);
+    if (t.real) {
+      segmented($("tr-prices"), [{ value: "nominal", label: "As published" }, { value: "real", label: "Today's prices" }], "nominal",
+        (v) => { real = v === "real"; draw(view); });
+    } else {
+      $("tr-prices").closest(".control").hidden = true;
+    }
   }
 
   /* Figures quoted in the text (data-fig="t.f.…", "t.c.…", "t.p.…"), filled from data.json. */

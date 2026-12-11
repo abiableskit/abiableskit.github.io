@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Botswana Open Stats · Abia Bleskit</title>
-  <meta name="description" content="Botswana's monthly inflation and merchandise trade, rebuilt from every Statistics Botswana release published as a PDF, and checked against the agency's own spreadsheets.">
+  <meta name="description" content="Botswana's inflation, trade and GDP, rebuilt from every Statistics Botswana release published as a PDF, checked against the agency's own tables, with a GDP nowcast and a list of errors found.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Botswana Open Stats: inflation rebuilt from every CPI release since 2012">
   <meta property="og:description" content="A data pipeline that turns Statistics Botswana's PDF releases into checked, versioned open data, starting with the Consumer Price Index.">
@@ -40,6 +40,24 @@
     .legend-key.imp { border-top: 2.5px solid var(--blue); }
     .subhead { margin: 40px 0 0; font: 700 1.3rem/1.3 var(--serif); color: var(--navy); }
     .recs .wide { grid-column: 1 / -1; }
+    .legend-key.nm { border-top: 2.5px dashed #c47f17; }
+    .nm-line { fill: none; stroke: #c47f17; stroke-width: 2; stroke-dasharray: 5 3; }
+    .live-band { fill: rgba(0, 99, 166, .15); }
+    .mini-head { margin: 22px 0 8px; font: 700 1.05rem/1.3 var(--serif); color: var(--navy); }
+    .barlist { margin: 0; padding: 0; list-style: none; }
+    .barlist li { display: grid; grid-template-columns: 9.5em 1fr 3.6em; align-items: center; gap: 8px; padding: 3px 0; font-size: .92rem; }
+    .barlist .bar { height: 12px; background: var(--navy); min-width: 2px; }
+    .barlist .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .table-scroll { max-height: 460px; overflow: auto; margin-top: 14px; border: 1px solid var(--rule); background: var(--white); }
+    table.errata { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .88rem; }
+    table.errata th, table.errata td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    table.errata th { position: sticky; top: 0; background: #f3f5f8; color: var(--navy); font-weight: 700; }
+    table.errata .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.errata td small { display: block; color: var(--muted); }
+    table.errata td:nth-child(1), table.errata td:nth-child(3) { white-space: nowrap; }
+    .downloads { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 24px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .downloads li { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+    .downloads small { color: var(--muted); }
     .legend-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 6px; }
     .slider { display: grid; gap: 4px; margin: 0 0 14px; }
     .slider label { font-weight: 600; color: var(--navy); font-size: .95rem; }
@@ -76,12 +94,14 @@
       </a>
       <nav class="primary-nav" aria-label="Page">
         <a href="#inflation">Inflation</a>
-        <a href="#drivers">Why</a>
         <a href="#forecast">Forecast</a>
         <a href="#trade">Trade</a>
+        <a href="#exports">Exports</a>
+        <a href="#gdp">GDP</a>
+        <a href="#revisions">Revisions</a>
         <a href="#checks">Checks</a>
+        <a href="#errata">Errors</a>
         <a href="#pipeline">Pipeline</a>
-        <a href="#next">Next</a>
         <a href="../#projects">Portfolio</a>
       </nav>
     </div>
@@ -98,7 +118,8 @@
           Price Index: every monthly release since 2012, parsed into one series, checked five independent ways
           (including against the agency's own spreadsheets), broken down by what drove it, and tested as a forecast
           against a simple baseline. The second is monthly merchandise trade: exports, imports and the diamond split,
-          from every trade digest since 2016, checked the same way.
+          from every trade digest since 2016, checked the same way, with what is exported and to whom. The third is quarterly
+          real GDP, with a nowcast from the trade figures that is tested on quarters it never saw.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#inflation">See the series</a>
@@ -364,6 +385,10 @@
               <span class="control-label" id="tr-label">Show</span>
               <div class="segmented" role="radiogroup" aria-labelledby="tr-label" id="tr-view"></div>
             </div>
+            <div class="control">
+              <span class="control-label" id="tr-price-label">Pula</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="tr-price-label" id="tr-prices"></div>
+            </div>
             <dl class="readout" aria-live="polite">
               <div><dt id="tr-period">Latest</dt><dd id="tr-exports">–</dd></div>
               <div><dt>Imports</dt><dd id="tr-imports">–</dd></div>
@@ -378,7 +403,7 @@
               <span><span class="legend-key imp"></span>Imports</span>
             </div>
             <svg id="tr-chart" viewBox="0 0 560 330" role="img" aria-labelledby="tr-cap"></svg>
-            <figcaption id="tr-cap">Billion pula. Exports free on board, imports including cost, insurance and freight, as the
+            <figcaption id="tr-cap"><span id="tr-unit">Billion pula, as published.</span> Exports free on board, imports including cost, insurance and freight, as the
               agency publishes them. <span data-fig="t.f.cur_year">–</span> covers January to
               <span data-fig="t.f.cur_to_month" data-fmt="month">–</span> only. Hover or tap for values.</figcaption>
           </figure>
@@ -465,8 +490,153 @@
       </div>
     </section>
 
+    <!-- ============ Exports by product and destination ============ -->
+    <section id="exports" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · What replaced diamonds</p>
+          <h2>What Botswana exports, and to whom</h2>
+        </header>
+        <p class="section-intro">Each digest also breaks exports into commodity groups (its Table 2.2) and destinations (Table 3.2A).
+          The column headers are printed sideways and the groups change over the years, so the parser reads them from each
+          digest's own header. Every row is checked three ways: the groups add up to the total, the total matches the main
+          table, and diamonds match the diamond table. Rows that fail are left out.</p>
+        <article class="demo" aria-labelledby="ex-title">
+          <div class="demo-text">
+            <h3 id="ex-title">Exports by commodity group, by year</h3>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="ex-year">Year</dt><dd id="ex-total">–</dd></div>
+              <div><dt id="ex-diamonds-l">Diamonds</dt><dd id="ex-diamonds">–</dd></div>
+              <div><dt id="ex-copper-l">Copper</dt><dd id="ex-copper">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="ex-finding">Copper exports were nil from <span data-fig="x.f.copper_gap">–</span>, after the
+              copper-nickel mines closed, and came back with the new copper mines: P<span data-fig="x.f.copper_last_full_bn">–</span>
+              billion in <span data-fig="x.f.last_full_year">–</span> (<span data-fig="x.f.copper_share_last_full" data-fmt="pct">–</span> of
+              exports), and <span data-fig="x.f.copper_share_cur" data-fmt="pct">–</span> so far in <span data-fig="x.f.cur_year">–</span>.</p>
+            <h3 class="mini-head">Where exports went, the last year</h3>
+            <ol class="barlist" id="ex-partners"></ol>
+            <p class="chart-note" id="ex-partners-note"></p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true" id="ex-legend"></div>
+            <svg id="ex-chart" viewBox="0 0 560 330" role="img" aria-labelledby="ex-cap"></svg>
+            <figcaption id="ex-cap">Billion pula, free on board. Years with fewer than twelve checked months (the current year, and years where some digests failed the checks) are drawn faded and marked *. Hover or tap a year.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GDP and nowcast ============ -->
+    <section id="gdp" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Result · Third series, and a nowcast</p>
+          <h2>Real GDP, and an estimate before it's published</h2>
+        </header>
+        <p class="section-intro">The pipeline reads every quarterly GDP release (<span data-fig="g.p.releases_parsed">–</span> of them,
+          <span data-fig="g.p.first_quarter">–</span> to <span data-fig="g.p.last_quarter">–</span> as first printed) across two price bases.
+          Each quarter's trade digest comes out weeks before its GDP figure, so the digests can be used to estimate GDP growth
+          early, using only what had been published at the time.</p>
+        <article class="demo" aria-labelledby="gdp-title">
+          <div class="demo-text">
+            <h3 id="gdp-title">Real GDP growth, on the same quarter a year earlier</h3>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="gdp-q">Latest</dt><dd id="gdp-total">–</dd></div>
+              <div><dt>Mining</dt><dd id="gdp-mining">–</dd></div>
+              <div><dt>Everything else</dt><dd id="gdp-nonmining">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="gdp-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true">
+              <span><span class="legend-key"></span>Real GDP</span>
+              <span><span class="legend-key nm"></span>GDP excluding mining</span>
+            </div>
+            <svg id="gdp-chart" viewBox="0 0 560 330" role="img" aria-labelledby="gdp-cap"></svg>
+            <figcaption id="gdp-cap">Percent, at constant prices, latest estimates. Mining is diamonds and copper, so it swings far more
+              than the rest of the economy. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+
+        <article class="demo" aria-labelledby="nc-title">
+          <div class="demo-text">
+            <h3 id="nc-title">The nowcast, tested on quarters it never saw</h3>
+            <p>Each quarter, a regression on that quarter's growth in diamond exports, other exports and imports is refitted on
+              all earlier quarters, then used to estimate growth before the GDP release. It is compared with "no change", the
+              previous quarter's growth, which is what a reader would otherwise have had.</p>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="nc-live-l">Nowcast</dt><dd id="nc-live">–</dd></div>
+              <div><dt>Typical error, nowcast</dt><dd id="nc-mae">–</dd></div>
+              <div><dt>Typical error, "no change"</dt><dd id="nc-naive">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="nc-finding" aria-live="polite"></p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true">
+              <span><span class="legend-key"></span>First published</span>
+              <span><span class="legend-key fc"></span>Nowcast</span>
+              <span><span class="legend-key ref"></span>"No change"</span>
+            </div>
+            <svg id="nc-chart" viewBox="0 0 560 330" role="img" aria-labelledby="nc-cap"></svg>
+            <figcaption id="nc-cap">Real GDP growth on a year earlier, percent. Every nowcast uses only data published before that quarter's
+              GDP release. The last point is the live nowcast, with the range 80% of past errors fell within.</figcaption>
+          </figure>
+        </article>
+        <div class="skills recs">
+          <div>
+            <h3>GDP checks</h3>
+            <ul>
+              <li>Quarters must add up to the year printed in the same table: <strong><span data-fig="g.c.quarters.checked">–</span></strong>
+                checked, <span data-fig="g.c.quarters.failures">–</span> don't</li>
+              <li><strong><span data-fig="g.c.agreement.values_published_more_than_once">–</span></strong> values printed more than once;
+                <span data-fig="g.c.agreement.revised">–</span> revised (typical revision <span data-fig="g.c.agreement.gdp_median_abs_revision_pct" data-fmt="pct">–</span>)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Read with care</h3>
+            <ul>
+              <li>The nowcast has about <span data-fig="n.all_quarters.quarters">–</span> test quarters, including the 2020 lockdown, so its record is short</li>
+              <li>It uses export and import values, not volumes; diamond prices move them too</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Revisions ============ -->
+    <section id="revisions" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Evidence · How far to trust the latest month</p>
+          <h2>First prints, and how much they move</h2>
+        </header>
+        <p class="section-intro">The pipeline keeps every version of every number. That makes it possible to ask how close a first print
+          usually is to the value it ends up at. Only months with three years of later releases count, so a recent month can't look
+          settled just because it hasn't had time to move.</p>
+        <article class="demo" aria-labelledby="rv-title">
+          <div class="demo-text">
+            <h3 id="rv-title">Share of months within 1% of their latest value</h3>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="rv-age">At first print</dt><dd id="rv-exp">–</dd></div>
+              <div><dt>Imports</dt><dd id="rv-imp">–</dd></div>
+              <div><dt>Non-diamond exports</dt><dd id="rv-nd">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="rv-finding">Inflation rates are never revised after they're published. Trade figures are: a first print
+              of total exports is within 1% of its latest value only <span data-fig="r.trade.total_exports.first_print_within_1" data-fmt="share">–</span>
+              of the time, and it takes about <span data-fig="r.trade.total_exports.months_until_9_in_10_within_1">–</span> months before nine months in ten are.
+              Non-diamond exports take <span data-fig="r.trade.non_diamond_exports.months_until_9_in_10_within_1">–</span> months.</p>
+          </div>
+          <figure class="demo-chart">
+            <div class="legend-row" aria-hidden="true" id="rv-legend"></div>
+            <svg id="rv-chart" viewBox="0 0 560 330" role="img" aria-labelledby="rv-cap"></svg>
+            <figcaption id="rv-cap">Months since first print along the bottom. Hover or tap for values.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ Checks ============ -->
-    <section id="checks" class="section">
+    <section id="checks" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Evidence · Can the numbers be trusted?</p>
@@ -522,6 +692,31 @@
       </div>
     </section>
 
+    <!-- ============ Errata ============ -->
+    <section id="errata" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Evidence · Errors in the agency's own tables</p>
+          <h2><span data-fig="e.count">–</span> places where a published table contradicts itself</h2>
+        </header>
+        <p class="section-intro">Every entry is a published figure that disagrees with the agency's own arithmetic or with another table it
+          published: a balance that isn't exports minus imports, a quarter that isn't the sum of its months, an inflation rate the
+          index doesn't support. Rounding differences are below the checks' tolerances and aren't listed; revisions between
+          releases aren't errors and aren't listed either. The full list is a <a href="agency_errata.csv" download>CSV file</a>.</p>
+        <div class="control">
+          <span class="control-label" id="er-label">Series</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="er-label" id="er-series"></div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Errors found in the agency's tables">
+          <table class="errata">
+            <thead><tr><th>Release</th><th>Table</th><th>Period</th><th>What</th><th class="num">Printed</th><th class="num">Should be</th><th>Checked against</th></tr></thead>
+            <tbody id="er-rows"></tbody>
+          </table>
+        </div>
+        <p class="chart-note">Where a wrong figure was reprinted, the release column shows the first digest and how many repeated it.</p>
+      </div>
+    </section>
+
     <!-- ============ Pipeline ============ -->
     <section id="pipeline" class="section section-alt">
       <div class="wrap">
@@ -533,11 +728,13 @@
           <li><strong>Find</strong><span>Polite crawler: obeys robots.txt, waits between requests, retries when the site drops connections</span></li>
           <li><strong>Keep every version</strong><span>Each file is stored under its SHA-256 hash, so a quietly revised release becomes a new version, never an overwrite</span></li>
           <li><strong>Only fetch what changed</strong><span>Later runs ask the server "modified since?" and skip unchanged files</span></li>
-          <li><strong>Parse the series</strong><span>One parser per series. The CPI parser reads the tradeability table in every layout used since 2012, across three index bases; the trade parser reads the main table and the diamond table in every digest, across page breaks and column orders</span></li>
+          <li><strong>Parse the series</strong><span>One parser per series: CPI in every layout since 2012 across three index bases; trade, including commodity and destination tables whose sideways headers change over the years; GDP across two price bases</span></li>
           <li><strong>Check and publish</strong><span>Checks against the agency's own figures, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
         </ol>
         <p class="chart-note">Python, pdfplumber, DuckDB, Parquet, GitHub Actions. Tests run against a fake copy of the site, so they need no
           internet. Code: <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>.</p>
+        <h3 class="subhead">Download the data, every version included</h3>
+        <ul class="downloads" id="downloads"></ul>
       </div>
     </section>
 
@@ -558,12 +755,12 @@
             <ul><li>Every monthly trade digest since 2016: exports, imports, balance, diamonds</li><li>Checked against restated figures, the revision table and the agency's workbooks</li></ul>
           </div>
           <div>
-            <h3>GDP parser <span class="status next">Next</span></h3>
-            <ul><li>Same method: one table, every release, checked against restated figures</li><li>With trade and prices, the inputs a GDP nowcast needs</li></ul>
+            <h3>GDP, nowcast and revisions <span class="status done">Done</span></h3>
+            <ul><li>Every quarterly GDP release since 2013, checked</li><li>A nowcast from the trade digests, back-tested out of sample</li><li>How far first prints move, and a list of errors in the agency's tables</li></ul>
           </div>
           <div>
-            <h3>GDP nowcast <span class="status later">Planned</span></h3>
-            <ul><li>Estimate the quarter before its release from mining, trade and prices</li><li>Back-tested against a simple baseline</li></ul>
+            <h3>Mining and employment <span class="status next">Next</span></h3>
+            <ul><li>The mining production index and formal employment, with the same method</li><li>Better nowcast inputs: volumes, not only values</li></ul>
           </div>
           <div>
             <h3>Exports and debt <span class="status later">Planned</span></h3>
@@ -579,7 +776,7 @@
           <p class="kicker">About this project</p>
           <h2>Real data, checked against its publisher</h2>
           <p>Every figure on this page is computed from the published series by <code>build_data.py</code>; none is typed in.
-            Sources: Statistics Botswana, Consumer Price Index releases and tables and International Merchandise Trade Statistics monthly digests; oil price and rand exchange rate from FRED,
+            Sources: Statistics Botswana, Consumer Price Index releases and tables, International Merchandise Trade Statistics monthly digests, and quarterly Gross Domestic Product releases; oil price and rand exchange rate from FRED,
             Federal Reserve Bank of St. Louis. Credit them when you use the data.</p>
         </div>
         <div class="actions">
@@ -599,5 +796,6 @@
   </footer>
   <script src="cpi.js" defer></script>
   <script src="trade.js" defer></script>
+  <script src="more.js" defer></script>
 </body>
 </html>

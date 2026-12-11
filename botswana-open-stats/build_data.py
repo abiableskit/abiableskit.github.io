@@ -227,6 +227,165 @@ def trade_caught(report: dict) -> list[str]:
     return out
 
 
+# ---------------------------------------------------------------- more series and analyses
+
+def cpi_chain() -> dict[str, float]:
+    """One all-items index (December 2018 = 100) for every month, chaining the older bases at their overlap."""
+    by: dict[str, dict[str, float]] = {}
+    for r in csv.DictReader(open(SRC / "cpi_monthly.csv")):
+        if r["measure"] == "all_items" and r["index"]:
+            by.setdefault(r["base"], {})[r["month"]] = float(r["index"])
+    out = dict(by.get("2018-12", {}))
+    for base in ("2016-09", "2006-09"):
+        older = by.get(base, {})
+        link = min((m for m in older if m in out), default=None)
+        if not link:
+            continue
+        f = out[link] / older[link]
+        for m, v in older.items():
+            out.setdefault(m, v * f)
+    return out
+
+
+def real_trade(t: dict) -> dict:
+    """Exports and imports by year in pula of the latest month, deflated by the all-items CPI."""
+    idx = cpi_chain()
+    months, last = t["months"], t["months"][-1]
+    if last not in idx:
+        last = max(m for m in months if m in idx)
+    factor = [round(idx[last] / idx[m], 4) if m in idx else None for m in months]
+    years = t["yearly"]["years"]
+    out = {"prices_of": last, "factor": factor}
+    for me in ("total_exports", "imports_cif", "diamond_exports", "non_diamond_exports", "trade_balance"):
+        vals = t["monthly"][me]
+        out[me] = [round(sum(v * f for m, v, f in zip(months, vals, factor) if m[:4] == y and f), 1) for y in years]
+    return out
+
+
+GROUP_SHOW = ["diamonds", "copper", "machinery", "salt_soda_ash", "meat", "live_cattle"]
+GROUP_NAMES = {"diamonds": "Diamonds", "copper": "Copper (and nickel)", "machinery": "Machinery and electrical",
+               "salt_soda_ash": "Salt and soda ash", "meat": "Meat", "live_cattle": "Live cattle", "rest": "Everything else"}
+
+
+def products() -> dict | None:
+    """Exports by commodity group per year (complete years only, plus the current year so far), and
+    destinations over the last twelve months that have a checked partner table."""
+    if not (SRC / "trade_exports_by_group.csv").exists():
+        return None
+    from collections import defaultdict
+    rows = list(csv.DictReader(open(SRC / "trade_exports_by_group.csv")))
+    val = defaultdict(float)
+    months_in = defaultdict(set)
+    for r in rows:
+        val[(r["month"][:4], r["group"])] += float(r["value"])
+        months_in[r["month"][:4]].add(r["month"])
+    years = [str(y) for y in range(int(min(months_in)), int(max(months_in)) + 1)]  # incomplete years are drawn faded
+    by = {g: [round(val[(y, g)], 1) for y in years] for g in GROUP_SHOW}
+    by["rest"] = [round(val[(y, "total")] - sum(by[g][i] for g in GROUP_SHOW), 1) for i, y in enumerate(years)]
+    total = [round(val[(y, "total")], 1) for y in years]
+    last_full = max(y for y in years if len(months_in[y]) == 12)
+    i_full = years.index(last_full)
+    copper_years = [y for y in years if len(months_in[y]) == 12 and val[(y, "copper")] < 100]
+    figures = {
+        "last_full_year": last_full,
+        "copper_last_full_bn": round(by["copper"][i_full] / 1000, 1),
+        "copper_share_last_full": round(100 * by["copper"][i_full] / total[i_full], 1),
+        "copper_gap": f"{copper_years[0]} to {copper_years[-1]}" if copper_years else None,
+        "cur_year": years[-1], "cur_months": len(months_in[years[-1]]),
+        "copper_share_cur": round(100 * by["copper"][-1] / total[-1], 1),
+    }
+
+    partners = None
+    if (SRC / "trade_exports_by_partner.csv").exists():
+        prow = list(csv.DictReader(open(SRC / "trade_exports_by_partner.csv")))
+        pm = sorted({r["month"] for r in prow})
+        last12 = [m for m in pm if m > f"{int(pm[-1][:4]) - 1}{pm[-1][4:]}"]
+        tot = defaultdict(float)
+        for r in prow:
+            if r["month"] in last12 and r["region"].lower() == "false":
+                tot[r["partner"]] += float(r["value"])
+        allv = sum(float(r["value"]) for r in prow if r["month"] in last12 and (r["partner"].lower().startswith("total") or r["partner"].lower() == "world"))
+        top = sorted(tot.items(), key=lambda kv: -kv[1])[:8]
+        partners = {"months": last12, "total": round(allv, 1),
+                    "top": [{"name": n, "value": round(v, 1), "share": round(100 * v / allv, 1)} for n, v in top]}
+    return {"years": years, "months_in_year": [len(months_in[y]) for y in years], "groups": by, "total": total,
+            "names": GROUP_NAMES, "figures": figures, "partners": partners}
+
+
+def revisions() -> dict | None:
+    if not (SRC / "revisions_by_age.csv").exists():
+        return None
+    rows = list(csv.DictReader(open(SRC / "revisions_by_age.csv")))
+    out = {}
+    for r in rows:
+        k = f"{r['series']}.{r['measure']}"
+        s = out.setdefault(k, {"unit": r["unit"], "months": int(r["months"]), "within_1": [], "median": []})
+        s["within_1"].append(round(100 * float(r["share_within_1"]), 1))
+        s["median"].append(float(r["median_abs_gap"]))
+    summary = json.loads((SRC / "revisions.json").read_text())
+    return {"series": out, "summary": summary}
+
+
+def gdp_data() -> dict | None:
+    if not (SRC / "gdp_quarterly.csv").exists():
+        return None
+    rows = list(csv.DictReader(open(SRC / "gdp_quarterly.csv")))
+    report = json.loads((SRC / "gdp_checks.json").read_text())
+    # Levels on one price base only (the newest covers 2006 on); growth never mixes bases.
+    newest = max(r["base"] for r in rows)
+    lv = {(r["period"], r["measure"]): float(r["value"]) for r in rows if r["base"] == newest}
+    qs = sorted({r["period"] for r in rows if "-Q" in r["period"]}, key=lambda q: (int(q[:4]), int(q[-1])))
+
+    def yoy(q, me):
+        prev = f"{int(q[:4]) - 1}{q[4:]}"
+        a, b = lv.get((q, me)), lv.get((prev, me))
+        return round(100 * (a / b - 1), 2) if a and b else None
+
+    def nonmining(q):
+        return lv[(q, "gdp")] - lv[(q, "mining")] if (q, "gdp") in lv and (q, "mining") in lv else None
+    quarters = [q for q in qs if yoy(q, "gdp") is not None]
+    nm = {q: nonmining(q) for q in qs}
+    nm_growth = []
+    for q in quarters:
+        prev = f"{int(q[:4]) - 1}{q[4:]}"
+        nm_growth.append(round(100 * (nm[q] / nm[prev] - 1), 2) if nm.get(q) and nm.get(prev) else None)
+    annual = sorted({r["period"] for r in rows if "-Q" not in r["period"] and r["base"] == newest})
+    ann_growth = {y: round(100 * (lv[(y, "gdp")] / lv[(str(int(y) - 1), "gdp")] - 1), 1)
+                  for y in annual if (str(int(y) - 1), "gdp") in lv}
+    c = report["checks"]
+    return {
+        "quarters": quarters, "gdp_growth": [yoy(q, "gdp") for q in quarters],
+        "mining_growth": [yoy(q, "mining") for q in quarters], "non_mining_growth": nm_growth,
+        "annual_growth": ann_growth,
+        "pipeline": {k: report[k] for k in ("releases_found", "releases_parsed", "first_quarter", "last_quarter", "observations")}
+                    | {"bases": report["bases"], "not_parsed": len(report["not_parsed"])},
+        "checks": {"quarters": {k: c["quarters_add_up_to_year"][k] for k in ("checked", "failures")},
+                   "agreement": c["agreement_between_releases"]},
+    }
+
+
+def nowcast_data() -> dict | None:
+    if not (SRC / "nowcast.json").exists():
+        return None
+    return json.loads((SRC / "nowcast.json").read_text())
+
+
+def errata_data() -> dict | None:
+    if not (SRC / "agency_errata.csv").exists():
+        return None
+    rows = list(csv.DictReader(open(SRC / "agency_errata.csv")))
+    from collections import Counter
+    return {"count": len(rows), "by_series": dict(Counter(r["series"] for r in rows)),
+            "releases": len({(r["series"], r["first_release"]) for r in rows}),
+            "rows": [{k: r[k] for k in ("series", "first_release", "releases", "table", "period", "what", "printed",
+                                        "should_be", "evidence")} for r in rows]}
+
+
+DOWNLOADS = ["cpi_all_vintages.csv", "trade_all_vintages.csv", "trade_exports_by_group.csv",
+             "trade_exports_by_partner.csv", "gdp_quarterly.csv", "gdp_all_vintages.csv", "revisions_by_month.csv",
+             "agency_errata.csv"]
+
+
 def main() -> None:
     rows, checks = load()
     # One value per month and measure. Where a month was published on both index bases, the
@@ -292,6 +451,18 @@ def main() -> None:
     }
     data["caught"] = caught(checks)
     data["trade"] = trade_data()
+    if data["trade"]:
+        data["trade"]["real"] = real_trade(data["trade"])
+    data["products"] = products()
+    data["revisions"] = revisions()
+    data["gdp"] = gdp_data()
+    data["nowcast"] = nowcast_data()
+    data["errata"] = errata_data()
+    data["downloads"] = []
+    for name in DOWNLOADS:
+        if (SRC / name).exists():
+            shutil.copyfile(SRC / name, OUT.with_name(name))
+            data["downloads"].append({"file": name, "kb": round((SRC / name).stat().st_size / 1024)})
     OUT.write_text(json.dumps(data, separators=(",", ":")))
     shutil.copyfile(SRC / "cpi_monthly.csv", OUT.with_name("cpi_monthly.csv"))  # the page's download links
     if data["trade"]:
@@ -309,38 +480,60 @@ def main() -> None:
 
 
 def card_image(data: dict, path: Path) -> None:
-    """The portfolio card's picture, in the same style as the other cards (1176 x 661)."""
+    """The portfolio card's picture, in the same style as the other cards (1176 x 661): inflation since 2012 on the
+    left, and exports by year split into diamonds, copper and everything else on the right."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    navy, blue, copper, light, muted, grid = "#0b2341", "#0063a6", "#b8692e", "#c9d1db", "#667180", "#e6eaef"
+    p = data.get("products")
+    fig, axes = plt.subplots(1, 2 if p else 1, figsize=(11.76, 6.61), dpi=100,
+                             gridspec_kw={"width_ratios": [1.15, 1]} if p else None)
+    axes = list(axes) if p else [axes]
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.88, bottom=0.08, wspace=0.18)
+
+    def style(ax, title):
+        ax.set_title(title, loc="left", fontsize=19, fontweight="bold", color=navy, pad=14)
+        ax.grid(axis="y", color=grid, linewidth=1.2)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#8b96a5")
+        ax.tick_params(colors=muted, labelsize=15, length=0, pad=8)
+
+    ax = axes[0]
     months, v = data["months"], data["series"]["all_items"]["inflation"]
     xs = range(len(months))
-    navy, blue, muted, grid = "#0b2341", "#0063a6", "#667180", "#e6eaef"
-    fig, ax = plt.subplots(figsize=(11.76, 6.61), dpi=100)
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.96, bottom=0.08)
     ax.fill_between(xs, v, 0, color=navy, alpha=0.06, linewidth=0)
     ax.plot(xs, v, color=navy, linewidth=3, solid_joinstyle="round")
-    ax.plot([len(v) - 1], [v[-1]], "o", color=blue, markersize=13, markeredgecolor="white", markeredgewidth=2.5, zorder=5)
-    i = max(xs, key=lambda k: v[k])
-    ax.annotate(f"Peak {v[i]:.1f}%", (i, v[i]), xytext=(0, 14), textcoords="offset points", ha="center",
-                fontsize=17, fontweight="bold", color=muted)
-    ax.annotate(f"{v[-1]:.1f}%", (len(v) - 1, v[-1]), xytext=(-14, 12), textcoords="offset points", ha="right",
-                fontsize=17, fontweight="bold", color=muted)
-    ticks = [k for k, m in enumerate(months) if m.endswith("-01") and int(m[:4]) % 2 == 0]
+    ax.plot([len(v) - 1], [v[-1]], "o", color=blue, markersize=12, markeredgecolor="white", markeredgewidth=2.5, zorder=5)
+    ax.annotate(f"{v[-1]:.1f}%", (len(v) - 1, v[-1]), xytext=(-12, 12), textcoords="offset points", ha="right",
+                fontsize=16, fontweight="bold", color=muted)
+    ticks = [k for k, m in enumerate(months) if m.endswith("-01") and int(m[:4]) % 4 == 0]
     ax.set_xticks(ticks, [months[k][:4] for k in ticks])
     ax.set_ylim(min(0, min(v)) - 0.5, max(v) * 1.15)
     ax.yaxis.set_major_formatter(lambda y, _: f"{y:.0f}%")
-    ax.grid(axis="y", color=grid, linewidth=1.2)
-    ax.set_axisbelow(True)
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color("#8b96a5")
-    ax.tick_params(colors=muted, labelsize=16, length=0, pad=8)
     ax.set_xlim(-1, len(v))
+    style(ax, "Inflation")
+
+    if p:
+        ax = axes[1]
+        ys, full = p["years"], [m == 12 for m in p["months_in_year"]]
+        d = [x / 1000 for x in p["groups"]["diamonds"]]
+        c = [x / 1000 for x in p["groups"]["copper"]]
+        r = [(t - a - b) / 1000 for t, a, b in zip(p["total"], p["groups"]["diamonds"], p["groups"]["copper"])]
+        for k in range(len(ys)):
+            a = 1 if full[k] else 0.45
+            ax.bar(k, d[k], color=navy, alpha=a, width=0.72)
+            ax.bar(k, c[k], bottom=d[k], color=copper, alpha=a, width=0.72)
+            ax.bar(k, r[k], bottom=d[k] + c[k], color=light, alpha=a, width=0.72)
+        ticks = [k for k, y in enumerate(ys) if int(y) % 4 == 0]
+        ax.set_xticks(ticks, [ys[k] for k in ticks])
+        ax.yaxis.set_major_formatter(lambda y, _: f"P{y:.0f}bn")
+        style(ax, "Exports: diamonds, copper")
     fig.savefig(path)
     plt.close(fig)
-
 
 if __name__ == "__main__":
     main()
