@@ -478,3 +478,26 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 /* Exhibits: every chart is numbered and titled with its conclusion */
 .exhibit { margin: 0 0 12px; font: 700 1.02rem/1.35 var(--serif); color: var(--ink); }
 .exhibit-n { display: block; margin-bottom: 4px; font: 700 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+
+/* Insights articles */
+.wrap-narrow { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+.article { padding: 56px 0 72px; }
+.article-head h1 { max-width: none; font-size: clamp(2rem, 4.6vw, 3rem); }
+.standfirst { margin: 18px 0 0; font: 500 clamp(1.12rem, 2vw, 1.3rem)/1.5 var(--serif); color: var(--body); }
+.byline { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); }
+.article-body { margin-top: 34px; font-size: 1.08rem; line-height: 1.7; }
+.article-body h2 { margin: 38px 0 10px; font: 700 1.45rem/1.3 var(--serif); }
+.article-body p { margin: 0 0 18px; }
+.article-body ul { margin: 0 0 18px; padding-left: 20px; }
+.article-body li { margin-bottom: 10px; }
+.article-fig { margin: 30px 0; padding: 18px; border: 1px solid var(--rule); background: #fff; }
+.article-fig img { display: block; width: 100%; height: auto; }
+.article-fig figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+.article-fig .lk { display: inline-block; width: 18px; height: 0; margin: 0 5px 3px 10px; vertical-align: middle; border-top: 2.5px solid var(--navy); }
+.article-fig .lk:first-child { margin-left: 0; }
+.article-fig .lk.amber { border-color: #c47f17; }
+.article-note { margin-top: 34px; padding: 16px 18px; background: var(--panel); border-left: 4px solid var(--blue); font-size: 1rem; }
+.article-note p { margin: 0; }
+.article-note a { color: var(--blue); }
+.insight-teaser { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 640px) { .insight-teaser { grid-template-columns: 1fr; gap: 14px; } }
