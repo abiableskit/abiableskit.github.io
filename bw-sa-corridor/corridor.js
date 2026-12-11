@@ -53,6 +53,39 @@
     });
   }
 
+  function measure(d) {
+    const c = d.corridor, CATS = [{ value: "all", label: "All" }].concat(c.categories.map((x) => ({ value: x.category, label: x.category.split(",")[0].split(" and ")[0] })));
+    let cat = "all";
+    const num = (v) => Math.round(v).toLocaleString("en-GB");
+    const update = () => {
+      const load = +$("ms-load").value, road = +$("ms-road").value / 100;
+      $("ms-load-out").textContent = `${load} t`; $("ms-road-out").textContent = `${Math.round(road * 100)}%`;
+      const rows = c.headings.filter((h) => cat === "all" || h.category === cat);
+      const t = rows.reduce((a, h) => a + h.tonnes, 0), trucksYear = (t * road) / load;
+      $("ms-t-l").textContent = cat === "all" ? "Tonnes measured" : `Tonnes: ${cat.toLowerCase()}`;
+      $("ms-t").textContent = t >= 1e6 ? `${(t / 1e6).toFixed(2)} m` : num(t);
+      $("ms-y").textContent = num(trucksYear);
+      $("ms-d").textContent = num(trucksYear / 365);
+      const top = rows.slice(0, 10), max = top.length ? top[0].tonnes : 1;
+      $("ms-rows").replaceChildren(...top.map((h) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th"); th.scope = "row"; th.textContent = h.name; tr.appendChild(th);
+        const td = document.createElement("td");
+        td.innerHTML = `<span class="meter"><span style="width:${(100 * h.tonnes / max).toFixed(0)}%"></span></span><span class="meter-val">${num(h.tonnes)}</span>`;
+        tr.appendChild(td);
+        const d1 = document.createElement("td"); d1.className = "num"; d1.textContent = ((h.tonnes * road) / load / 365).toFixed(1); tr.appendChild(d1);
+        const d2 = document.createElement("td"); d2.className = "num"; d2.textContent = h.usd_per_tonne ? num(h.usd_per_tonne) : "–"; tr.appendChild(d2);
+        return tr;
+      }));
+      const share = (100 * t) / c.tonnes_measured;
+      $("ms-finding").textContent = `${cat === "all" ? "The goods measured" : cat} come to at least ${num(t)} tonnes a year from South Africa` +
+        `${cat === "all" ? "" : ` (${share.toFixed(0)}% of the tonnes measured)`}: about ${num(trucksYear / 365)} truckloads a day at ${load} t a load` +
+        `${road < 1 ? `, if ${Math.round(road * 100)}% goes by road` : ""}. The top product is ${top[0] ? top[0].name.toLowerCase() : "–"}.`;
+    };
+    ["ms-load", "ms-road"].forEach((id) => $(id).addEventListener("input", update));
+    C.segmented($("ms-cat"), CATS, "all", (v) => { cat = v; update(); });
+  }
+
   function whatif(d) {
     const imp = d.comtrade.imports, fy = d.freight.years.filter((r) => r.months === 12);
     // Pula per dollar implied by the two sources for each year both cover: Statistics Botswana's CIF total ÷ Comtrade's.
@@ -88,6 +121,6 @@
 
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    partner(d); freight(d); whatif(d);
+    partner(d); measure(d); freight(d); whatif(d);
   }).catch(() => { $("pa-finding").textContent = "The data could not be loaded."; });
 })();

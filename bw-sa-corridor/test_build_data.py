@@ -35,3 +35,22 @@ def test_comtrade_and_statistics_botswana_roughly_agree():
     usd = next(r["world_usd"] for r in DATA["comtrade"]["imports"] if r["year"] == 2024)
     pula_m = next(r["imports_cif"] for r in DATA["freight"]["years"] if r["year"] == 2024)
     assert 13 * usd / 1e6 * 0.85 < pula_m < 15 * usd / 1e6 * 1.15
+
+
+def test_corridor_tonnes_add_up():
+    c = DATA["corridor"]
+    assert abs(sum(h["tonnes"] for h in c["headings"]) - c["tonnes_measured"]) < 1
+    assert abs(sum(k["tonnes"] for k in c["categories"]) - c["tonnes_measured"]) < 1
+
+
+def test_measured_goods_are_part_of_imports_from_south_africa():
+    c = DATA["corridor"]
+    assert 0 < c["value_coverage_pct"] < 100
+    assert c["corridor_freight_pula_m"] < c["freight_bill_pula_m"]
+
+
+def test_every_heading_has_a_name_and_plausible_price():
+    for h in DATA["corridor"]["headings"]:
+        assert h["name"] != h["hs4"], h["hs4"]
+        assert h["tonnes"] > 0
+        assert 10 < h["usd_per_tonne"] < 100_000, h   # US$ a tonne: cement is cheap, chocolate is dear

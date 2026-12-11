@@ -157,6 +157,7 @@
       pct: (v) => `${v.toFixed(1)}%`, pct0: (v) => `${Math.round(v)}%`, int: (v) => Math.round(v).toLocaleString("en-GB"),
       pula: (v) => `P${Math.round(v).toLocaleString("en-GB")}`, usdbn: (v) => `US$${(v / 1e9).toFixed(2)} bn`,
       dec1: (v) => v.toFixed(1), dec2: (v) => v.toFixed(2),
+      mt: (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString("en-GB")), bn: (v) => (v / 1000).toFixed(1),
     };
     root.querySelectorAll("[data-fig]").forEach((n) => {
       const v = n.dataset.fig.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);

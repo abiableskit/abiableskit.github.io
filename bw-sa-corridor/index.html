@@ -29,6 +29,7 @@
       </a>
       <nav class="primary-nav" aria-label="Page">
         <a href="#partner">Partner</a>
+        <a href="#measure">Trucks</a>
         <a href="#freight">Freight bill</a>
         <a href="#sources">Sources</a>
         <a href="../#projects">Portfolio</a>
@@ -95,7 +96,57 @@
       </div>
     </section>
 
-    <section id="freight" class="section section-alt">
+    <section id="measure" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Measurement · The corridor in tonnes and trucks</p>
+          <h2>How big is the corridor? At least <span data-fig="corridor.tonnes_measured" data-fmt="mt">–</span> tonnes a year</h2>
+          <p class="section-intro">UN Comtrade records the weight of each product Botswana imports. I added up the tonnes
+            from South Africa in <span data-fig="corridor.year">–</span> for <span data-fig="corridor.n_headings">–</span> product groups, mostly the bulky ones that fill trucks:
+            fuel, cement, grain, drinks, steel and fertiliser. They make up <span data-fig="corridor.value_coverage_pct" data-fmt="pct">–</span> of the value of imports from South Africa, so the true
+            tonnage is higher: read every figure here as a floor.</p>
+        </header>
+
+        <article class="demo" aria-labelledby="ms-title">
+          <div class="demo-text">
+            <h3 id="ms-title">From tonnes to trucks</h3>
+            <p>Change the load a truck carries and the share that goes by road (some fuel and bulk goods can move by rail; I
+              could not find the split). The truck counts update as you move the sliders.</p>
+            <div class="slider-row"><label for="ms-load">Average load per truck: <output id="ms-load-out">30 t</output></label>
+              <input type="range" id="ms-load" min="15" max="40" step="1" value="30"></div>
+            <div class="slider-row"><label for="ms-road">Share moved by road: <output id="ms-road-out">100%</output></label>
+              <input type="range" id="ms-road" min="40" max="100" step="5" value="100"></div>
+            <div class="control">
+              <span class="control-label" id="ms-label">Goods</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="ms-label" id="ms-cat"></div>
+            </div>
+          </div>
+          <div>
+            <dl class="readout" aria-live="polite">
+              <div><dt id="ms-t-l">Tonnes measured</dt><dd id="ms-t">–</dd></div>
+              <div><dt>Truckloads a year</dt><dd id="ms-y">–</dd></div>
+              <div><dt>Truckloads a day</dt><dd id="ms-d">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="ms-finding" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table class="rules">
+                <thead><tr><th scope="col">Product</th><th scope="col">Tonnes</th><th scope="col" class="num">Trucks a day</th><th scope="col" class="num">US$ a tonne</th></tr></thead>
+                <tbody id="ms-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <div class="skills recs">
+          <div><h3>Fuel and cement lead</h3><ul><li>Fuel and cement alone are <strong data-fig="corridor.fuel_cement_share_pct" data-fmt="pct">–</strong> of the tonnes measured</li></ul></div>
+          <div><h3>The corridor's freight bill</h3><ul><li>About P<strong data-fig="corridor.corridor_freight_pula_m" data-fmt="bn">–</strong> bn in <span data-fig="corridor.year">–</span>, if freight is shared by import value (South Africa: <span data-fig="corridor.za_share_pct" data-fmt="pct">–</span>)</li></ul></div>
+          <div><h3>A reality check</h3><ul><li>Martin's Drift border post alone clears <a href="https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency" target="_blank" rel="noopener">400 to 450 trucks a day</a> (SADC), much of it transit to Zambia and beyond. Given for scale: it is one border post, and its traffic is not only Botswana's imports</li></ul></div>
+          <div><h3>Read with care</h3><ul><li>Tonnes are a floor; truck counts depend on the load you choose; the freight split is an allocation, not a measurement</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="freight" class="section">
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Result · What moving goods costs</p>
@@ -168,23 +219,28 @@
               <li><strong>Partner shares.</strong> UN Comtrade's public API: Botswana's total imports and exports with the world
                 and with South Africa, by year, in US dollars. Export years after 2022 could not be retrieved through the free
                 preview, so they are left out rather than estimated.</li>
+              <li><strong>Tonnes.</strong> UN Comtrade's net weight for each 4-digit product group imported from South Africa
+                (data/comtrade_hs4_from_za.csv), summed by product and type of goods. Only the groups listed are measured, so the
+                total is a floor. Truckloads are tonnes ÷ the load you choose.</li>
               <li><strong>Freight.</strong> The monthly trade series from Botswana Open Stats, taking the latest revision of each
                 month, summed into years.</li>
-              <li><strong>Check.</strong> Six automated tests, including that import value at the border equals goods plus
+              <li><strong>Check.</strong> Nine automated tests, including that import value at the border equals goods plus
                 freight plus insurance in every month, and that Comtrade's dollar totals and Statistics Botswana's pula totals
                 roughly agree.</li>
             </ol>
           </div>
           <ul class="sources">
-            <li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: annual trade by partner, reporter Botswana (code 72), partner South Africa (710)</li>
+            <li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: annual trade by partner and 4-digit product, with net weight, reporter Botswana (code 72), partner South Africa (710)</li>
+            <li><a href="https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency" target="_blank" rel="noopener">SADC: Martin's Drift border post</a>, trucks cleared a day</li>
             <li><a href="../botswana-open-stats/#trade">Botswana Open Stats: monthly merchandise trade</a>, from Statistics Botswana's International Merchandise Trade Statistics digests</li>
             <li><a href="https://www.statsbots.org.bw/" target="_blank" rel="noopener">Statistics Botswana</a></li>
           </ul>
         </div>
         <div class="honesty">
-          <strong>What this page does not claim.</strong> It measures the corridor from published trade statistics. It does not
-          estimate how much of the freight bill a new logistics business could win, or why freight costs rose; both need more
-          data, such as freight rates by route.
+          <strong>What this page does not claim.</strong> It measures the corridor from published trade statistics. Tonnes cover
+          only the products listed, truck counts depend on the load chosen, and the corridor's freight bill is an allocation by
+          import value. It does not estimate how much of that market a new logistics business could win, or why freight costs
+          rose; both need more data, such as freight rates by route and border traffic counts.
         </div>
       </div>
     </section>

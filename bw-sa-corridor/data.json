@@ -203,6 +203,692 @@
   "last_month": "2026-09",
   "max_cif_gap": 0.1
  },
+ "corridor": {
+  "year": 2023,
+  "headings": [
+   {
+    "hs4": "2710",
+    "value_usd": 819816966.267,
+    "tonnes": 832935.4829,
+    "name": "Petrol, diesel and other fuels",
+    "category": "Fuel",
+    "usd_per_tonne": 984
+   },
+   {
+    "hs4": "2523",
+    "value_usd": 45449030.806,
+    "tonnes": 581274.33576,
+    "name": "Cement",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 78
+   },
+   {
+    "hs4": "1005",
+    "value_usd": 61988310.531,
+    "tonnes": 277235.41329,
+    "name": "Maize",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 224
+   },
+   {
+    "hs4": "2203",
+    "value_usd": 49224108.97,
+    "tonnes": 214524.15728,
+    "name": "Beer",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 229
+   },
+   {
+    "hs4": "2202",
+    "value_usd": 158297915.718,
+    "tonnes": 142778.43219999998,
+    "name": "Soft drinks",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1109
+   },
+   {
+    "hs4": "1001",
+    "value_usd": 44984949.836,
+    "tonnes": 112671.07751,
+    "name": "Wheat",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 399
+   },
+   {
+    "hs4": "7208",
+    "value_usd": 46833743.691,
+    "tonnes": 53094.986183,
+    "name": "Hot-rolled steel",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 882
+   },
+   {
+    "hs4": "0401",
+    "value_usd": 20487165.227,
+    "tonnes": 51985.491862,
+    "name": "Milk and cream",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 394
+   },
+   {
+    "hs4": "3102",
+    "value_usd": 25804527.534,
+    "tonnes": 47974.49855,
+    "name": "Nitrogen fertiliser",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 538
+   },
+   {
+    "hs4": "2309",
+    "value_usd": 23064162.609,
+    "tonnes": 46259.2647,
+    "name": "Animal feed",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 499
+   },
+   {
+    "hs4": "1006",
+    "value_usd": 36785928.447,
+    "tonnes": 45254.894,
+    "name": "Rice",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 813
+   },
+   {
+    "hs4": "2009",
+    "value_usd": 37967406.077,
+    "tonnes": 36631.92418,
+    "name": "Fruit juice",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1036
+   },
+   {
+    "hs4": "1701",
+    "value_usd": 28427837.704,
+    "tonnes": 35665.69589,
+    "name": "Sugar",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 797
+   },
+   {
+    "hs4": "4407",
+    "value_usd": 17718452.905,
+    "tonnes": 33041.33735,
+    "name": "Sawn timber",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 536
+   },
+   {
+    "hs4": "6907",
+    "value_usd": 11941046.653,
+    "tonnes": 29115.2203,
+    "name": "Tiles",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 410
+   },
+   {
+    "hs4": "2711",
+    "value_usd": 22579030.397,
+    "tonnes": 26762.71875,
+    "name": "Gas (LPG)",
+    "category": "Fuel",
+    "usd_per_tonne": 844
+   },
+   {
+    "hs4": "1512",
+    "value_usd": 37915937.829,
+    "tonnes": 22825.66708,
+    "name": "Sunflower oil",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1661
+   },
+   {
+    "hs4": "3401",
+    "value_usd": 43428429.579,
+    "tonnes": 22680.496059999998,
+    "name": "Soap",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 1915
+   },
+   {
+    "hs4": "3402",
+    "value_usd": 29036089.185,
+    "tonnes": 21279.49179,
+    "name": "Detergents",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 1365
+   },
+   {
+    "hs4": "3904",
+    "value_usd": 14769141.71,
+    "tonnes": 15524.6875,
+    "name": "PVC",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 951
+   },
+   {
+    "hs4": "1904",
+    "value_usd": 22127428.869,
+    "tonnes": 15194.22791,
+    "name": "Breakfast cereals",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1456
+   },
+   {
+    "hs4": "3105",
+    "value_usd": 9771437.525,
+    "tonnes": 14975.45244,
+    "name": "Mixed fertiliser",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 652
+   },
+   {
+    "hs4": "0808",
+    "value_usd": 9680277.536,
+    "tonnes": 13989.307,
+    "name": "Apples and pears",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 692
+   },
+   {
+    "hs4": "1902",
+    "value_usd": 17521835.225,
+    "tonnes": 13499.68359,
+    "name": "Pasta",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1298
+   },
+   {
+    "hs4": "3901",
+    "value_usd": 16586706.418,
+    "tonnes": 12608.3068,
+    "name": "Polyethylene",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 1316
+   },
+   {
+    "hs4": "7308",
+    "value_usd": 24596691.207,
+    "tonnes": 12585.48809,
+    "name": "Steel structures",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1954
+   },
+   {
+    "hs4": "4819",
+    "value_usd": 14420884.336,
+    "tonnes": 12504.07207,
+    "name": "Cartons and boxes",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 1153
+   },
+   {
+    "hs4": "4410",
+    "value_usd": 7540267.833,
+    "tonnes": 12316.751330000001,
+    "name": "Particle board",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 612
+   },
+   {
+    "hs4": "1901",
+    "value_usd": 19097307.499,
+    "tonnes": 11740.93756,
+    "name": "Food mixes",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1627
+   },
+   {
+    "hs4": "8704",
+    "value_usd": 118359285.875,
+    "tonnes": 11665.295689999999,
+    "name": "Trucks",
+    "category": "Vehicles and machinery",
+    "usd_per_tonne": 10146
+   },
+   {
+    "hs4": "0403",
+    "value_usd": 11699077.991,
+    "tonnes": 11337.90156,
+    "name": "Yoghurt and buttermilk",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1032
+   },
+   {
+    "hs4": "2522",
+    "value_usd": 390848.401,
+    "tonnes": 10708.895,
+    "name": "Lime",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 36
+   },
+   {
+    "hs4": "2005",
+    "value_usd": 17268048.469,
+    "tonnes": 10681.801824999999,
+    "name": "Prepared vegetables",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1617
+   },
+   {
+    "hs4": "2106",
+    "value_usd": 14342191.809,
+    "tonnes": 10307.999039999999,
+    "name": "Food preparations",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1391
+   },
+   {
+    "hs4": "8703",
+    "value_usd": 124948381.86,
+    "tonnes": 9211.73514,
+    "name": "Cars",
+    "category": "Vehicles and machinery",
+    "usd_per_tonne": 13564
+   },
+   {
+    "hs4": "7216",
+    "value_usd": 8494616.489,
+    "tonnes": 9090.726832,
+    "name": "Steel sections",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 934
+   },
+   {
+    "hs4": "3926",
+    "value_usd": 18804486.093,
+    "tonnes": 8708.23874,
+    "name": "Plastic articles",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 2159
+   },
+   {
+    "hs4": "7210",
+    "value_usd": 10051938.271,
+    "tonnes": 8414.555092,
+    "name": "Coated steel sheet",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1195
+   },
+   {
+    "hs4": "4818",
+    "value_usd": 17503439.039,
+    "tonnes": 7972.5750499999995,
+    "name": "Tissue paper",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 2195
+   },
+   {
+    "hs4": "2204",
+    "value_usd": 14516264.356,
+    "tonnes": 7966.38324,
+    "name": "Wine",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1822
+   },
+   {
+    "hs4": "7214",
+    "value_usd": 5274730.886,
+    "tonnes": 7898.5151399999995,
+    "name": "Steel bars",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 668
+   },
+   {
+    "hs4": "7306",
+    "value_usd": 9836809.204,
+    "tonnes": 7862.18271,
+    "name": "Steel pipes",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1251
+   },
+   {
+    "hs4": "7314",
+    "value_usd": 10425562.015,
+    "tonnes": 7731.02707,
+    "name": "Wire mesh and fencing",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1349
+   },
+   {
+    "hs4": "0805",
+    "value_usd": 2895855.935,
+    "tonnes": 7523.96982,
+    "name": "Citrus",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 385
+   },
+   {
+    "hs4": "1704",
+    "value_usd": 18418028.042,
+    "tonnes": 7366.42117,
+    "name": "Sweets",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 2500
+   },
+   {
+    "hs4": "6810",
+    "value_usd": 1840900.552,
+    "tonnes": 7015.16534,
+    "name": "Concrete products",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 262
+   },
+   {
+    "hs4": "1905",
+    "value_usd": 12110047.602,
+    "tonnes": 6895.844355,
+    "name": "Bread and biscuits",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1756
+   },
+   {
+    "hs4": "7213",
+    "value_usd": 4727909.201,
+    "tonnes": 6716.06408,
+    "name": "Steel wire rod",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 704
+   },
+   {
+    "hs4": "8701",
+    "value_usd": 25715948.179,
+    "tonnes": 6563.70524,
+    "name": "Tractors and truck heads",
+    "category": "Vehicles and machinery",
+    "usd_per_tonne": 3918
+   },
+   {
+    "hs4": "7202",
+    "value_usd": 7185988.22,
+    "tonnes": 6464.55913,
+    "name": "Ferro-alloys",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1112
+   },
+   {
+    "hs4": "2517",
+    "value_usd": 226797.839,
+    "tonnes": 5597.27827,
+    "name": "Crushed stone",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 41
+   },
+   {
+    "hs4": "2004",
+    "value_usd": 8921379.408,
+    "tonnes": 5086.866660000001,
+    "name": "Frozen prepared vegetables",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1754
+   },
+   {
+    "hs4": "7217",
+    "value_usd": 4167164.491,
+    "tonnes": 5060.945309999999,
+    "name": "Steel wire",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 823
+   },
+   {
+    "hs4": "1702",
+    "value_usd": 2950494.031,
+    "tonnes": 4985.92875,
+    "name": "Other sugars and syrups",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 592
+   },
+   {
+    "hs4": "2713",
+    "value_usd": 2493276.272,
+    "tonnes": 3323.939,
+    "name": "Bitumen",
+    "category": "Fuel",
+    "usd_per_tonne": 750
+   },
+   {
+    "hs4": "0701",
+    "value_usd": 1819807.611,
+    "tonnes": 3255.09739,
+    "name": "Potatoes",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 559
+   },
+   {
+    "hs4": "1517",
+    "value_usd": 4608730.236,
+    "tonnes": 2813.3691200000003,
+    "name": "Margarine",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1638
+   },
+   {
+    "hs4": "0402",
+    "value_usd": 6963462.498,
+    "tonnes": 2802.7161,
+    "name": "Milk powder",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 2485
+   },
+   {
+    "hs4": "8429",
+    "value_usd": 23633696.125,
+    "tonnes": 2715.80926,
+    "name": "Earthmoving machinery",
+    "category": "Vehicles and machinery",
+    "usd_per_tonne": 8702
+   },
+   {
+    "hs4": "1507",
+    "value_usd": 4942803.455,
+    "tonnes": 2611.2117000000003,
+    "name": "Soya oil",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1893
+   },
+   {
+    "hs4": "2836",
+    "value_usd": 795000.048,
+    "tonnes": 2580.81576,
+    "name": "Carbonates",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 308
+   },
+   {
+    "hs4": "1101",
+    "value_usd": 1550375.532,
+    "tonnes": 2499.77832,
+    "name": "Wheat flour",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 620
+   },
+   {
+    "hs4": "7610",
+    "value_usd": 8108847.474,
+    "tonnes": 2497.56159,
+    "name": "Aluminium structures",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 3247
+   },
+   {
+    "hs4": "7209",
+    "value_usd": 2844397.445,
+    "tonnes": 2317.00429,
+    "name": "Cold-rolled steel",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 1228
+   },
+   {
+    "hs4": "0207",
+    "value_usd": 3168077.77,
+    "tonnes": 2014.09984,
+    "name": "Poultry",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1573
+   },
+   {
+    "hs4": "2501",
+    "value_usd": 366158.03,
+    "tonnes": 1596.56286,
+    "name": "Salt",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 229
+   },
+   {
+    "hs4": "1806",
+    "value_usd": 8729220.257,
+    "tonnes": 1588.17969,
+    "name": "Chocolate",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 5496
+   },
+   {
+    "hs4": "7010",
+    "value_usd": 1177204.522,
+    "tonnes": 1530.05484,
+    "name": "Glass bottles and jars",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 769
+   },
+   {
+    "hs4": "2815",
+    "value_usd": 1088908.923,
+    "tonnes": 1455.4249,
+    "name": "Caustic soda",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 748
+   },
+   {
+    "hs4": "3902",
+    "value_usd": 1140216.881,
+    "tonnes": 1331.2671,
+    "name": "Polypropylene",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 856
+   },
+   {
+    "hs4": "1103",
+    "value_usd": 499877.494,
+    "tonnes": 1187.201,
+    "name": "Meal and groats",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 421
+   },
+   {
+    "hs4": "4411",
+    "value_usd": 763526.88,
+    "tonnes": 1105.1594599999999,
+    "name": "Fibreboard",
+    "category": "Building materials and steel",
+    "usd_per_tonne": 691
+   },
+   {
+    "hs4": "1511",
+    "value_usd": 628248.765,
+    "tonnes": 492.06861,
+    "name": "Palm oil",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1277
+   },
+   {
+    "hs4": "2201",
+    "value_usd": 207743.841,
+    "tonnes": 312.83079,
+    "name": "Water",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 664
+   },
+   {
+    "hs4": "0703",
+    "value_usd": 164509.667,
+    "tonnes": 72.0662,
+    "name": "Onions",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 2283
+   },
+   {
+    "hs4": "0202",
+    "value_usd": 127685.739,
+    "tonnes": 70.9881,
+    "name": "Beef, frozen",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 1799
+   },
+   {
+    "hs4": "2814",
+    "value_usd": 31051.694,
+    "tonnes": 68.527,
+    "name": "Ammonia",
+    "category": "Chemicals, fertiliser and plastics",
+    "usd_per_tonne": 453
+   },
+   {
+    "hs4": "1102",
+    "value_usd": 43375.36,
+    "tonnes": 58.20749,
+    "name": "Other flour",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 745
+   },
+   {
+    "hs4": "1003",
+    "value_usd": 17907.895,
+    "tonnes": 37.02256,
+    "name": "Barley",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 484
+   },
+   {
+    "hs4": "0201",
+    "value_usd": 1859.702,
+    "tonnes": 0.10735,
+    "name": "Beef, fresh",
+    "category": "Food, drink and farm",
+    "usd_per_tonne": 17324
+   }
+  ],
+  "categories": [
+   {
+    "category": "Food, drink and farm",
+    "tonnes": 1132224.2347319995,
+    "value_usd": 704165645.5419998
+   },
+   {
+    "category": "Fuel",
+    "tonnes": 863022.14065,
+    "value_usd": 844889272.9359999
+   },
+   {
+    "category": "Building materials and steel",
+    "tonnes": 813034.376027,
+    "value_usd": 229962633.015
+   },
+   {
+    "category": "Chemicals, fertiliser and plastics",
+    "tonnes": 169663.85375999997,
+    "value_usd": 193180318.96500006
+   },
+   {
+    "category": "Vehicles and machinery",
+    "tonnes": 30156.54533,
+    "value_usd": 292657312.03900003
+   }
+  ],
+  "tonnes_measured": 3008101,
+  "value_measured_usd": 2264855182,
+  "value_coverage_pct": 54.3,
+  "n_headings": 80,
+  "za_share_pct": 65.0,
+  "fuel_cement_share_pct": 48.0,
+  "freight_bill_pula_m": 3816.9,
+  "corridor_freight_pula_m": 2481.0,
+  "benchmark": {
+   "text": "Martin's Drift border post clears 400 to 450 trucks a day, much of it transit traffic to Zambia and beyond",
+   "low": 400,
+   "high": 450,
+   "source": "https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency"
+  }
+ },
  "figures": {
   "za_import_share_min": 54.8,
   "za_import_share_max": 65.0,
