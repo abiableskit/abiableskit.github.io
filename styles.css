@@ -506,3 +506,22 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .article-note a { color: var(--blue); }
 .insight-teaser { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
 @media (max-width: 640px) { .insight-teaser { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Carousel sits in the page rather than on a card: no box, aligned with the headline, hairlines above and below */
+.fact-carousel { background: transparent; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 680px; }
+.fact-top, .fact-slide, .fact-controls { padding-left: 0; padding-right: 0; }
+.fact-top { padding-top: 16px; }
+.fact-progress { margin: 10px 0 0; height: 2px; background: var(--rule); }
+.fact-controls { padding-bottom: 16px; }
+.fact-arrow, .fact-pause { background: transparent; }
+
+/* Desktop: headline on the left, the facts on the right, so the hero reads as one composed spread */
+@media (min-width: 1040px) {
+  #top .hero-inner { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 64px;
+    grid-template-areas: "over car" "head car" "lead car" "act act"; align-items: start; }
+  #top .hero-inner > .overline { grid-area: over; }
+  #top .hero-inner > h1 { grid-area: head; }
+  #top .hero-inner > .lead { grid-area: lead; }
+  #top .hero-inner > .fact-carousel { grid-area: car; align-self: center; margin: 0; max-width: none; }
+  #top .hero-inner > .actions { grid-area: act; margin-top: 36px; }
+}
