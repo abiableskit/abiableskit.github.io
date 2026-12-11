@@ -32,7 +32,7 @@ def origin_table(d):
         out[year] = {
             p: {
                 "tonnes": round(v[1] / 1000),
-                "share_pct": round(100 * v[1] / 1000 / total_t, 1),
+                "share_pct": round(100 * v[1] / 1000 / total_t, 2),
                 "usd_per_t": round(v[0] / (v[1] / 1000)),
             }
             for p, v in known.items()
@@ -133,6 +133,35 @@ def mandate_effect(rows, seed=1, reps=2000, block=12):
     }
 
 
+def break_test(rows, date, seasonal=False, seed=1, reps=2000, block=12):
+    """Exploratory structural-break test: monthly freight share on last month's Brent, a linear trend, a step from
+    `date` and (optionally) calendar-month dummies. 95% range and two-sided p from a moving-block bootstrap
+    (12-month blocks), which keeps the serial correlation and seasonality of the residuals."""
+    y, X = [], []
+    for i in range(1, len(rows)):
+        m = rows[i]["month"]
+        x = [1.0, rows[i - 1]["brent"], i / 12, 1.0 if m >= date else 0.0]
+        if seasonal:
+            x += [1.0 if int(m[5:]) == k else 0.0 for k in range(2, 13)]
+        y.append(rows[i]["share"])
+        X.append(x)
+    X, y = np.array(X), np.array(y)
+    step = float(np.linalg.lstsq(X, y, rcond=None)[0][3])
+    rng, n, draws = np.random.default_rng(seed), len(y), []
+    for _ in range(reps):
+        idx = []
+        while len(idx) < n:
+            s0 = rng.integers(0, n - block)
+            idx.extend(range(s0, s0 + block))
+        idx = np.array(idx[:n])
+        draws.append(np.linalg.lstsq(X[idx], y[idx], rcond=None)[0][3])
+    draws = np.array(draws)
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    p = min(1.0, 2 * min((draws <= 0).mean(), (draws >= 0).mean()))
+    return {"date": date, "seasonal": seasonal, "step": round(step, 3), "ci": [round(float(lo), 3), round(float(hi), 3)],
+            "p": round(float(p), 3)}
+
+
 def build():
     d = load_fuel()
     t = origin_table(d)
@@ -142,6 +171,7 @@ def build():
         "origins": t, "namibia_vs_sa_pct": per_year, "namibia_vs_sa_pooled_pct": pooled,
         "saving_2024_usd_m": saving_2024(t), "freight_years": year_shares(rows),
         "mandate": mandate_effect(rows), "placebo": placebo(rows), "policy": d["policy"],
+        "breaks": [break_test(rows, dt, sz) for dt in ("2022-04", "2024-04") for sz in (False, True)],
     }
 
 

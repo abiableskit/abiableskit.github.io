@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../assets/engineering.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,13 +54,13 @@
         <h2>The shift happened, and fast</h2>
         <p>Botswana's own customs records, published through UN Comtrade, show where its fuel came from by weight. In 2024, fuel
           from South Africa fell by <strong>199,000 tonnes</strong>, about a quarter. Namibia (+69,000 t) and Mozambique (+76,000 t)
-          replaced most of it, so total fuel imports fell only 2%. South Africa's share dropped from <strong>72%</strong>
+          replaced most of it, so total fuel imports fell only 2%. South Africa's share dropped from <strong>73%</strong>
           to <strong>56%</strong>: below the 60% target in the mandate's first year. South Africa's own export records
           show a matching 23% fall, so this isn't a quirk of one country's bookkeeping.</p>
 
         <figure class="article-fig">
           <p class="exhibit"><span class="exhibit-n">Exhibit 1</span>South Africa's share of Botswana's fuel fell from 85% in 2019 to 56% in 2024</p>
-          <img src="shares.png" alt="Stacked bar chart of Botswana's fuel imports by origin: South Africa 85% in 2019, 84% in 2020, 75% in 2022, 72% in 2023 and 56% in 2024, below the 60% target; Namibia rises from 4% to 28% and Mozambique to 13%." width="1170" height="660">
+          <img src="shares.png" alt="Stacked bar chart of Botswana's fuel imports by origin: South Africa 85% in 2019, 84% in 2020, 75% in 2022, 73% in 2023 and 56% in 2024, below the 60% target; Namibia rises from 4% to 28% and Mozambique to 13%." width="1170" height="660">
           <figcaption><span class="lk"></span>South Africa <span class="lk amber"></span>Namibia <span class="lk blue"></span>Mozambique <span class="lk grey"></span>Other. Share of fuel imports by weight (HS 2710). Dashed line: the 60% target for South Africa from April 2024. 2021 is left out because its recorded weights are wrong (see below).</figcaption>
         </figure>
 
@@ -96,12 +97,26 @@
           <figcaption>Freight as a share of imports at border value, April-to-March years. *2026/27 is April to September. Source: Statistics Botswana monthly trade digests.</figcaption>
         </figure>
 
-        <p>Could the route change have caused the rise? I tested it. After allowing for the oil price and a steady trend, freight's
-          share sits about <strong>0.45 points</strong> higher from April 2024 (95% range 0.0 to 0.8). But the
-          same test at April 2022 gives a step of 0.52, and at April 2023, 0.44. The rise started two years before
-          the mandate. The honest reading is that the rise began before the fuel shift, and the shift didn't reverse it. The oil
-          price barely moves the share: 0.03 points for each extra $10 a barrel, because oil raises the value
-          of the goods as well as the cost of moving them.</p>
+        <p>Did the rise in freight's share start with the route change? I ran an exploratory test for a break in the monthly
+          series, allowing for the oil price, a steady trend and, in a second version, the normal month-to-month pattern. The
+          range and p-value come from a block bootstrap, which keeps the way months follow each other in the data. The clearer
+          break is in <strong>April 2022</strong>, two years before the mandate. At April 2024 the step is about the same size
+          but not clearly different from zero.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Break test results">
+        <table class="mini-table">
+          <thead><tr><th>Break tested at</th><th>Model</th><th class="num">Step (points)</th><th class="num">95% range</th><th class="num">p</th></tr></thead>
+          <tbody>
+            <tr><td>April 2022</td><td>Oil price + trend</td><td class="num">0.52</td><td class="num">0.18 to 0.93</td><td class="num">0.02</td></tr>
+            <tr><td>April 2022</td><td>+ month pattern</td><td class="num">0.50</td><td class="num">0.14 to 0.89</td><td class="num">0.02</td></tr>
+            <tr><td>April 2024</td><td>Oil price + trend</td><td class="num">0.45</td><td class="num">0.00 to 0.81</td><td class="num">0.11</td></tr>
+            <tr><td>April 2024</td><td>+ month pattern</td><td class="num">0.45</td><td class="num">0.00 to 0.80</td><td class="num">0.06</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>So the data supports "the rise began before the fuel shift, and the shift didn't reverse it". It can't show what
+          caused the rise: the exchange rate, what Botswana imports, road and border costs and shipping prices all move the
+          freight bill, and this test doesn't separate them. The oil price itself barely moves the share, because oil raises the
+          value of the goods as well as the cost of moving them.</p>
 
         <h2>What this means</h2>
         <ul>
@@ -111,7 +126,7 @@
           <li><strong>Publish landed cost per litre by route.</strong> Botswana Oil now buys 90% of the fuel. Reporting the landed
             cost and days of cover by route each quarter would show whether diversification is also becoming cheaper, and would
             let proposals such as a pipeline from Walvis Bay be judged on numbers rather than promises.</li>
-          <li><strong>Look beyond fuel for the freight bill.</strong> Freight's rising share began in 2021/22 and covers all imports.
+          <li><strong>Look beyond fuel for the freight bill.</strong> Freight's rising share was under way by 2022 and covers all imports.
             Border waiting times and the cost of the South African corridor are the next places to look; on my
             <a href="../../bw-sa-corridor/">corridor measurements</a>, trucks entering Botswana waited about 10 hours at three of four
             main posts in a July 2026 week.</li>
@@ -121,7 +136,7 @@
         <p>Value per tonne mixes products, so it can't give a true price per litre of diesel or petrol by route. The freight bill
           covers all imports, so fuel's part can't be split out. Botswana's 2021 fuel weights are clearly wrong (South Africa is
           recorded as supplying 9 million tonnes, about eight times the country's total use), so that year is left out. Botswana's
-          2025 trade by partner isn't on UN Comtrade yet; when it is, the first full year of the mandate can be checked.</p>
+          2025 trade by partner isn't on UN Comtrade yet; when it is, the first full year of the mandate can be checked. The April to September 2026 freight figures come from the September 2026 digest, and Statistics Botswana revises monthly trade figures, so they may change.</p>
 
         <aside class="article-note">
           <p><strong>Sources.</strong> Fuel imports by origin: UN Comtrade, Botswana as reporter, HS 2710

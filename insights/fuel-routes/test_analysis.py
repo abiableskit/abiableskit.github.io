@@ -9,9 +9,9 @@ def test_bad_2021_weights_excluded():
 
 
 def test_shares_use_reported_total_when_present():
-    assert T["2024"]["710"]["share_pct"] == 56.5
-    assert T["2023"]["710"]["share_pct"] == 72.5
-    assert T["2019"]["710"]["share_pct"] == 85.2
+    assert T["2024"]["710"]["share_pct"] == 56.49
+    assert T["2023"]["710"]["share_pct"] == 72.54
+    assert T["2019"]["710"]["share_pct"] == 85.21
 
 
 def test_tiny_partners_dropped():
@@ -51,3 +51,10 @@ def test_freight_share_matches_corridor_page_2025():
     s = [r for r in rows if r["month"].startswith("2025")]
     assert len(s) == 12
     assert round(100 * sum(r["freight"] for r in s) / sum(r["fob"] for r in s), 2) == 4.82
+
+
+def test_break_tests_2022_clearer_than_2024():
+    b = {(x["date"], x["seasonal"]): x for x in A.build()["breaks"]}
+    for seasonal in (False, True):
+        assert b[("2022-04", seasonal)]["p"] < 0.05
+        assert b[("2024-04", seasonal)]["p"] > 0.05
