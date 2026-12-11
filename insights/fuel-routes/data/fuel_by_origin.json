@@ -1,0 +1,19 @@
+{
+  "description": "Botswana's recorded imports of petroleum oils (HS 2710) by partner, from UN Comtrade (reporter 72, flow M, annual). value_usd is the CIF value Botswana records; tonnes is net weight / 1000. Fetched 11 December 2026 from the public preview API.",
+  "url_template": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=72&period={year}&flowCode=M&cmdCode=2710",
+  "partners": {"710": "South Africa", "516": "Namibia", "508": "Mozambique", "716": "Zimbabwe"},
+  "years": {
+    "2019": {"0": [713457386.972, 1045520028.04], "710": [631718897.205, 890852521.5], "516": [22180590.107, 38630720.0], "508": [58447072.29, 114976780.0]},
+    "2020": {"0": [629745708.301, null], "710": [458012523.833, 847859194.34], "516": [152347812.126, 136352903.0], "508": [18822758.695, 26864774.0], "716": [35189.398, 2000.0]},
+    "2021": {"0": [824836083.2, 9189667681.13], "710": [692250475.197, 8959973287.95], "516": [102927939.107, 188764082.0], "508": [28814790.922, 40270594.0], "716": [7947.284, 43.07]},
+    "2022": {"0": [1355142443.565, null], "710": [1064960141.484, 881324483.9], "516": [249804680.749, 245976570.4], "508": [32778043.773, 41200009.9]},
+    "2023": {"0": [1129063215.591, 1148227935.728], "710": [819816966.267, 832935482.9], "516": [241747544.011, 245058276.0], "508": [59387026.954, 64532258.0], "716": [1413.674, 276.0]},
+    "2024": {"0": [1051050237.982, 1121720064.566], "710": [612836287.193, 633705926.566], "516": [270324033.729, 314413427.24], "508": [133996121.258, 140612916.73], "716": [22806568.97, 22074443.0]}
+  },
+  "known_errors": {"2021": "South Africa's net weight (8.96 million tonnes) is about ten times any other year and larger than Botswana's total fuel use; weights for 2021 are excluded."},
+  "policy": {
+    "date": "2024-04-01",
+    "text": "Botswana Oil Limited must import 90% of the country's fuel, with South Africa's share of supply reduced to 60%",
+    "source": "https://www.pressreader.com/botswana/botswana-guardian/20240329/281548000895755"
+  }
+}

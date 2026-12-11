@@ -558,3 +558,5 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .about-lead p { margin: 0 0 14px; font: 400 1.18rem/1.6 var(--serif); color: var(--ink); }
 .about-lead p:first-child { font-size: 1.3rem; }
 .about-lead p:last-child { font: 400 1.02rem/1.6 var(--sans); color: var(--body); }
+.article-fig .lk.blue { border-color: var(--blue); } .article-fig .lk.grey { border-color: #b7c0cc; }
+.insight-teaser + .insight-teaser { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
