@@ -62,7 +62,7 @@
       $("ms-load-out").textContent = `${load} t`; $("ms-road-out").textContent = `${Math.round(road * 100)}%`;
       const rows = c.headings.filter((h) => cat === "all" || h.category === cat);
       const t = rows.reduce((a, h) => a + h.tonnes, 0), trucksYear = (t * road) / load;
-      $("ms-t-l").textContent = cat === "all" ? "Tonnes measured" : `Tonnes: ${cat.toLowerCase()}`;
+      $("ms-t-l").textContent = cat === "all" ? "Tonnes a year" : `Tonnes: ${cat.toLowerCase()}`;
       $("ms-t").textContent = t >= 1e6 ? `${(t / 1e6).toFixed(2)} m` : num(t);
       $("ms-y").textContent = num(trucksYear);
       $("ms-d").textContent = num(trucksYear / 365);
@@ -78,12 +78,44 @@
         return tr;
       }));
       const share = (100 * t) / c.tonnes_measured;
-      $("ms-finding").textContent = `${cat === "all" ? "The goods measured" : cat} come to at least ${num(t)} tonnes a year from South Africa` +
+      $("ms-finding").textContent = `${cat === "all" ? "The goods measured" : cat} come to about ${num(t)} tonnes a year from South Africa` +
         `${cat === "all" ? "" : ` (${share.toFixed(0)}% of the tonnes measured)`}: about ${num(trucksYear / 365)} truckloads a day at ${load} t a load` +
         `${road < 1 ? `, if ${Math.round(road * 100)}% goes by road` : ""}. The top product is ${top[0] ? top[0].name.toLowerCase() : "–"}.`;
     };
     ["ms-load", "ms-road"].forEach((id) => $(id).addEventListener("input", update));
     C.segmented($("ms-cat"), CATS, "all", (v) => { cat = v; update(); });
+  }
+
+  function borders(d) {
+    const c = d.corridor, posts = c.borders.posts, num = (v) => Math.round(v).toLocaleString("en-GB");
+    const DIRS = [{ value: "north", label: "Into Botswana" }, { value: "south", label: "Out of Botswana" }, { value: "both", label: "Both" }];
+    let dir = "north";
+    const update = () => {
+      const cost = +$("bd-cost").value, cut = +$("bd-cut").value / 100, load = +$("ms-load").value, road = +$("ms-road").value / 100;
+      $("bd-cost-out").textContent = `P${cost}`; $("bd-cut-out").textContent = `${Math.round(cut * 100)}%`;
+      const ds = dir === "both" ? ["north", "south"] : [dir];
+      const trucks = posts.reduce((a, p) => a + ds.reduce((b, k) => b + p[k].hgv_per_day, 0), 0);
+      const hours = posts.reduce((a, p) => a + ds.reduce((b, k) => b + p[k].hgv_per_day * p[k].median_h, 0), 0);
+      const year = hours * cost * 365, saved = year * cut;
+      $("bd-trucks").textContent = num(trucks);
+      $("bd-hours").textContent = num(hours * (1 - cut));
+      $("bd-year").textContent = `P${(year * (1 - cut) / 1e6).toFixed(0)} m`;
+      $("bd-rows").replaceChildren(...posts.map((p) => {
+        const tr = document.createElement("tr"), t = ds.reduce((a, k) => a + p[k].hgv_per_day, 0);
+        const h = ds.reduce((a, k) => a + p[k].hgv_per_day * p[k].median_h, 0) / t;
+        tr.innerHTML = `<th scope="row"></th><td><span class="meter"><span style="width:${(100 * t / 400).toFixed(0)}%"></span></span><span class="meter-val">${num(t)}</span></td><td class="num">${h.toFixed(1)}</td>`;
+        tr.firstChild.textContent = p.pair; return tr;
+      }));
+      $("bd-finding").textContent = `At P${cost} an hour, ${num(hours)} truck-hours a day at these four posts cost about P${(year / 1e6).toFixed(0)} m a year` +
+        (cut > 0 ? `; cutting border time by ${Math.round(cut * 100)}% would save about P${(saved / 1e6).toFixed(0)} m.` : ".") +
+        (dir !== "south" ? " Trucks heading into Botswana wait about 10 hours at three of the four posts; heading out, all four clear in 2 hours or less." : "");
+      const est = (c.tonnes_measured * road) / load / 365;
+      $("bd-check").textContent = `Check: South Africa's ${c.year} exports to Botswana come to about ${num(est)} full loads a day at ${load} t a load. ` +
+        `The counters saw ${num(c.north_hgv_per_day)} trucks a day heading in. The gap fits transit trucks bound for Zambia, Zimbabwe and beyond, part-loads and ` +
+        `goods from other countries moving through South Africa, but the counts do not split them, so I cannot confirm the shares. Counts are SAAFF rolling averages for one week (${c.borders.week_ending_text}).`;
+    };
+    ["bd-cost", "bd-cut", "ms-load", "ms-road"].forEach((id) => $(id).addEventListener("input", update));
+    C.segmented($("bd-dir"), DIRS, "north", (v) => { dir = v; update(); });
   }
 
   function whatif(d) {
@@ -121,6 +153,6 @@
 
   fetch("data.json").then((r) => r.json()).then((d) => {
     C.fillFigures(document, d);
-    partner(d); measure(d); freight(d); whatif(d);
+    partner(d); measure(d); borders(d); freight(d); whatif(d);
   }).catch(() => { $("pa-finding").textContent = "The data could not be loaded."; });
 })();

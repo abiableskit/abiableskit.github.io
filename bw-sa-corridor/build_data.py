@@ -9,12 +9,21 @@ Two real, public sources:
 
 Statistics Botswana's digests don't split freight by partner country, so the freight figures are for all imports.
 
+Measuring the corridor itself uses two more sources:
+
+  * UN Comtrade, as reported by South Africa: every 6-digit product South Africa exported to Botswana, with its value
+    and net weight (Botswana's own reports carry no weights). Downloaded chapter by chapter
+    (4,405 lines for 2023) and stored by 4-digit heading in data/sa_exports_to_bw_2023_hs4.csv.
+  * SAAFF's weekly Cargo Movement Update (data/border_posts.json): heavy goods vehicles per day and border times at
+    the four main Botswana–South Africa border posts.
+
 Run:  python build_data.py     (standard library only; reads ../botswana-open-stats/trade_monthly.csv)
 """
 from __future__ import annotations
 
 import csv
 import json
+from datetime import date
 from collections import defaultdict
 from pathlib import Path
 
@@ -71,9 +80,14 @@ def freight() -> dict:
     return {"years": rows, "first_month": months[0], "last_month": months[-1], "max_cif_gap": round(monthly_check, 3)}
 
 
-HS4_CSV = HERE / "data" / "comtrade_hs4_from_za.csv"
+SA_YEAR = 2023
+SA_HS4 = HERE / "data" / f"sa_exports_to_bw_{SA_YEAR}_hs4.csv"
+SA_YEARS = HERE / "data" / "sa_exports_to_bw_years.json"
+BORDERS = HERE / "data" / "border_posts.json"
+HS4_NAMES = HERE / "data" / "hs4_names.json"
+# Plain names for the headings that matter most; the rest use the official heading text, shortened.
 NAMES = {
-    "2710": "Petrol, diesel and other fuels", "2711": "Gas (LPG)", "2713": "Bitumen", "1001": "Wheat", "1003": "Barley",
+    "2710": "Fuel (almost all petrol)", "2711": "Gas (LPG)", "2713": "Bitumen", "1001": "Wheat", "1003": "Barley",
     "1005": "Maize", "1006": "Rice", "1101": "Wheat flour", "1102": "Other flour", "1103": "Meal and groats",
     "1507": "Soya oil", "1511": "Palm oil", "1512": "Sunflower oil", "1517": "Margarine", "1701": "Sugar",
     "1702": "Other sugars and syrups", "1901": "Food mixes", "1902": "Pasta", "1904": "Breakfast cereals",
@@ -109,35 +123,61 @@ def category(hs4: str) -> str:
     return "Other"
 
 
-def corridor(ct: dict, fr: dict, year: int = 2023) -> dict:
-    """Measure the corridor in tonnes for the goods whose weight Comtrade records at the 4-digit level.
-    Only the headings listed in data/comtrade_hs4_from_za.csv are measured, so tonnes are a floor, not a total."""
-    rows = []
-    with open(HS4_CSV) as f:
+def corridor(ct: dict, fr: dict) -> dict:
+    """Measure the corridor from South Africa's own export records. Botswana's reports to UN Comtrade carry no weights,
+    so the mirror flow (South Africa's exports to Botswana, with net weight) is the only complete source of tonnes.
+    The download was 6-digit; it is stored by 4-digit heading, with small headings pooled per chapter ("27xx")."""
+    official = json.loads(HS4_NAMES.read_text())
+    year = SA_YEAR
+    heads, est_usd, zero_usd = [], 0.0, 0.0
+    with open(SA_HS4) as f:
         for r in csv.DictReader(f):
-            if int(r["year"]) == year and r["net_kg"]:
-                rows.append({"hs4": r["hs4"].zfill(4), "value_usd": float(r["value_usd"]), "tonnes": float(r["net_kg"]) / 1000})
+            heads.append({"hs4": r["hs4"], "value_usd": float(r["usd"]), "tonnes": float(r["tonnes"])})
+            est_usd += float(r["est_usd"]); zero_usd += float(r["zero_wt_usd"])
+    total_usd = sum(h["value_usd"] for h in heads)
+    rows = [h for h in heads if h["tonnes"] > 0]
     for r in rows:
-        r["name"], r["category"] = NAMES.get(r["hs4"], r["hs4"]), category(r["hs4"])
-        r["usd_per_tonne"] = round(r["value_usd"] / r["tonnes"]) if r["tonnes"] else None
+        pooled = r["hs4"].endswith("xx")
+        r["pooled"] = pooled
+        r["name"] = (f"Other goods, chapter {r['hs4'][:2]}" if pooled else NAMES.get(r["hs4"]) or official.get(r["hs4"], r["hs4"]))
+        r["category"] = category(r["hs4"])
+        r["usd_per_tonne"] = round(r["value_usd"] / r["tonnes"])
+        r["tonnes"] = round(r["tonnes"], 1)
+        r["value_usd"] = round(r["value_usd"])
     rows.sort(key=lambda r: -r["tonnes"])
     cats = {}
     for r in rows:
         c = cats.setdefault(r["category"], {"category": r["category"], "tonnes": 0.0, "value_usd": 0.0})
         c["tonnes"] += r["tonnes"]; c["value_usd"] += r["value_usd"]
-    za_total = next(r["south_africa_usd"] for r in ct["imports"] if r["year"] == year)
-    za_share = next(r["share_pct"] for r in ct["imports"] if r["year"] == year)
-    freight = next(r for r in fr["years"] if r["year"] == year)
     tonnes = sum(r["tonnes"] for r in rows)
+    za = next(r for r in ct["imports"] if r["year"] == year)
+    freight = next(r for r in fr["years"] if r["year"] == year)
+    b = json.loads(BORDERS.read_text())
+    b["week_ending_text"] = date.fromisoformat(b["week_ending"]).strftime("%-d %B %Y")
+    north = sum(p["north"]["hgv_per_day"] for p in b["posts"])
+    south = sum(p["south"]["hgv_per_day"] for p in b["posts"])
+    hours = sum(p[d]["hgv_per_day"] * p[d]["median_h"] for p in b["posts"] for d in ("north", "south"))
+    by_year = json.loads(SA_YEARS.read_text())["years"] if SA_YEARS.exists() else []
+    if not any(y["year"] == year for y in by_year):
+        by_year.append({"year": year, "usd": round(total_usd), "tonnes": round(tonnes)})
+    by_year.sort(key=lambda y: y["year"])
     return {
-        "year": year, "headings": rows, "categories": sorted(cats.values(), key=lambda c: -c["tonnes"]),
-        "tonnes_measured": round(tonnes), "value_measured_usd": round(sum(r["value_usd"] for r in rows)),
-        "value_coverage_pct": round(100 * sum(r["value_usd"] for r in rows) / za_total, 1),
-        "n_headings": len(rows), "za_share_pct": za_share,
+        "year": year, "years": by_year,
+        "value_total_usd": round(total_usd),
+        "value_with_weight_pct": round(100 * (total_usd - zero_usd) / total_usd, 1),
+        "estimated_weight_value_pct": round(100 * est_usd / total_usd, 1), "headings": rows, "categories": sorted(cats.values(), key=lambda c: -c["tonnes"]),
+        "tonnes_measured": round(tonnes),
+        # South Africa's recorded exports against Botswana's recorded imports from South Africa, same year.
+        "value_coverage_pct": round(100 * total_usd / za["south_africa_usd"], 1),
+        "coverage_gap_pct": round(abs(100 * total_usd / za["south_africa_usd"] - 100), 1),
+        "n_headings": sum(1 for r in rows if not r["pooled"]), "za_share_pct": za["share_pct"],
+        # From the 6-digit download: 2710 12 (petrol and other light oils) 1,156,398 t; 2710 19 (diesel and heavier oils) 2,899 t.
+        "petrol_tonnes": 1156398, "diesel_tonnes": 2899,
         "fuel_cement_share_pct": round(100 * sum(r["tonnes"] for r in rows if r["hs4"][:2] == "27" or r["hs4"] == "2523") / tonnes, 1),
         "freight_bill_pula_m": freight["freight"],
         # Freight allocated to South Africa by its share of import value: an estimate, labelled as such on the page.
-        "corridor_freight_pula_m": round(freight["freight"] * za_share / 100, 1),
+        "corridor_freight_pula_m": round(freight["freight"] * za["share_pct"] / 100, 1),
+        "borders": b, "north_hgv_per_day": north, "south_hgv_per_day": south, "truck_hours_per_day": round(hours),
         "benchmark": {"text": "Martin's Drift border post clears 400 to 450 trucks a day, much of it transit traffic to Zambia and beyond",
                       "low": 400, "high": 450, "source": "https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency"},
     }

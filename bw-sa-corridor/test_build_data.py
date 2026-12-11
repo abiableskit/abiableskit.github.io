@@ -43,9 +43,10 @@ def test_corridor_tonnes_add_up():
     assert abs(sum(k["tonnes"] for k in c["categories"]) - c["tonnes_measured"]) < 1
 
 
-def test_measured_goods_are_part_of_imports_from_south_africa():
+def test_south_africa_records_match_botswanas_imports():
     c = DATA["corridor"]
-    assert 0 < c["value_coverage_pct"] < 100
+    # South Africa's export records and Botswana's import records for the same trade should roughly agree.
+    assert 85 < c["value_coverage_pct"] < 115
     assert c["corridor_freight_pula_m"] < c["freight_bill_pula_m"]
 
 
@@ -53,4 +54,17 @@ def test_every_heading_has_a_name_and_plausible_price():
     for h in DATA["corridor"]["headings"]:
         assert h["name"] != h["hs4"], h["hs4"]
         assert h["tonnes"] > 0
-        assert 10 < h["usd_per_tonne"] < 100_000, h   # US$ a tonne: cement is cheap, chocolate is dear
+        if h["tonnes"] >= 1000:   # small lines of phones or jewellery can be dearer; bulk goods cannot
+            assert 10 < h["usd_per_tonne"] < 100_000, h   # US$ a tonne: cement is cheap, chocolate is dear
+
+
+def test_border_counts_add_up():
+    c = DATA["corridor"]
+    assert c["north_hgv_per_day"] == sum(p["north"]["hgv_per_day"] for p in c["borders"]["posts"])
+    assert c["north_hgv_per_day"] > c["south_hgv_per_day"]   # loaded trucks go north, many return empty
+
+
+def test_weights_cover_most_value():
+    c = DATA["corridor"]
+    assert c["value_with_weight_pct"] > 90
+    assert all(y["tonnes"] > 0 for y in c["years"])

@@ -100,11 +100,13 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Measurement · The corridor in tonnes and trucks</p>
-          <h2>How big is the corridor? At least <span data-fig="corridor.tonnes_measured" data-fmt="mt">–</span> tonnes a year</h2>
-          <p class="section-intro">UN Comtrade records the weight of each product Botswana imports. I added up the tonnes
-            from South Africa in <span data-fig="corridor.year">–</span> for <span data-fig="corridor.n_headings">–</span> product groups, mostly the bulky ones that fill trucks:
-            fuel, cement, grain, drinks, steel and fertiliser. They make up <span data-fig="corridor.value_coverage_pct" data-fmt="pct">–</span> of the value of imports from South Africa, so the true
-            tonnage is higher: read every figure here as a floor.</p>
+          <h2>How big is the corridor? About <span data-fig="corridor.tonnes_measured" data-fmt="mt">–</span> tonnes a year</h2>
+          <p class="section-intro">Botswana's own reports to UN Comtrade carry no weights, so I used the other side of the same
+            trade: South Africa's exports to Botswana in <span data-fig="corridor.year">–</span>, product by product, with the net
+            weight it records. Its total, <span data-fig="corridor.value_total_usd" data-fmt="usdbn">–</span>, is within
+            <span data-fig="corridor.coverage_gap_pct" data-fmt="pct">–</span> of what Botswana says it imported from South Africa, so this is the whole flow, not a sample.
+            <span data-fig="corridor.estimated_weight_value_pct" data-fmt="pct">–</span> of the value has a weight South Africa estimated rather than measured (mostly vehicles,
+            machinery and clothing, which are light for their value).</p>
         </header>
 
         <article class="demo" aria-labelledby="ms-title">
@@ -137,12 +139,46 @@
           </div>
         </article>
 
+        <article class="demo" aria-labelledby="bd-title">
+          <div class="demo-text">
+            <h3 id="bd-title">Trucks estimated against trucks counted</h3>
+            <p>The tonnes above, turned into truckloads, can be checked against real counts. The South African Association of Freight
+              Forwarders (SAAFF) publishes heavy-vehicle counts and border times each week. In the week ending
+              <span data-fig="corridor.borders.week_ending_text">–</span>, the four main road crossings handled <strong data-fig="corridor.north_hgv_per_day">–</strong>
+              trucks a day heading into Botswana and <strong data-fig="corridor.south_hgv_per_day">–</strong> heading out.</p>
+            <div class="control">
+              <span class="control-label" id="bd-label">Direction</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="bd-label" id="bd-dir"></div>
+            </div>
+            <div class="slider-row"><label for="bd-cost">Cost of one truck-hour waiting: <output id="bd-cost-out">P300</output></label>
+              <input type="range" id="bd-cost" min="100" max="800" step="25" value="300"></div>
+            <div class="slider-row"><label for="bd-cut">Cut border time by: <output id="bd-cut-out">0%</output></label>
+              <input type="range" id="bd-cut" min="0" max="75" step="5" value="0"></div>
+            <dl class="readout" aria-live="polite">
+              <div><dt>Trucks a day</dt><dd id="bd-trucks">–</dd></div>
+              <div><dt>Truck-hours at the border a day</dt><dd id="bd-hours">–</dd></div>
+              <div><dt>Waiting cost a year</dt><dd id="bd-year">–</dd></div>
+            </dl>
+            <p class="demo-finding" id="bd-finding" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table class="rules">
+                <thead><tr><th scope="col">Border post (SA / Botswana)</th><th scope="col">Trucks a day</th><th scope="col" class="num">Median hours</th></tr></thead>
+                <tbody id="bd-rows"></tbody>
+              </table>
+            </div>
+            <p class="honesty" id="bd-check" aria-live="polite"></p>
+          </div>
+        </article>
+
         <div class="skills recs">
-          <div><h3>Fuel and cement lead</h3><ul><li>Fuel and cement alone are <strong data-fig="corridor.fuel_cement_share_pct" data-fmt="pct">–</strong> of the tonnes measured</li></ul></div>
+          <div><h3>Fuel, cement and food</h3><ul><li>Fuel and cement alone are <strong data-fig="corridor.fuel_cement_share_pct" data-fmt="pct">–</strong> of the tonnes; maize and wheat come next</li><li>South Africa records <span data-fig="corridor.petrol_tonnes" data-fmt="int">–</span> t of petrol but only <span data-fig="corridor.diesel_tonnes" data-fmt="int">–</span> t of diesel to Botswana. I cannot confirm why; diesel may reach Botswana by another route or be recorded differently</li></ul></div>
           <div><h3>The corridor's freight bill</h3><ul><li>About P<strong data-fig="corridor.corridor_freight_pula_m" data-fmt="bn">–</strong> bn in <span data-fig="corridor.year">–</span>, if freight is shared by import value (South Africa: <span data-fig="corridor.za_share_pct" data-fmt="pct">–</span>)</li></ul></div>
-          <div><h3>A reality check</h3><ul><li>Martin's Drift border post alone clears <a href="https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency" target="_blank" rel="noopener">400 to 450 trucks a day</a> (SADC), much of it transit to Zambia and beyond. Given for scale: it is one border post, and its traffic is not only Botswana's imports</li></ul></div>
-          <div><h3>Read with care</h3><ul><li>Tonnes are a floor; truck counts depend on the load you choose; the freight split is an allocation, not a measurement</li></ul></div>
+          <div><h3>A reality check</h3><ul><li>Martin's Drift border post alone clears <a href="https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency" target="_blank" rel="noopener">400 to 450 trucks a day</a> (SADC), much of it transit to Zambia and beyond</li></ul></div>
+          <div><h3>Read with care</h3><ul><li>Border counts are one week and include transit trucks and empties; the trade data is a full year. Rail and pipelines are not split out. The waiting cost per truck-hour is my assumption: set it yourself</li></ul></div>
         </div>
+</div>
       </div>
     </section>
 
@@ -219,28 +255,34 @@
               <li><strong>Partner shares.</strong> UN Comtrade's public API: Botswana's total imports and exports with the world
                 and with South Africa, by year, in US dollars. Export years after 2022 could not be retrieved through the free
                 preview, so they are left out rather than estimated.</li>
-              <li><strong>Tonnes.</strong> UN Comtrade's net weight for each 4-digit product group imported from South Africa
-                (data/comtrade_hs4_from_za.csv), summed by product and type of goods. Only the groups listed are measured, so the
-                total is a floor. Truckloads are tonnes ÷ the load you choose.</li>
+              <li><strong>Tonnes.</strong> South Africa's exports to Botswana in UN Comtrade, every 6-digit product (4,405 lines for
+                2023), with net weight. Botswana's own reports have no weights, so the mirror flow is used; its value matches
+                Botswana's recorded imports from South Africa to within half a percent. Stored by 4-digit heading, with small headings
+                pooled per chapter (data/sa_exports_to_bw_2023_hs4.csv). Truckloads are tonnes ÷ the load you choose.</li>
+              <li><strong>Border traffic.</strong> Heavy vehicles a day and median border time at the four main road crossings, from the
+                SAAFF/BUSA Cargo Movement Update of 26 July 2026, Table 7 (data/border_posts.json). The waiting cost per truck-hour is an
+                assumption you set; the page does not claim a measured figure.</li>
               <li><strong>Freight.</strong> The monthly trade series from Botswana Open Stats, taking the latest revision of each
                 month, summed into years.</li>
-              <li><strong>Check.</strong> Nine automated tests, including that import value at the border equals goods plus
+              <li><strong>Check.</strong> Eleven automated tests, including that import value at the border equals goods plus
                 freight plus insurance in every month, and that Comtrade's dollar totals and Statistics Botswana's pula totals
-                roughly agree.</li>
+                roughly agree, and that South Africa's export records match Botswana's import records for the same trade.</li>
             </ol>
           </div>
           <ul class="sources">
-            <li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: annual trade by partner and 4-digit product, with net weight, reporter Botswana (code 72), partner South Africa (710)</li>
+            <li><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: annual trade by partner, reporter Botswana (code 72); and South Africa's exports to Botswana by 6-digit product with net weight, reporter South Africa (710), partner Botswana (72)</li>
+            <li><a href="https://southafrica.savinodelbene.com/wp-content/uploads/2026/07/BUSA-Cargo-Movement-Update-2026-07-26.pdf" target="_blank" rel="noopener">SAAFF/BUSA Cargo Movement Update, 26 July 2026</a>, Table 7: border crossing statistics</li>
             <li><a href="https://sadc.int/latest-news/martins-drift-border-post-enhances-regional-trade-efficiency" target="_blank" rel="noopener">SADC: Martin's Drift border post</a>, trucks cleared a day</li>
             <li><a href="../botswana-open-stats/#trade">Botswana Open Stats: monthly merchandise trade</a>, from Statistics Botswana's International Merchandise Trade Statistics digests</li>
             <li><a href="https://www.statsbots.org.bw/" target="_blank" rel="noopener">Statistics Botswana</a></li>
           </ul>
         </div>
         <div class="honesty">
-          <strong>What this page does not claim.</strong> It measures the corridor from published trade statistics. Tonnes cover
-          only the products listed, truck counts depend on the load chosen, and the corridor's freight bill is an allocation by
-          import value. It does not estimate how much of that market a new logistics business could win, or why freight costs
-          rose; both need more data, such as freight rates by route and border traffic counts.
+          <strong>What this page does not claim.</strong> It measures the corridor from published trade statistics. Tonnes are
+          South Africa's recorded net weights (a fifth of the value has estimated weights), truck counts from trade depend on the
+          load chosen, border counts are one week of rolling averages that include transit trucks, and the corridor's freight bill
+          is an allocation by import value. It does not estimate how much of that market a new logistics business could win, or why
+          freight costs rose; that needs freight rates by route.
         </div>
       </div>
     </section>

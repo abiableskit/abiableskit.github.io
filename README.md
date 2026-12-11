@@ -28,7 +28,7 @@ Five pages share `assets/minicharts.js` (hand-drawn SVG charts) and `assets/proj
 
 | Page | Data | Rebuild |
 |---|---|---|
-| `/bw-sa-corridor/` | Real: UN Comtrade + Botswana Open Stats trade series | `python build_data.py` (reads `../botswana-open-stats/trade_monthly.csv`) |
+| `/bw-sa-corridor/` | Real: UN Comtrade (incl. South Africa's HS6 exports with weights) + SAAFF border counts + Botswana Open Stats trade series | `python build_data.py` (reads `../botswana-open-stats/trade_monthly.csv`) |
 | `/botswana-unemployment/` | Real: World Bank (ILO modelled) + Statistics Botswana | `python build_data.py --refresh` downloads the World Bank series again |
 | `/fleet-dashboard/` | Simulated, seeded | `python build_data.py` |
 | `/loan-book/` | Simulated, seeded | `python build_data.py` |

@@ -1,0 +1,12 @@
+{
+  "source": "SAAFF / BUSA Cargo Movement Update, 26 July 2026, Table 7 (calculated by SAAFF from TransAfricaBorder & Crickmay data)",
+  "url": "https://southafrica.savinodelbene.com/wp-content/uploads/2026/07/BUSA-Cargo-Movement-Update-2026-07-26.pdf",
+  "week_ending": "2026-07-19",
+  "note": "Rolling averages that typically change monthly rather than weekly. SAAFF's tonnage column assumes 30 tonnes per truck.",
+  "posts": [
+    {"pair": "Groblersbrug / Martin's Drift", "sa": "Groblersbrug", "bw": "Martin's Drift", "north": {"hgv_per_day": 225, "queue_h": 10.2, "best5_h": 1.2, "median_h": 10.1}, "south": {"hgv_per_day": 163, "queue_h": 2.0, "best5_h": 0.3, "median_h": 2.0}},
+    {"pair": "Kopfontein / Tlokweng", "sa": "Kopfontein", "bw": "Tlokweng", "north": {"hgv_per_day": 207, "queue_h": 10.5, "best5_h": 2.4, "median_h": 10.3}, "south": {"hgv_per_day": 57, "queue_h": 0.7, "best5_h": 0.2, "median_h": 0.4}},
+    {"pair": "Skilpadshek / Pioneer Gate", "sa": "Skilpadshek", "bw": "Pioneer Gate", "north": {"hgv_per_day": 310, "queue_h": 10.5, "best5_h": 2.2, "median_h": 10.3}, "south": {"hgv_per_day": 85, "queue_h": 1.6, "best5_h": 1.2, "median_h": 1.4}},
+    {"pair": "Ramatlabama", "sa": "Ramatlabama", "bw": "Ramatlabama", "north": {"hgv_per_day": 193, "queue_h": 4.3, "best5_h": 1.1, "median_h": 4.2}, "south": {"hgv_per_day": 99, "queue_h": 0.5, "best5_h": 0.1, "median_h": 0.3}}
+  ]
+}
