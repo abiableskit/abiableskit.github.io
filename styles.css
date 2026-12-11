@@ -426,3 +426,26 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .muted { color: var(--muted); font-style: italic; }
 .kf-grid div { flex-direction: column; justify-content: flex-start; }
 @media (max-width: 480px) { .kf-grid { grid-template-columns: 1fr; } .kf-grid div { padding-left: 0; border-left: 0; } }
+
+/* Hero: one surprising fact at a time, each linked to its evidence */
+.fact-rotator { max-width: 62ch; margin: 26px 0 26px; padding: 18px 22px 14px; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--panel); }
+.fact-label { margin: 0 0 8px; font: 700 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.facts-list { list-style: none; margin: 0; padding: 0; }
+.facts-list li { display: none; }
+.facts-list li:first-child { display: block; }
+.fact-rotator.live .facts-list li { display: none; }
+.fact-rotator.live .facts-list li.on { display: block; animation: factIn .5s ease; }
+.fact-controls { display: none; }
+.fact-rotator.live .fact-controls { display: flex; }
+.facts-list p { margin: 0 0 8px; font: 500 clamp(1.08rem, 1.9vw, 1.3rem)/1.45 var(--serif); color: var(--ink); }
+.facts-list strong { color: var(--navy); }
+.facts-list a { font-weight: 600; color: var(--blue); text-decoration: none; }
+.facts-list a:hover { text-decoration: underline; }
+.fact-controls { align-items: center; gap: 10px; margin-top: 12px; }
+.fact-btn { padding: 5px 11px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 600 .85rem var(--sans); cursor: pointer; }
+.fact-btn:hover, .fact-btn:focus-visible { border-color: var(--blue); color: var(--blue); }
+.fact-count { margin-left: auto; font-size: .85rem; color: var(--muted); }
+@keyframes factIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .facts-list li.on { animation: none; } }
+.fact-rotator.live .facts-list { min-height: 7.4em; }
+@media (max-width: 480px) { .fact-rotator.live .facts-list { min-height: 8.6em; } }

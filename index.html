@@ -44,12 +44,26 @@
     <section class="hero" id="top">
       <div class="wrap hero-inner">
         <p class="overline">Data Analyst · Gaborone, Botswana</p>
-        <h1>I find what Botswana's data actually says.</h1>
+        <h1>Data should change decisions, not just describe them.</h1>
         <p class="lead">
-          I build pipelines that turn official PDFs and messy business data into tested datasets, then analysis in SQL and
-          Python that ends in a decision someone can act on. My checks have caught errors in Statistics Botswana's own tables.
-          Recent work: inflation, trade, logistics, mining and lending.
+          I turn official statistics and messy business data into evidence that governments, companies and communities can act
+          on: checked against the source, explained in plain language, and honest about what it can't tell you.
         </p>
+        <figure class="fact-rotator" aria-labelledby="fact-label">
+          <p class="fact-label" id="fact-label">What the data says</p>
+          <ol class="facts-list" aria-live="polite">
+            <li><p>Botswana's import freight bill rose <strong>46.5%</strong> in four years. Goods trucked from South Africa rose only <strong>4%</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
+            <li><p>Youth unemployment has risen almost <strong>three times as fast</strong> as the overall rate since 2019.</p><a href="botswana-unemployment/">See how I know →</a></li>
+            <li><p>Statistics Botswana's own inflation contribution table doesn't add up in <strong>14 months</strong>. My checks caught it.</p><a href="botswana-open-stats/#checks">See how I know →</a></li>
+            <li><p>Diamonds fell from <strong>90.6%</strong> of Botswana's exports in 2017 to <strong>62.9%</strong> in 2026 so far.</p><a href="botswana-open-stats/">See how I know →</a></li>
+            <li><p>Trucks entering Botswana waited about <strong>10 hours</strong> at three of the four main border posts in a July 2026 week. Leaving, <strong>2 hours or less</strong>.</p><a href="bw-sa-corridor/#measure">See how I know →</a></li>
+          </ol>
+          <div class="fact-controls">
+            <button type="button" class="fact-btn" id="fact-pause" aria-pressed="false">Pause</button>
+            <button type="button" class="fact-btn" id="fact-next">Next fact</button>
+            <span class="fact-count" id="fact-count" aria-hidden="true"></span>
+          </div>
+        </figure>
         <div class="actions">
           <a class="btn btn-primary" href="#featured">View featured project</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
@@ -60,11 +74,11 @@
       </div>
       <div class="key-figures">
         <div class="wrap">
-          <h2 class="kf-title">What the data showed</h2>
+          <h2 class="kf-title">Selected results</h2>
           <dl class="kf-grid">
             <div><dd>5.6 of 6.7</dd><dt>points of April 2026's price jump came from transport alone (<a href="botswana-open-stats/#drivers">Open Stats</a>)</dt></div>
             <div><dd>11,170</dd><dt>inflation values matched to Statistics Botswana's own spreadsheets, with 0 mismatches (<a href="botswana-open-stats/#checks">checks</a>)</dt></div>
-            <div><dd>+46.5%</dd><dt>Botswana's import freight bill, 2020 to 2024, while tonnes from South Africa rose 4% (<a href="bw-sa-corridor/#measure">Trade Corridor</a>)</dt></div>
+            <div><dd>3.7 million</dd><dt>tonnes trucked from South Africa in 2023, measured from its export records and matched to Botswana's imports within 0.4% (<a href="bw-sa-corridor/#measure">Trade Corridor</a>)</dt></div>
             <div><dd>0.84</dd><dt>ROC AUC predicting which food imports rise, three months ahead, on months the model never saw (<a href="botswana-food-imports/">Food Imports</a>)</dt></div>
           </dl>
         </div>
@@ -661,6 +675,7 @@
   </footer>
 
   <script src="demos.js" defer></script>
+  <script src="facts.js" defer></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
