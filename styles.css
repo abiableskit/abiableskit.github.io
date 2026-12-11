@@ -415,3 +415,14 @@ h1 { margin: 14px 0 0; max-width: 18ch; font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1
 .page-jump { margin-top: 14px; font-size: .95rem; color: var(--muted); }
 .page-jump a { color: var(--blue); text-decoration: none; white-space: nowrap; }
 .page-jump a:hover { text-decoration: underline; }
+
+/* Key figures as findings: smaller number, readable sentence */
+.kf-grid dd { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.kf-grid dt { line-height: 1.45; }
+.kf-grid dt a { color: var(--blue); }
+/* Skills that link to their evidence */
+.skills-proof li a { color: var(--blue); text-decoration: none; white-space: nowrap; }
+.skills-proof li a:hover { text-decoration: underline; }
+.muted { color: var(--muted); font-style: italic; }
+.kf-grid div { flex-direction: column; justify-content: flex-start; }
+@media (max-width: 480px) { .kf-grid { grid-template-columns: 1fr; } .kf-grid div { padding-left: 0; border-left: 0; } }

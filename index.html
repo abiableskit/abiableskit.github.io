@@ -29,7 +29,7 @@
         <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
       </a>
       <nav class="primary-nav" aria-label="Main">
-        <a href="#industry">Featured project</a>
+        <a href="#featured">Featured project</a>
         <a href="#demos">Try the analysis</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -44,14 +44,14 @@
     <section class="hero" id="top">
       <div class="wrap hero-inner">
         <p class="overline">Data Analyst · Gaborone, Botswana</p>
-        <h1>Turning messy data into clear decisions</h1>
+        <h1>I find what Botswana's data actually says.</h1>
         <p class="lead">
-          I build the whole data journey: pipelines that clean and model raw data, analysis in SQL and Python that finds
-          what matters, and dashboards and recommendations that people can act on. My recent work focuses on mining, fuel,
-          logistics and finance.
+          I build pipelines that turn official PDFs and messy business data into tested datasets, then analysis in SQL and
+          Python that ends in a decision someone can act on. My checks have caught errors in Statistics Botswana's own tables.
+          Recent work: inflation, trade, logistics, mining and lending.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#industry">View featured project</a>
+          <a class="btn btn-primary" href="#featured">View featured project</a>
           <a class="btn btn-secondary" href="#demos">Try the analysis</a>
           <a class="btn btn-secondary" href="assets/Abia_Bleskit_CV_Data_Analyst.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/abia-bleskit" target="_blank" rel="noopener">LinkedIn profile</a>
@@ -60,23 +60,62 @@
       </div>
       <div class="key-figures">
         <div class="wrap">
-          <h2 class="kf-title">Key figures</h2>
+          <h2 class="kf-title">What the data showed</h2>
           <dl class="kf-grid">
-            <div><dd>13</dd><dt>Projects with code and results</dt></div>
-            <div><dd>4</dd><dt>Live applications</dt></div>
-            <div><dd>271</dd><dt>Automated tests</dt></div>
-            <div><dd>79</dd><dt>Data-quality checks</dt></div>
+            <div><dd>5.6 of 6.7</dd><dt>points of April 2026's price jump came from transport alone (<a href="botswana-open-stats/#drivers">Open Stats</a>)</dt></div>
+            <div><dd>11,170</dd><dt>inflation values matched to Statistics Botswana's own spreadsheets, with 0 mismatches (<a href="botswana-open-stats/#checks">checks</a>)</dt></div>
+            <div><dd>+46.5%</dd><dt>Botswana's import freight bill, 2020 to 2024, while tonnes from South Africa rose 4% (<a href="bw-sa-corridor/#measure">Trade Corridor</a>)</dt></div>
+            <div><dd>0.84</dd><dt>ROC AUC predicting which food imports rise, three months ahead, on months the model never saw (<a href="botswana-food-imports/">Food Imports</a>)</dt></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- ============ Featured project ============ -->
+    <!-- ============ Featured project (real data) ============ -->
+    <section id="featured" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Featured project · Real public data</p>
+          <h2>Botswana's official statistics, rebuilt and checked</h2>
+        </header>
+        <article class="feature">
+          <div class="feature-text">
+            <p class="label">Data engineering · Forecasting · Statistics Botswana</p>
+            <h3>Botswana Open Stats</h3>
+            <p>
+              Statistics Botswana publishes most of its numbers as PDF reports. This pipeline collects every release, keeps every
+              revision, and turns the tables into open data: the Consumer Price Index since 2012, monthly merchandise trade since
+              2016 and quarterly GDP. Every series is checked against the agency's own figures, and the checks found errors in the
+              agency's tables.
+            </p>
+            <ul class="figures">
+              <li><strong>171</strong><span>CPI releases parsed; 11,170 values match the agency's own Excel tables, with 0 mismatches</span></li>
+              <li><strong>5.6 of 6.7</strong><span>points of April 2026's price jump traced to one group, transport</span></li>
+              <li><strong>14</strong><span>months in which the agency's own contribution table doesn't add up to the inflation rate; the page uses recomputed figures</span></li>
+              <li><strong>90.6% → 62.9%</strong><span>diamonds' share of exports, 2017 to 2026 so far, from 110 trade digests</span></li>
+            </ul>
+            <p class="tools"><span>Tools</span> Python · pdfplumber · DuckDB · Parquet · scikit-learn · GitHub Actions</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="botswana-open-stats/">Explore the results</a>
+              <a class="btn btn-secondary" href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Pipeline code</a>
+            </div>
+          </div>
+          <figure class="feature-media">
+            <a href="botswana-open-stats/" aria-label="Explore Botswana Open Stats">
+              <img src="assets/open-stats.png" alt="Botswana's annual inflation rate rebuilt from every Statistics Botswana CPI release since 2012." loading="lazy">
+            </a>
+            <figcaption>Annual inflation, rebuilt from every CPI release since 2012.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Featured simulation ============ -->
     <section id="industry" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Featured project</p>
-          <h2>Mining, fuel, logistics and finance</h2>
+          <p class="kicker">Largest simulation · Synthetic data</p>
+          <h2>One copper mine, every department in one warehouse</h2>
         </header>
 
         <article class="feature">
@@ -240,9 +279,12 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker">Selected work</p>
-          <h2>More projects</h2>
+          <h2>All projects</h2>
+          <p class="section-intro">Grouped by where the data comes from. Real data is official and public; simulated data is
+            generated to look like a real business, and every page says which it is.</p>
         </header>
 
+        <h3 class="subhead">Real Botswana data</h3>
         <div class="cards">
           <article class="card">
             <a class="card-media" href="botswana-food-imports/" tabindex="-1" aria-hidden="true">
@@ -260,27 +302,6 @@
               <div class="links">
                 <a href="botswana-food-imports/">Explore the analysis</a>
                 <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-food-imports" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="botswana-open-stats/" tabindex="-1" aria-hidden="true">
-              <img src="assets/open-stats.png" alt="" loading="lazy">
-            </a>
-            <div class="card-body">
-              <p class="label">Data engineering · Forecasting · Real public data</p>
-              <h3>Botswana Open Stats</h3>
-              <p>Statistics Botswana publishes its figures mainly as PDFs. This pipeline collects every release, keeps every revision, and turns the tables into open data. Two series are finished: the Consumer Price Index, every monthly release since 2012, checked five ways, broken down by what drove it and tested as a forecast; and monthly merchandise trade, every digest since 2016, with exports split into diamonds and everything else.</p>
-              <ul class="facts">
-                <li><strong>171</strong> CPI releases parsed; <strong>11,170</strong> values match the agency's own Excel tables, with 0 mismatches</li>
-                <li><strong>5.6</strong> of April 2026's 6.7% price jump traced to one group, transport; the checks also found an agency table that doesn't add up</li>
-                <li><strong>110</strong> trade digests parsed: diamonds fell from <strong>90.6%</strong> of exports in 2017 to 62.9% in 2026 so far, while other exports grew 3.8 times from 2019 to 2025</li>
-              </ul>
-              <p class="tools"><span>Tools</span> Python · pdfplumber · DuckDB · scikit-learn · Parquet · GitHub Actions</p>
-              <div class="links">
-                <a href="botswana-open-stats/">Explore the results</a>
-                <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
           </article>
@@ -326,6 +347,10 @@
             </div>
           </article>
 
+        </div>
+
+        <h3 class="subhead">Business problems, on simulated data</h3>
+        <div class="cards">
           <article class="card">
             <a class="card-media" href="fleet-dashboard/" tabindex="-1" aria-hidden="true">
               <img src="assets/fleet-dashboard.png" alt="" loading="lazy" style="object-position:center">
@@ -466,6 +491,10 @@
             </div>
           </article>
 
+        </div>
+
+        <h3 class="subhead">Software</h3>
+        <div class="cards">
           <article class="card">
             <a class="card-media" href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/expense.png" alt="" loading="lazy">
@@ -515,22 +544,52 @@
           <p class="kicker">Expertise</p>
           <h2>Skills</h2>
         </header>
-        <div class="skills">
+        <p class="section-intro">Each skill links to the project that shows it.</p>
+        <div class="skills skills-proof">
           <div>
             <h3>Analysis</h3>
-            <ul><li>SQL: CTEs, window functions</li><li>Python: pandas, NumPy, SciPy</li><li>Statistics and A/B testing</li><li>Cohort and RFM analysis</li><li>Market basket analysis</li></ul>
+            <ul>
+              <li>SQL: CTEs, window functions · <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Customer Analysis</a></li>
+              <li>Python: pandas, NumPy, SciPy · <a href="botswana-food-imports/">Food Imports</a></li>
+              <li>Statistics and A/B testing · <a href="#demos">A/B test demo</a></li>
+              <li>Cohort and RFM analysis · <a href="https://github.com/abiableskit/customer-insights-analysis" target="_blank" rel="noopener">Customer Analysis</a></li>
+              <li>Market basket analysis · <a href="#demos">Lesedi spare parts</a></li>
+              <li>Credit risk: PAR30, vintages · <a href="loan-book/">Loan Book</a></li>
+            </ul>
           </div>
           <div>
-            <h3>Machine learning</h3>
-            <ul><li>Classification models</li><li>Neural networks</li><li>Cross-validation, ROC AUC</li><li>Forecasting</li><li>Monte Carlo simulation</li></ul>
+            <h3>Machine learning and forecasting</h3>
+            <ul>
+              <li>Classification, cross-validation, ROC AUC · <a href="loan-book/#scoring">credit score</a>, <a href="botswana-food-imports/">Food Imports</a></li>
+              <li>Neural networks · <a href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Lesedi Copper</a></li>
+              <li>Anomaly detection · <a href="fleet-dashboard/#ml">Fleet</a></li>
+              <li>Time-series forecasting, honestly tested · <a href="botswana-open-stats/#forecast">Open Stats</a>, <a href="bw-sa-corridor/#freight">Corridor</a></li>
+              <li>Monte Carlo simulation · <a href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Lesedi Copper</a></li>
+              <li>Linear programming · <a href="route-optimiser/">Route Optimiser</a></li>
+            </ul>
           </div>
           <div>
             <h3>Data engineering</h3>
-            <ul><li>dbt and dimensional modelling</li><li>ELT pipelines</li><li>Data-quality testing</li><li>DuckDB, PostgreSQL, SQL Server</li><li>Pipeline orchestration</li></ul>
+            <ul>
+              <li>dbt and dimensional modelling (star schema) · <a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Retail Pipeline</a></li>
+              <li>ELT pipelines with quarantine and safe re-runs · <a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Retail Pipeline</a></li>
+              <li>PDF extraction at scale, revision tracking · <a href="botswana-open-stats/">Open Stats</a></li>
+              <li>Data-quality testing, reconciliation · <a href="botswana-open-stats/#checks">Open Stats</a></li>
+              <li>APIs: UN Comtrade, World Bank · <a href="bw-sa-corridor/">Corridor</a>, <a href="botswana-unemployment/">Unemployment</a></li>
+              <li>DuckDB, Parquet, GitHub Actions · <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">Open Stats</a></li>
+            </ul>
           </div>
           <div>
             <h3>BI and software</h3>
-            <ul><li>Power BI, Tableau, Streamlit</li><li>Dashboard and KPI design</li><li>React and TypeScript</li><li>FastAPI, Docker</li><li>Git and GitHub Actions</li></ul>
+            <ul>
+              <li>Dashboard and KPI design · <a href="fleet-dashboard/">Fleet</a>, <a href="https://lesedi-copper.streamlit.app" target="_blank" rel="noopener">Lesedi</a></li>
+              <li>Streamlit · <a href="https://github.com/abiableskit/sales-analytics-dashboard" target="_blank" rel="noopener">Sales Dashboard</a></li>
+              <li>Interactive web charts (HTML, SVG, JavaScript) · <a href="bw-sa-corridor/">Corridor</a></li>
+              <li>React and TypeScript · <a href="https://github.com/abiableskit/taskflow-kanban" target="_blank" rel="noopener">Taskflow</a></li>
+              <li>FastAPI, Docker · <a href="https://github.com/abiableskit/expense-tracker" target="_blank" rel="noopener">Expense Tracker</a></li>
+              <li>Power BI, Power Query, Excel · <span class="muted">dashboard project on my CV; online version coming</span></li>
+              <li>SQL Server · <span class="muted">data-cleaning project on my CV; not online yet</span></li>
+            </ul>
           </div>
         </div>
       </div>
