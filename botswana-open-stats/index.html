@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/engineering.css">
   <style>
     /* Page-only chart styles; everything else comes from the shared stylesheet. */
     .ref-line { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
@@ -101,7 +102,7 @@
         <a href="#revisions">Revisions</a>
         <a href="#checks">Checks</a>
         <a href="#errata">Errors</a>
-        <a href="#pipeline">Pipeline</a>
+        <a href="#pipeline">How it's built</a>
         <a href="../#projects">Portfolio</a>
       </nav>
     </div>
@@ -113,7 +114,7 @@
         <p class="overline">Data engineering · Real public data · Statistics Botswana</p>
         <h1 class="h1-wide">Botswana's inflation, rebuilt from every CPI release since 2012</h1>
         <p class="key-finding"><strong>Key finding.</strong> Botswana's 2026 inflation shock was mostly transport: transport prices jumped 21.1% in April 2026, which accounts for 5.6 of the 6.7% rise in all prices that month.</p>
-        <nav class="page-jump" aria-label="On this page"><a href="#inflation">Inflation</a> · <a href="#drivers">What drove it</a> · <a href="#forecast">Forecast</a> · <a href="#trade">Trade</a> · <a href="#gdp">GDP</a> · <a href="#checks">Checks</a> · <a href="#pipeline">How it works</a></nav>
+        <nav class="page-jump" aria-label="On this page"><a href="#inflation">Inflation</a> · <a href="#drivers">What drove it</a> · <a href="#forecast">Forecast</a> · <a href="#trade">Trade</a> · <a href="#gdp">GDP</a> · <a href="#checks">Checks</a> · <a href="#pipeline">How it's built</a></nav>
         <p class="lead">
           Statistics Botswana publishes its figures mainly as PDF reports. I built a pipeline that collects every release,
           keeps every revision, and turns the tables into open data. The first series it finishes end to end is the Consumer
@@ -729,22 +730,212 @@
       </div>
     </section>
 
-    <!-- ============ Pipeline ============ -->
+    <!-- ============ How it's built ============ -->
     <section id="pipeline" class="section section-alt">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Engineering · How it works</p>
-          <h2>From a slow government website to a checked series</h2>
+          <p class="kicker">Engineering · How it's built</p>
+          <h2>From a slow government website to a checked, versioned series</h2>
+          <p class="section-intro">Everything on this page comes out of one pipeline:
+            <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>
+            (about 3,200 lines of Python, 94 tests). This section shows the parts a reviewer would ask about: the architecture,
+            the tools and why, a real PDF next to what came out of it, the code, the warehouse queries, the check results and
+            the automation.</p>
         </header>
-        <ol class="flow">
-          <li><strong>Find</strong><span>Polite crawler: obeys robots.txt, waits between requests, retries when the site drops connections</span></li>
-          <li><strong>Keep every version</strong><span>Each file is stored under its SHA-256 hash, so a quietly revised release becomes a new version, never an overwrite</span></li>
-          <li><strong>Only fetch what changed</strong><span>Later runs ask the server "modified since?" and skip unchanged files</span></li>
-          <li><strong>Parse the series</strong><span>One parser per series: CPI in every layout since 2012 across three index bases; trade, including commodity and destination tables whose sideways headers change over the years; GDP across two price bases</span></li>
-          <li><strong>Check and publish</strong><span>Checks against the agency's own figures, then Parquet and CSV, with every vintage kept for revision analysis</span></li>
-        </ol>
-        <p class="chart-note">Python, pdfplumber, DuckDB, Parquet, GitHub Actions. Tests run against a fake copy of the site, so they need no
-          internet. Code: <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">github.com/abiableskit/botswana-open-stats</a>.</p>
+
+        <h3 class="eng-h">Architecture</h3>
+        <div class="arch-wrap">
+          <p>GitHub Actions · every Monday 06:17 · raw files cached between runs</p>
+          <ol class="arch">
+            <li><strong>Crawl</strong><span>Finds every release on statsbots.org.bw. Obeys <code>robots.txt</code>, waits 1.5 s between requests, retries, asks "modified since?"</span></li>
+            <li><strong>Store every version</strong><span>Each PDF saved under its SHA-256 hash. A revised release is a new version, never an overwrite</span></li>
+            <li><strong>Warehouse</strong><span>DuckDB: <code>files</code>, <code>fetches</code> (audit log), <code>cells</code>; views pick the latest version</span></li>
+            <li><strong>Parse and check</strong><span>One parser per series (CPI, trade, GDP). Every number tested against the agency's own arithmetic and spreadsheets</span></li>
+            <li><strong>Publish</strong><span>CSV, JSON and Parquet, every vintage kept. Feeds this page, the <a href="../economy-monitor/">Economy Monitor</a> and the articles</span></li>
+          </ol>
+        </div>
+
+        <h3 class="eng-h">Tech stack, and why</h3>
+        <table class="stack">
+          <thead><tr><th>Tool</th><th>Its job here</th><th>Why this, not the obvious alternative</th></tr></thead>
+          <tbody>
+            <tr><td>Python + <code>requests</code></td><td>Polite crawler and downloads</td><td>A small client I control (robots.txt, delay, conditional requests) instead of a scraping framework: the site has a few hundred files, not millions</td></tr>
+            <tr><td>pdfplumber</td><td>Text and word positions from PDFs</td><td>Pure Python, so it runs in CI with no Java (tabula needs it), and gives positions for the tables whose layout changes over the years</td></tr>
+            <tr><td>SHA-256 file store</td><td>Versioning</td><td>Detects silent revisions by content, not by file name or date; identical files are stored once</td></tr>
+            <tr><td>DuckDB</td><td>Warehouse and SQL</td><td>One file, no server, so the same database runs on a laptop and in GitHub Actions; writes Parquet directly. Postgres would need a hosted server for a weekly batch job</td></tr>
+            <tr><td>Parquet + CSV</td><td>Outputs</td><td>Parquet keeps types and compresses for analysts; CSV opens in Excel for everyone else</td></tr>
+            <tr><td>pytest</td><td>94 tests</td><td>Run against synthetic releases laid out like the real ones, so they need no internet and can't be fooled by the live site</td></tr>
+            <tr><td>GitHub Actions</td><td>Weekly schedule</td><td>Free for public repositories; the raw PDFs are cached between runs, so a run only downloads what changed</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="eng-h">A real release, before and after</h3>
+        <p>October 2026 CPI release, page 12, the table every release has carried since 2012. Left: the PDF. Right: the rows the
+          parser wrote for October 2026, one row per measure, as they appear in <a href="cpi_monthly.csv" download>cpi_monthly.csv</a>.</p>
+        <div class="raw-vs">
+          <div><p class="lbl">Raw: Statistics Botswana PDF</p><img src="cpi-raw.png" alt="Table 4 of the October 2026 CPI release: Consumer Price Index by tradeability, December 2018 = 100, with index and inflation for all items, non-tradable, domestic tradable, imported tradable and all tradable, January to October 2026. October 2026: all items 149.9 and 7.6." width="1311" height="556" loading="lazy"></div>
+          <div><p class="lbl">Extracted: tidy rows</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Extracted rows">
+            <table class="mini-table">
+              <thead><tr><th>release</th><th>base</th><th>month</th><th>measure</th><th class="num">index</th><th class="num">inflation</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td>2026-10</td><td>2018-12</td><td>2026-10</td><td>all_items</td><td class="num">149.9</td><td class="num">7.6</td></tr>
+                <tr><td>2026-10</td><td>2018-12</td><td>2026-10</td><td>non_tradeables</td><td class="num">134.3</td><td class="num">6.1</td></tr>
+                <tr><td>2026-10</td><td>2018-12</td><td>2026-10</td><td>domestic_tradeables</td><td class="num">156.9</td><td class="num">5.0</td></tr>
+                <tr><td>2026-10</td><td>2018-12</td><td>2026-10</td><td>imported_tradeables</td><td class="num">163.0</td><td class="num">9.8</td></tr>
+                <tr><td>2026-10</td><td>2018-12</td><td>2026-10</td><td>all_tradeables</td><td class="num">161.4</td><td class="num">8.6</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="chart-note">This one release yields 170 rows: 34 months × 5 measures. Across 171 releases the series has 30,490.
+              Every release restates past months, which is what makes the agreement check below possible.</p>
+          </div>
+        </div>
+
+        <h3 class="eng-h">Code that does the hard parts</h3>
+        <div class="code-grid one">
+          <figure class="codeblock">
+            <figcaption><strong>Only download what changed, and never overwrite a version.</strong> Condensed from
+              <a href="https://github.com/abiableskit/botswana-open-stats/blob/main/bwstats/pipeline.py" target="_blank" rel="noopener">pipeline.py</a>.</figcaption>
+            <pre><code>def download_all(con, client, links, data_dir):
+    for link in links:
+        <span class="c"># Ask the server to skip the body if the file hasn&#x27;t changed since our last fetch.</span>
+        state = con.execute(&quot;SELECT last_modified, last_sha FROM url_state WHERE url = ?&quot;,
+                            [link.url]).fetchone()
+        headers = {&quot;If-Modified-Since&quot;: state[0]} if state and state[0] else {}
+        with client.get(link.url, stream=True, headers=headers) as r:
+            if r.status_code == 304:                    <span class="c">  # unchanged: log it and move on</span>
+                con.execute(&quot;INSERT INTO fetches VALUES (?, ?, &#x27;not_modified&#x27;, ?, NULL)&quot;,
+                            [link.url, _now(), state[1]])
+                continue
+            ...                                          <span class="c">  # stream the body to a temp file</span>
+        sha, is_new = _register(con, data_dir, tmp, asdict(link))
+
+
+def _register(con, data_dir, tmp, meta):
+    &quot;&quot;&quot;Move a download into content-addressed storage. Returns (sha, is_new_version).&quot;&quot;&quot;
+    sha = _hash_file(tmp)                                <span class="c">  # SHA-256 of the bytes</span>
+    dest = data_dir / &quot;raw&quot; / sha[:2] / f&quot;{sha}.pdf&quot;     <span class="c">  # same bytes, same path: stored once</span>
+    ...
+    exists = con.execute(&quot;SELECT 1 FROM files WHERE url = ? AND sha256 = ?&quot;,
+                         [meta[&quot;url&quot;], sha]).fetchone()
+    <span class="c"># A quietly revised release has new bytes, so it becomes a new row, never an overwrite.</span></code></pre>
+          </figure>
+          <figure class="codeblock">
+            <figcaption><strong>Repair numbers a PDF split into characters.</strong> Real edge case from January 2012, from
+              <a href="https://github.com/abiableskit/botswana-open-stats/blob/main/bwstats/cpi.py" target="_blank" rel="noopener">cpi.py</a>.</figcaption>
+            <pre><code>def _rejoin(tokens: list[str]) -&gt; list[str]:
+    &quot;&quot;&quot;Some PDFs&#x27; text layers split numbers into characters (&quot;1 0 .6&quot; for 10.6, &quot;7 . 1&quot;
+    for 7.1; January 2012). Every value in this table has a decimal point, so a bare
+    single digit is always a fragment: join it with the fragments that follow.&quot;&quot;&quot;
+    out: list[str] = []
+    for tok in tokens:
+        if (tok == &quot;.&quot; or re.fullmatch(r&quot;\.\d+&quot;, tok)) and out and re.fullmatch(r&quot;-?\d&quot;, out[-1]):
+            frag = tok
+            while out and re.fullmatch(r&quot;-?\d&quot;, out[-1]):
+                frag = out.pop() + frag
+            out.append(frag)
+        elif out and out[-1].endswith(&quot;.&quot;) and re.fullmatch(r&quot;\d+&quot;, tok):
+            out[-1] += tok
+        else:
+            out.append(tok)
+    return out</code></pre>
+          </figure>
+          <figure class="codeblock">
+            <figcaption><strong>Test the agency's numbers against its own arithmetic.</strong> From
+              <a href="https://github.com/abiableskit/botswana-open-stats/blob/main/bwstats/cpi.py" target="_blank" rel="noopener">cpi.py</a>. This check found the wrong November 2013 index
+              that was reprinted in 20 releases.</figcaption>
+            <pre><code>def check_arithmetic(obs, tol=0.15):
+    &quot;&quot;&quot;Inflation should equal index / index a year earlier - 1, within the rounding
+    of one-decimal indices (about 0.1 percentage points).&quot;&quot;&quot;
+    by = {(o.release, o.base, o.measure, o.month): o for o in obs}
+    checked, failures = 0, []
+    for o in obs:
+        y, m = map(int, o.month.split(&quot;-&quot;))
+        prior = by.get((o.release, o.base, o.measure, f&quot;{y - 1}-{m:02d}&quot;))
+        if prior is None or o.inflation is None or not prior.index:
+            continue
+        implied = 100 * (o.index / prior.index - 1)
+        checked += 1
+        if abs(implied - o.inflation) &gt; tol:
+            failures.append({&quot;release&quot;: o.release, &quot;month&quot;: o.month, &quot;measure&quot;: o.measure,
+                             &quot;published&quot;: o.inflation, &quot;implied&quot;: round(implied, 2)})
+    ...<span class="c">  # group repeats of the same wrong number into one problem</span></code></pre>
+          </figure>
+          <figure class="codeblock">
+            <figcaption><strong>Pick the latest version of each file in SQL.</strong> A view in the DuckDB warehouse, from
+              <a href="https://github.com/abiableskit/botswana-open-stats/blob/main/bwstats/store.py" target="_blank" rel="noopener">store.py</a>, with the bug it fixed.</figcaption>
+            <pre><code>-- &quot;Latest&quot; = the version each URL served most recently. Ordering by first_seen was
+-- wrong when a publisher reverted a release (A -&gt; B -&gt; A), so order by last_seen.
+CREATE OR REPLACE VIEW latest_files AS
+    SELECT * EXCLUDE (rn) FROM (
+        SELECT *, row_number() OVER (PARTITION BY url
+                                     ORDER BY last_seen DESC, first_seen DESC) AS rn
+        FROM files
+    ) WHERE rn = 1;</code></pre>
+          </figure>
+        </div>
+
+        <h3 class="eng-h">Querying the warehouse</h3>
+        <p>Two queries against the DuckDB file, with their real results from the last local run.</p>
+        <div class="code-grid">
+          <figure class="codeblock">
+            <figcaption><strong>What the archive holds</strong></figcaption>
+            <pre><code>SELECT series, count(*) AS files, round(sum(bytes) / 1e6, 1) AS mb,
+       min(period) AS first_period, max(period) AS last_period
+FROM latest_files
+WHERE series IN (&#x27;CPI&#x27;, &#x27;TRADE&#x27;, &#x27;GDP&#x27;)
+GROUP BY series
+ORDER BY files DESC;</code></pre>
+            <table class="mini-table"><thead><tr><th>series</th><th class="num">files</th><th class="num">mb</th><th>first_period</th><th>last_period</th></tr></thead>
+              <tbody><tr><td>CPI</td><td class="num">175</td><td class="num">194.5</td><td>2012-01</td><td>2026-10</td></tr>
+              <tr><td>TRADE</td><td class="num">114</td><td class="num">238.6</td><td>2016</td><td>2026-09</td></tr>
+              <tr><td>GDP</td><td class="num">53</td><td class="num">94.2</td><td>2013-Q4</td><td>2026</td></tr></tbody></table>
+          </figure>
+          <figure class="codeblock">
+            <figcaption><strong>The audit log: what each download attempt did</strong></figcaption>
+            <pre><code>SELECT status, count(*) AS fetches
+FROM fetches
+GROUP BY status
+ORDER BY fetches DESC;</code></pre>
+            <table class="mini-table"><thead><tr><th>status</th><th class="num">fetches</th></tr></thead>
+              <tbody><tr><td>new_version</td><td class="num">399</td></tr><tr><td>not_modified</td><td class="num">183</td></tr><tr><td>failed</td><td class="num">1</td></tr></tbody></table>
+            <p class="chart-note">183 files skipped because the server confirmed they hadn't changed: the "modified since?" request
+              at work. The one failure is logged, not hidden.</p>
+          </figure>
+        </div>
+
+        <h3 class="eng-h">Validation results</h3>
+        <p>Every check, with what it compared and what it found, from the check reports the pipeline writes
+          (<code>cpi_checks.json</code>, <code>trade_checks.json</code>, <code>gdp_checks.json</code>).</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Validation results">
+        <table class="evidence">
+          <thead><tr><th>Series</th><th>Check</th><th class="num">Compared</th><th class="num">Problems found</th></tr></thead>
+          <tbody>
+            <tr><td>CPI</td><td>PDF against the same release's Excel workbook</td><td class="num">9,870</td><td class="num">0</td></tr>
+            <tr><td>CPI</td><td>Final series against the newest workbook</td><td class="num">1,300</td><td class="num">0</td></tr>
+            <tr><td>CPI</td><td>Inflation matches the index a year earlier</td><td class="num">20,230</td><td class="num">37 rates, 2 underlying errors</td></tr>
+            <tr><td>CPI</td><td>Same month printed the same in every release</td><td class="num">1,400</td><td class="num">2 revised</td></tr>
+            <tr><td>CPI</td><td>Groups add up to the headline index</td><td class="num">94 months</td><td class="num">0</td></tr>
+            <tr><td>CPI</td><td>Agency's contribution table adds up to inflation</td><td class="num">82 months</td><td class="num">14 months off</td></tr>
+            <tr><td>Trade</td><td>Row identities (balance = exports − imports, and so on)</td><td class="num">9,422 rows</td><td class="num">31</td></tr>
+            <tr><td>Trade</td><td>Subtotals add up</td><td class="num">2,646</td><td class="num">14</td></tr>
+            <tr><td>Trade</td><td>PDF against the same release's workbook</td><td class="num">7,496</td><td class="num">8</td></tr>
+            <tr><td>Trade</td><td>Exports by product group add up</td><td class="num">3,213 rows</td><td class="num">37</td></tr>
+            <tr><td>GDP</td><td>Quarters add up to the year</td><td class="num">1,866</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chart-note">Problems are in the published tables, not the parser: each is listed with evidence in <a href="#errata">the errata</a>.</p>
+
+        <h3 class="eng-h">Automation</h3>
+        <p>The weekly workflow (<a href="https://github.com/abiableskit/botswana-open-stats/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">refresh.yml</a>)
+          runs the tests, crawls, rebuilds CPI, trade and GDP, writes the revision analysis, nowcast and errata, and commits the
+          refreshed series. A second workflow on this site then rebuilds this page and the Economy Monitor from them. Live status:</p>
+        <div class="run-status" data-repo="abiableskit/botswana-open-stats" data-workflow="refresh.yml">Loading the latest run…</div>
+        <p class="chart-note">Honest history: until 11 December 2026 every scheduled run failed at the first step, because the test
+          runner couldn't import the package. The status above shows whatever is true now.</p>
+
         <h3 class="subhead">Download the data, every version included</h3>
         <ul class="downloads" id="downloads"></ul>
       </div>
@@ -808,6 +999,7 @@
   </footer>
   <script src="cpi.js" defer></script>
   <script src="trade.js" defer></script>
+  <script src="../assets/runstatus.js" defer></script>
   <script src="more.js" defer></script>
 </body>
 </html>

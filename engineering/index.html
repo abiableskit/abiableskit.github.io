@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering · How the work is built · Abia Bleskit</title>
+  <meta name="description" content="The systems behind the portfolio: pipelines, warehouse, checks, tests and automation, with architecture, code and live run status.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Engineering: how the work is built">
+  <meta property="og:description" content="The systems behind the portfolio: pipelines, warehouse, checks, tests and automation, with architecture, code and live run status.">
+  <meta property="og:url" content="https://abia-bleskit.vercel.app/engineering/">
+  <link rel="canonical" href="https://abia-bleskit.vercel.app/engineering/">
+  <meta name="theme-color" content="#0b2341">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%230b2341'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/projects.css">
+  <link rel="stylesheet" href="../assets/engineering.css">
+  <style>
+    .arch.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .arch.four ul { margin: 6px 0 0; padding-left: 16px; font-size: .88rem; }
+    .arch.four li li { margin: 3px 0; }
+    @media (max-width: 900px) { .arch.four { grid-template-columns: 1fr; } }
+    .bands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; margin-top: 12px; }
+    .bands p { margin: 0; padding: 10px 14px; border: 1px dashed #9aa5b3; font-size: .92rem; }
+    @media (max-width: 700px) { .bands { grid-template-columns: 1fr; } }
+    .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+    .practice div { padding: 14px 0; border-top: 1px solid var(--rule); }
+    .practice h3 { margin: 0 0 4px; font: 700 1.05rem/1.3 var(--serif); color: var(--ink); }
+    .practice p { margin: 0; font-size: .95rem; }
+    @media (max-width: 700px) { .practice { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="eng-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-text"><strong>Abia Bleskit</strong><span>Data Analyst</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Page">
+        <a href="#system">System</a>
+        <a href="#status">Live status</a>
+        <a href="#components">Components</a>
+        <a href="#practices">Practices</a>
+        <a href="../#story">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="overline">Engineering · Pipelines, warehouse, checks and automation</p>
+        <h1 class="h1-wide">How the work is built</h1>
+        <p class="lead">The analysis on this site sits on systems I built: a pipeline that turns Statistics Botswana's PDF releases
+          into checked, versioned data every week, a warehouse that keeps every version, and build scripts that generate the
+          numbers on the project pages. This page shows how the parts connect, their live status, and where the code is.</p>
+      </div>
+      <div class="key-figures">
+        <div class="wrap">
+          <h2 class="kf-title">In numbers</h2>
+          <dl class="kf-grid">
+            <div><dd>399</dd><dt>PDF files from Statistics Botswana stored, every version kept under its SHA-256 hash</dt></div>
+            <div><dd>189</dd><dt>automated Python tests: 94 in the pipeline, 95 in the site's analyses</dt></div>
+            <div><dd>11</dd><dt>validation checks across CPI, trade and GDP, run on every refresh</dt></div>
+            <div><dd>2</dd><dt>scheduled workflows: the weekly pipeline, then the site rebuild</dt></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Architecture</p>
+          <h2>One data layer, many products</h2>
+          <p class="section-intro">Public sources flow into pipelines, pipelines publish tested data, and the project pages are built
+            from that data by scripts, so their figures are never typed in by hand.</p>
+        </header>
+        <ol class="arch four">
+          <li><strong>Sources</strong><span>Official and public, each fetched by code</span>
+            <ul><li>Statistics Botswana PDFs and Excel tables</li><li>UN Comtrade API</li><li>World Bank and ILO API</li><li>SAAFF border reports</li></ul></li>
+          <li><strong>Pipelines</strong><span>Download, version, parse, check</span>
+            <ul><li><a href="../botswana-open-stats/#pipeline">Open Stats pipeline</a> (Python, pdfplumber, DuckDB)</li><li>Project build scripts with snapshot checksums</li><li><a href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">Lesedi warehouse</a> (dbt, DuckDB)</li><li><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">Retail pipeline</a> (dbt, Docker)</li></ul></li>
+          <li><strong>Published data</strong><span>Tested files anyone can download</span>
+            <ul><li>CSV, JSON and Parquet series</li><li>Every vintage, for revision analysis</li><li>Check reports and an errata list</li></ul></li>
+          <li><strong>Products</strong><span>Rebuilt from the data</span>
+            <ul><li><a href="../botswana-open-stats/">Open Stats</a> and the <a href="../economy-monitor/">Economy Monitor</a></li><li><a href="../bw-sa-corridor/">Corridor</a> and <a href="../botswana-unemployment/">Unemployment</a></li><li><a href="../insights/">Insights articles</a></li></ul></li>
+        </ol>
+        <div class="bands">
+          <p><strong>Automation.</strong> GitHub Actions runs the pipeline every Monday, commits the refreshed series, and rebuilds
+            this site's data on Tuesday.</p>
+          <p><strong>Quality.</strong> Tests run before every refresh; checks compare every number with the publisher's own
+            arithmetic and spreadsheets; failures are logged, not hidden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Live</p>
+          <h2>Are the workflows running?</h2>
+          <p class="section-intro">Read from GitHub each time this page loads.</p>
+        </header>
+        <h3 class="eng-h">Weekly pipeline: download, parse, check, publish</h3>
+        <div class="run-status" data-repo="abiableskit/botswana-open-stats" data-workflow="refresh.yml">Loading…</div>
+        <h3 class="eng-h">Site rebuild: Open Stats page and Economy Monitor</h3>
+        <div class="run-status" data-repo="abiableskit/abiableskit.github.io" data-workflow="refresh-monitor.yml">Loading…</div>
+        <p class="chart-note">Until 11 December 2026 the pipeline's scheduled runs failed at the test step, because the test runner
+          couldn't import the package. That is fixed; the status above shows whatever is true now.</p>
+      </div>
+    </section>
+
+    <section id="components" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Components</p>
+          <h2>Where each part lives</h2>
+        </header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Components">
+        <table class="stack">
+          <thead><tr><th>Component</th><th>What it does</th><th>Built with</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Open Stats pipeline</td><td>Crawls every Statistics Botswana release, keeps every version, parses CPI, trade and GDP, checks them, publishes series</td><td>Python, pdfplumber, DuckDB, Parquet, GitHub Actions</td><td><a href="../botswana-open-stats/#pipeline">Architecture, code, queries and checks</a> · <a href="https://github.com/abiableskit/botswana-open-stats" target="_blank" rel="noopener">repository</a> · 94 tests</td></tr>
+            <tr><td>Economy Monitor</td><td>Rebuilds twelve indicators and a rule-based brief from the published series each week</td><td>Python, JavaScript, GitHub Actions</td><td><a href="../economy-monitor/#how">How it works</a> · <a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/economy-monitor" target="_blank" rel="noopener">code</a> · 8 tests</td></tr>
+            <tr><td>Trade corridor</td><td>Pulls mirror trade data with net weights from the UN Comtrade API, matches it to Botswana's records, forecasts the freight bill</td><td>Python, Comtrade API, scikit-learn</td><td><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/bw-sa-corridor" target="_blank" rel="noopener">code</a> · 15 tests</td></tr>
+            <tr><td>Unemployment</td><td>World Bank and ILO series for eight countries, snapshot verified by checksums, decomposition and panel regression</td><td>Python, World Bank API, NumPy</td><td><a href="https://github.com/abiableskit/abiableskit.github.io/tree/main/botswana-unemployment" target="_blank" rel="noopener">code</a> · 15 tests</td></tr>
+            <tr><td>Lesedi Copper warehouse</td><td>Six simulated source systems joined in one dbt warehouse, with reconciliations between finance, fuel and transport</td><td>dbt, DuckDB, SQL, Streamlit</td><td><a href="https://github.com/abiableskit/lesedi-copper-intelligence" target="_blank" rel="noopener">repository</a> · 57 dbt tests</td></tr>
+            <tr><td>Retail data pipeline</td><td>ELT from messy daily exports into a star schema, with a quarantine table for bad records</td><td>dbt, DuckDB, Docker, GitHub Actions</td><td><a href="https://github.com/abiableskit/retail-data-pipeline" target="_blank" rel="noopener">repository</a> · 22 dbt tests</td></tr>
+            <tr><td>Analysis projects</td><td>Loan book, fleet exceptions, food imports, route optimiser, fuel routes</td><td>Python, scikit-learn, linear programming</td><td>48 tests across <a href="https://github.com/abiableskit/abiableskit.github.io" target="_blank" rel="noopener">the site repository</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chart-note">Test counts for the site and pipeline are counted from the code; the dbt test counts are from the
+          Lesedi and retail repositories.</p>
+      </div>
+    </section>
+
+    <section id="practices" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Practices</p>
+          <h2>How I build</h2>
+        </header>
+        <div class="practice">
+          <div><h3>Keep the raw data, and every version</h3><p>Files are stored by content hash, so a quietly revised release is a new
+            version, never an overwrite. <a href="../botswana-open-stats/#pipeline">See the code</a>.</p></div>
+          <div><h3>Test against the publisher, not my expectations</h3><p>Every number is checked against the agency's own arithmetic
+            and spreadsheets; that is how 142 errors in its tables were found. <a href="../botswana-open-stats/#errata">See the errata</a>.</p></div>
+          <div><h3>Tests that need no internet</h3><p>Parsers are tested on synthetic releases laid out like the real ones, so a change
+            on the live site can't silently pass.</p></div>
+          <div><h3>Figures come from code, not typing</h3><p>Each project page's figures come from a build script and are filled in when the
+            page loads, so text and charts can't drift apart.</p></div>
+          <div><h3>Be polite to the source</h3><p>The crawler obeys robots.txt, waits 1.5 seconds between requests and asks "modified
+            since?", so a weekly run only downloads what changed.</p></div>
+          <div><h3>Show failures</h3><p>Failed downloads go in an audit log, and the live status above shows the real state of each
+            workflow, including when it fails.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Abia Bleskit</strong> · Data Analyst · Gaborone, Botswana · <a href="../">Back to the portfolio</a></p>
+      <p class="rights">© <span id="year">2026</span> Abia Bleskit. All rights reserved. Code is shared so it can be read and checked.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/runstatus.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
