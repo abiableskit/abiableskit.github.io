@@ -7,6 +7,8 @@
   const pct = (x, d = 0) => (x * 100).toFixed(d) + "%";
   const signedPct = (x) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(0) + "%";
   const $ = (id) => document.getElementById(id);
+  // the demos live on /work/; load the data relative to this script so any page can include it
+  const BASE = document.currentScript ? new URL(".", document.currentScript.src).href : "";
 
   function el(tag, attrs, parent, text) {
     const node = document.createElementNS(NS, tag);
@@ -179,7 +181,7 @@
     update();
   }
 
-  fetch("assets/demo-data.json")
+  fetch(BASE + "assets/demo-data.json")
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       maintenance(data.maintenance);

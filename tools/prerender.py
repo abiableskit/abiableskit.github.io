@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["", "economy-monitor", "botswana-food-imports", "botswana-open-stats", "bw-sa-corridor", "botswana-unemployment", "loan-book", "fleet-dashboard", "route-optimiser"]
+PAGES = ["", "work", "economy-monitor", "botswana-food-imports", "botswana-open-stats", "bw-sa-corridor", "botswana-unemployment", "loan-book", "fleet-dashboard", "route-optimiser"]
 TAG = re.compile(r'(<(\w+)\b[^>]*\bdata-fig="[^"]*"[^>]*>)([^<]*)(</\2>)')
 # Outputs of the interactive controls, filled for their default setting: any element with an id that is a bare dash.
 # Once written, they carry data-pre so later runs can find and refresh them.
