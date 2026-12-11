@@ -324,7 +324,7 @@
           </div>
           <div>
             <h3>Chosen per horizon</h3>
-            <ul id="fc-chosen"><li>–</li></ul>
+            <ul id="fc-chosen" data-prerender><!--pre:fc-chosen--><li>1 month ahead: Base effects + season</li><li>3 months ahead: Base effects + season</li><li>6 months ahead: Base effects + season</li><li>12 months ahead: No change</li><!--/pre:fc-chosen--></ul>
           </div>
           <div>
             <h3>What it can't do</h3>
@@ -928,7 +928,7 @@ ORDER BY fetches DESC;</code></pre>
         <p>The weekly workflow (<a href="https://github.com/abiableskit/botswana-open-stats/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">refresh.yml</a>)
           runs the tests, crawls, rebuilds CPI, trade and GDP, writes the revision analysis, nowcast and errata, and commits the
           refreshed series. A second workflow on this site then rebuilds this page and the Economy Monitor from them. Live status:</p>
-        <div class="run-status" data-repo="abiableskit/botswana-open-stats" data-workflow="refresh.yml">Loading the latest run…</div>
+        <div class="run-status" data-repo="abiableskit/botswana-open-stats" data-workflow="refresh.yml"><a href="https://github.com/abiableskit/botswana-open-stats/actions/workflows/refresh.yml" target="_blank" rel="noopener">See every run of this workflow, with logs, on GitHub →</a></div>
         <p class="chart-note">Honest history: until 11 December 2026 every scheduled run failed at the first step, because the test
           runner couldn't import the package. The status above shows whatever is true now.</p>
 

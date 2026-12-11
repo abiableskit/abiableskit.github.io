@@ -12,9 +12,11 @@
       const last = runs[0];
       const state = last.status !== "completed" ? ["run", "Running now"] : last.conclusion === "success" ? ["ok", "Succeeded"] : ["bad", "Failed"];
       const ok = runs.filter((r) => r.conclusion === "success").length;
+      const good = runs.find((r) => r.conclusion === "success");
       const done = runs.filter((r) => r.status === "completed").length;
       box.innerHTML = `<span><span class="dot ${state[0]}"></span><strong>${state[1]}</strong> · last run ${fmt(last.created_at)}</span>` +
         `<span>${ok} of ${done} recent completed runs succeeded</span>` +
+        (good ? `<span><a href="${good.html_url}" target="_blank" rel="noopener">Last successful run: ${fmt(good.created_at)} →</a></span>` : "") +
         `<span><a href="${page}" target="_blank" rel="noopener">Every run, with logs →</a></span>`;
     }).catch(() => {
       box.innerHTML = `Live status unavailable right now · <a href="${page}" target="_blank" rel="noopener">see every run on GitHub</a>`;
