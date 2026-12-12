@@ -728,3 +728,25 @@ details.thread[open] summary::after { content: "−"; }
 @media (max-width: 640px) { .footer-map nav[aria-label="Site"] .fm-h { flex-basis: 100%; margin-bottom: 4px !important; } }
 /* while the Work panel is open, only Work is underlined */
 body.worknav-open .primary-nav a[aria-current="page"]:not(.has-panel) { border-bottom-color: transparent; }
+
+/* ============ Fuel map (fuel-routes insight) ============ */
+.fuelmap .fm-years { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.fuelmap .fm-years button { min-height: 36px; padding: 0 14px; border: 1px solid var(--rule); background: var(--white); font: 600 .9rem var(--sans); color: var(--ink); cursor: pointer; }
+.fuelmap .fm-years button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fuelmap .fm-years button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.fuelmap-svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; background: #eef3f8; border: 1px solid var(--rule); }
+.fuelmap-svg .land path { fill: #fbf9f5; stroke: #c9d1db; stroke-width: .7; }
+.fuelmap-svg .land path.src { fill: #f2efe9; }
+.fuelmap-svg .land path.bw { fill: #dfe7f0; stroke: #0b2341; stroke-width: 1.2; }
+.fuelmap-svg .flow { fill: none; stroke-linecap: round; opacity: .85; transition: stroke-width .5s ease; }
+.fuelmap-svg .dest { fill: #fff; stroke: #0b2341; stroke-width: 2.5; }
+.fuelmap-svg .dest-lab { font: 700 15px var(--serif); fill: #0b2341; }
+.fuelmap-svg .lab .n { font: 700 14px var(--sans); fill: #0b2341; }
+.fuelmap-svg .lab .v { font: 600 13px var(--sans); fill: #5a6472; }
+.fuelmap-svg text { paint-order: stroke; stroke: #fbf9f5; stroke-width: 4px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .fuelmap-svg .flow { transition: none; } }
+.fuelmap .fm-years { flex-wrap: nowrap; }
+.fuelmap .fm-years button { flex: 1 1 0; padding: 0 6px; min-width: 0; }
+.fuelmap-svg .lab .n { font-size: 17px; } .fuelmap-svg .lab .v { font-size: 15px; } .fuelmap-svg .dest-lab { font-size: 17px; }
+.fuelmap-svg .lab { transition: opacity .4s; }
+.fuelmap .fm-years[hidden] { display: none; }

@@ -58,3 +58,16 @@ def test_break_tests_2022_clearer_than_2024():
     for seasonal in (False, True):
         assert b[("2022-04", seasonal)]["p"] < 0.05
         assert b[("2024-04", seasonal)]["p"] > 0.05
+
+
+def test_map_data_matches_the_origin_table():
+    """The fuel map embeds its numbers in the page; they must be the same tonnes and shares as the analysis."""
+    import json, pathlib, re
+    page = pathlib.Path(__file__).with_name("index.html").read_text()
+    embedded = json.loads(re.search(r'<script type="application/json" id="fm-data">(.*?)</script>', page).group(1))
+    table = A.origin_table(A.load_fuel())
+    for year, row in table.items():
+        for code, v in row.items():
+            if code == "total_tonnes":
+                continue
+            assert embedded[year][code] == {"t": v["tonnes"], "s": v["share_pct"]}
