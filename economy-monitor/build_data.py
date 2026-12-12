@@ -172,13 +172,14 @@ def build() -> dict:
                           kind="quarterly", higher_is="good", say="Growth outside mining"))
 
     fuel = json.loads((HERE.parent / "insights" / "fuel-routes" / "data" / "fuel_by_origin.json").read_text())
-    fyears, fshare = [], []
+    fyears, fshare, fnam, fmoz = [], [], [], []
     for y, r in sorted(fuel["years"].items()):
         if y in fuel.get("known_errors", {}):
             continue
         total = r["0"][1] or sum(v[1] for p, v in r.items() if p != "0" and v[1])
         fyears.append(y)
-        fshare.append(round(100 * r["710"][1] / total, 2))
+        share = lambda code: round(100 * (r.get(code) or [0, 0])[1] / total, 2) if (r.get(code) or [0, 0])[1] else 0.0
+        fshare.append(share("710")); fnam.append(share("516")); fmoz.append(share("508"))
 
     for i in inds:
         i["sentence"] = describe(i)
@@ -232,7 +233,7 @@ def build() -> dict:
         "changed": changed,
         "readings": readings,
         "indicators": inds,
-        "fuel": {"years": fyears, "south_africa_share": fshare, "source": srcs["fuel"],
+        "fuel": {"years": fyears, "south_africa_share": fshare, "namibia_share": fnam, "mozambique_share": fmoz, "source": srcs["fuel"],
                  "why": "Where Botswana's fuel comes from. Less from South Africa means more routes if one fails."},
         "nowcast": {"quarter": nc["quarter"], "value": nc["nowcast"], "low": nc["likely_low"], "high": nc["likely_high"],
                     "last_quarter": nc["last_published_quarter"], "last_value": nc["last_published_growth"],

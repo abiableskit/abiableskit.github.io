@@ -750,3 +750,40 @@ body.worknav-open .primary-nav a[aria-current="page"]:not(.has-panel) { border-b
 .fuelmap-svg .lab .n { font-size: 17px; } .fuelmap-svg .lab .v { font-size: 15px; } .fuelmap-svg .dest-lab { font-size: 17px; }
 .fuelmap-svg .lab { transition: opacity .4s; }
 .fuelmap .fm-years[hidden] { display: none; }
+
+/* ============ Economy Monitor: four themed panels ============ */
+.panels { display: grid; gap: 28px; }
+.panel { background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--navy); padding: 26px 28px 22px; }
+.panel-head h3 { margin: 0; font: 700 1.5rem/1.2 var(--serif); color: var(--ink); }
+.panel-q { margin: 6px 0 0; color: var(--muted); font-size: 1rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 20px 0 8px; border-top: 1px solid var(--rule); }
+.kpi { padding: 14px 18px 12px 0; }
+.kpi + .kpi { padding-left: 18px; border-left: 1px solid var(--rule); }
+.kpi .kl { margin: 0; font-size: .88rem; font-weight: 600; color: var(--body); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kpi .kv { margin: 4px 0 2px; font: 700 2rem/1.1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi .kc { margin: 0; font-size: .84rem; color: var(--muted); }
+.kpi .flag { padding: 1px 6px; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; background: var(--navy); color: #fff; }
+.panel-charts { margin-top: 10px; }
+.panel-charts.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
+.panel-charts figure { margin: 0; }
+.pchart { display: block; width: 100%; height: auto; overflow: visible; }
+.pchart .tk { font: 500 12px var(--sans); fill: #5a6472; }
+.pchart .lab { font: 700 12.5px var(--sans); fill: #0b2341; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.pchart .lab.red { fill: #9c3b2e; }
+.pchart .inbar { font: 700 11.5px var(--sans); fill: #fff; }
+.plegend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: .84rem; color: var(--body); align-items: center; }
+.plegend .key { display: inline-block; width: 12px; height: 12px; margin-right: -8px; background: var(--c); }
+.plegend .key.line { height: 0; width: 18px; border-top: 2.5px solid var(--c); background: none; }
+.plegend .key.dash { height: 0; width: 18px; border-top: 2.5px dashed var(--c); background: none; }
+.plegend .key.ring { width: 10px; height: 10px; border: 2.5px solid var(--c); border-radius: 50%; background: #fff; }
+.panel-note { margin: 14px 0 0; font-size: .93rem; color: var(--body); max-width: 78ch; }
+.panel .src { margin: 8px 0 0; font-size: .9rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .panel { padding: 20px 16px 18px; }
+  .panel-charts.two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi, .kpi + .kpi { padding: 12px 10px 10px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .kpi:nth-child(2n) { padding-left: 12px; border-left: 1px solid var(--rule); }
+  .kpi .kv { font-size: 1.6rem; }
+
+}

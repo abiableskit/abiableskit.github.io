@@ -989,6 +989,20 @@
    72.54,
    56.49
   ],
+  "namibia_share": [
+   3.69,
+   13.49,
+   21.05,
+   21.34,
+   28.03
+  ],
+  "mozambique_share": [
+   11.0,
+   2.66,
+   3.53,
+   5.62,
+   12.54
+  ],
   "source": "../insights/fuel-routes/",
   "why": "Where Botswana's fuel comes from. Less from South Africa means more routes if one fails."
  },
