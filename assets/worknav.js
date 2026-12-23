@@ -23,6 +23,7 @@
       { t: "Retail Data Pipeline", d: "Tested star schema with dbt", p: "https://github.com/abiableskit/retail-data-pipeline" },
     ] },
     { title: "Apps and more", note: "", items: [
+      { t: "Talent Operations", d: "Hiring software for companies", p: "work/#product", v: "View product" },
       { t: "Sales Dashboard", d: "Streamlit", p: "https://abia-sales-analytics-dashboard.streamlit.app" },
       { t: "Expense Tracker", d: "React, FastAPI, Docker", p: "https://github.com/abiableskit/expense-tracker" },
       { t: "Taskflow", d: "Accessible Kanban board", p: "https://abiableskit.github.io/taskflow-kanban/" },
@@ -63,7 +64,7 @@
                     <span>${esc(it.d)}</span>
                   </a>
                   <span class="wn-links">
-                    <a href="${url(it.p)}"${ext(it.p)}>View project</a>${it.i ? `<a href="${url(it.i)}">Read insight</a>` : ""}
+                    <a href="${url(it.p)}"${ext(it.p)}>${esc(it.v || "View project")}</a>${it.i ? `<a href="${url(it.i)}">Read insight</a>` : ""}
                   </span>
                 </li>`).join("")}
             </ul>
@@ -95,6 +96,8 @@
     panel.hidden ? open(e.detail === 0) : close(false);
   });
   panel.querySelector(".worknav-close").addEventListener("click", () => close(true));
+  // a link to a section of the page you're already on doesn't reload it, so close the menu
+  panel.addEventListener("click", (e) => { if (e.target.closest("a")) close(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(true); });
   document.addEventListener("click", (e) => {
     if (!panel.hidden && !panel.contains(e.target) && e.target !== trigger) close(false);
