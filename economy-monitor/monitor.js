@@ -134,23 +134,25 @@
 
   /* ---------- 4. growth: the whole economy against growth outside mining, plus the nowcast ---------- */
   function growthChart(g, nm, nc, w) {
-    const q = g.spark.months, G = g.spark.values, N = nm.spark.values, n = q.length + 1;
-    const lo = Math.floor(Math.min(...G, ...N, nc.low) / 5) * 5, hi = Math.ceil(Math.max(...G, ...N, nc.high) / 5) * 5;
+    const q = g.spark.months, G = g.spark.values, N = nm.spark.values, n = q.length + (nc.live ? 1 : 0);
+    const lo = Math.floor(Math.min(...G, ...N, ...(nc.live ? [nc.low] : [])) / 5) * 5, hi = Math.ceil(Math.max(...G, ...N, ...(nc.live ? [nc.high] : [])) / 5) * 5;
     const ticks = []; for (let t = lo; t <= hi; t += 5) ticks.push(t);
-    const xl = yearTicks(q).concat([[q.length, "Q3*"]]);
+    const xl = yearTicks(q).concat(nc.live ? [[q.length, nc.quarter.slice(5) + "*"]] : []);
     const f = frame({ w, h: Math.round(Math.min(300, Math.max(220, w * 0.34))), lo, hi, n, ticks, xlabels: xl, unit: "%",
-      label: `Real GDP growth and growth outside mining by quarter, ${q[0]} to ${q[q.length - 1]}, with the nowcast for ${nc.quarter}` });
+      label: `Real GDP growth and growth outside mining by quarter, ${q[0]} to ${q[q.length - 1]}${nc.live ? `, with the nowcast for ${nc.quarter}` : ""}` });
     q.forEach((_, i) => {
       [[G[i], C.navy, -1], [N[i], C.amber, 1]].forEach(([v, c, side]) => {
         const x = f.X(i) + side * f.bw * 0.2 - f.bw * 0.18;
         f.svg.appendChild(s("rect", { x, width: f.bw * 0.36, y: f.Y(Math.max(0, v)), height: Math.abs(f.Y(v) - f.Y(0)), fill: c }));
       });
     });
+    const keys = [[C.navy, "Whole economy"], [C.amber, "Outside mining"]];
+    if (!nc.live) return [f.svg, legend(keys)];
     const xi = f.X(q.length);
     f.svg.appendChild(s("line", { x1: xi, x2: xi, y1: f.Y(nc.low), y2: f.Y(nc.high), stroke: C.navy, "stroke-width": 2, "stroke-dasharray": "3 3" }));
     [nc.low, nc.high].forEach((v) => f.svg.appendChild(s("line", { x1: xi - 6, x2: xi + 6, y1: f.Y(v), y2: f.Y(v), stroke: C.navy, "stroke-width": 2 })));
     f.svg.appendChild(s("circle", { cx: xi, cy: f.Y(nc.value), r: 5, fill: "#fff", stroke: C.navy, "stroke-width": 2.5 }));
-    return [f.svg, legend([[C.navy, "Whole economy"], [C.amber, "Outside mining"], [C.navy, `Nowcast for ${nc.quarter.replace("-", " ")} and its likely range`, "ring"]])];
+    return [f.svg, legend([...keys, [C.navy, `Nowcast for ${nc.quarter.replace("-", " ")} and its likely range`, "ring"]])];
   }
 
   /* ---------- panel scaffolding ---------- */
@@ -238,10 +240,10 @@
       id: "p-growth", title: "Growth", question: "Is the economy growing, and is it growing outside mining?",
       kpis: [kpi(I.gdp, { label: "Real GDP growth" }), kpi(I.non_mining, { label: "Growth outside mining" }),
         kpi({ highest_since: null }, { label: `Nowcast, ${nc.quarter.replace("-", " ")}`, value: nc.value.toFixed(1) + "%",
-          change: `Likely range ${nc.low.toFixed(0)}% to ${nc.high.toFixed(0)}%` })],
+          change: nc.live ? `Likely range ${nc.low.toFixed(0)}% to ${nc.high.toFixed(0)}%` : `Official figure: ${nc.actual.toFixed(1)}%` })],
       charts: [growthChart(I.gdp, I.non_mining, nc, W.full)],
-      note: `Year-on-year growth each quarter. When the dark bar is far from the light one, mining is driving the total. *The nowcast is an early
-        estimate from the trade digests, before the official figure.`,
+      note: `Year-on-year growth each quarter. When the dark bar is far from the light one, mining is driving the total. ${nc.live ? "*" : ""}The nowcast is an early
+        estimate from the trade digests, before the official figure.${nc.live ? "" : " The next one comes with the trade digest for the next quarter's last month."}`,
       source: I.gdp.source,
     }));
   }

@@ -1008,12 +1008,10 @@
   "why": "Where Botswana's fuel comes from. Less from South Africa means more routes if one fails."
  },
  "nowcast": {
-  "quarter": "2022-Q2",
-  "value": 9.11,
-  "low": -0.8,
-  "high": 19.0,
-  "last_quarter": "2026-Q3",
-  "last_value": -1.32,
+  "live": false,
+  "quarter": "2026-Q3",
+  "value": 3.06,
+  "actual": -1.32,
   "source": "../botswana-open-stats/#nowcast"
  }
 }

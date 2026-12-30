@@ -170,7 +170,14 @@
     if (live) {
       $("nc-live-l").textContent = `Nowcast, ${qLabel(live.quarter)}`;
       $("nc-live").textContent = signed(live.nowcast);
+    } else {
+      // GDP has caught up with the digests: show the last nowcast next to what was then published.
+      const r = rows[n - 1];
+      $("nc-live-l").textContent = `Last nowcast, ${qLabel(r.quarter)} (official: ${signed(r.actual_first)})`;
+      $("nc-live").textContent = signed(r.nowcast);
     }
+    $("nc-cap-live").textContent = live ? "The last point is the live nowcast, with the range 80% of past errors fell within."
+      : "There is no live nowcast until the trade digest for the next quarter's last month comes out.";
     $("nc-mae").textContent = `${s.mae_nowcast.toFixed(1)} pts`;
     $("nc-naive").textContent = `${s.mae_no_change.toFixed(1)} pts`;
     const sure = s.gain_ci[0] > 0, worse = s.gain_ci[1] < 0;

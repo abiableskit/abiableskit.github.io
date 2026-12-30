@@ -227,7 +227,6 @@ def build() -> dict:
         if by["freight"]["latest"] >= 4.3 else
         "Freight's share of the import bill has eased back towards its long-run level of about 4%.")
 
-    nc = d["nowcast"]["live"]
     return {
         "updated": {"cpi": long(months[-1]), "trade": long(tmonths[-1]), "freight": long(fm[-1]), "gdp": long(q[-1])},
         "changed": changed,
@@ -235,10 +234,19 @@ def build() -> dict:
         "indicators": inds,
         "fuel": {"years": fyears, "south_africa_share": fshare, "namibia_share": fnam, "mozambique_share": fmoz, "source": srcs["fuel"],
                  "why": "Where Botswana's fuel comes from. Less from South Africa means more routes if one fails."},
-        "nowcast": {"quarter": nc["quarter"], "value": nc["nowcast"], "low": nc["likely_low"], "high": nc["likely_high"],
-                    "last_quarter": nc["last_published_quarter"], "last_value": nc["last_published_growth"],
-                    "source": "../botswana-open-stats/#nowcast"},
+        "nowcast": nowcast_tile(d["nowcast"]),
     }
+
+
+def nowcast_tile(nc: dict) -> dict:
+    """The live nowcast or, when GDP has caught up with the trade digests, the last one next to the official figure."""
+    source = "../botswana-open-stats/#nowcast"
+    if nc["live"]:
+        v = nc["live"]
+        return {"live": True, "quarter": v["quarter"], "value": v["nowcast"], "low": v["likely_low"], "high": v["likely_high"],
+                "last_quarter": v["last_published_quarter"], "last_value": v["last_published_growth"], "source": source}
+    r = nc["backtest"][-1]
+    return {"live": False, "quarter": r["quarter"], "value": r["nowcast"], "actual": r["actual_first"], "source": source}
 
 
 if __name__ == "__main__":

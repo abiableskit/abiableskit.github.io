@@ -41,6 +41,20 @@ def test_fuel_share_matches_article():
     assert round(D["fuel"]["south_africa_share"][-1]) == 56
 
 
+def test_nowcast_tile_live_and_caught_up():
+    back = [{"quarter": "2026-Q3", "nowcast": 3.1, "actual_first": -1.3}]
+    live = {"quarter": "2026-Q4", "nowcast": 1.0, "likely_low": -5.0, "likely_high": 7.0,
+            "last_published_quarter": "2026-Q3", "last_published_growth": -1.3}
+    assert B.nowcast_tile({"live": live, "backtest": back})["quarter"] == "2026-Q4"
+    t = B.nowcast_tile({"live": None, "backtest": back})
+    assert not t["live"] and (t["quarter"], t["value"], t["actual"]) == ("2026-Q3", 3.1, -1.3)
+
+
+def test_live_nowcast_is_after_the_last_gdp_release():
+    n = D["nowcast"]
+    assert not n["live"] or n["quarter"] > n["last_quarter"]
+
+
 def test_deficit_wording():
     s = B.describe(I["balance"])
     assert "deficit" in s and "P-" not in s
